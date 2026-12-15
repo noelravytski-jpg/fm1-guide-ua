@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FM-1 з прошивкою V14 (FM1 Open)</title>
+<meta name="claude:search" content="Ілюстрована українська інструкція для новачка до синтезатора M-VAVE FM-1 з відкритою прошивкою FM1 Open V14. Знаходиш картинку, схожу на свій екран, і читаєш, що означає кожен напис і які кнопки натискати. Справжні знімки екрана українською й англійською, розділи про секвенсор, мікшер, збереження, ефекти й запис.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;800&family=Golos+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1d1f23);--ink:light-dark(#141414,#f2f2f0);--soft:light-dark(#5b5d63,#b4b6bb);--line:light-dark(#d9d9d6,#3a3d43);--panel:light-dark(#f3f3f1,#26292e);--scr:#2b2d31;--acc:#ffc400;--acc-ink:#1a1400;--hot:#e8372c;--green:#1f9d6b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Exo 2","Golos Text",sans-serif;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,38px);font-weight:800}
+h3{font-size:20px;font-weight:600;margin-top:1.2em}
+p{margin:0 0 .8em;max-width:68ch}
+a{color:inherit}
+code{background:var(--panel);padding:1px 6px;border-radius:5px;font-size:.92em}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--scr);color:#f4f4f2}
+.top p{color:#cfd0d3;font-size:18px}
+.top code{background:rgba(255,255,255,.12);color:#fff}
+.wave{display:block;width:100%;height:46px;margin:6px 0 18px}
+.nav{display:flex;gap:8px;align-items:center;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+.nav a{flex:none;text-decoration:none;padding:7px 13px;border-radius:999px;background:var(--panel);font-size:15px}
+.nav a:hover,.nav a:focus-visible{background:var(--acc);color:var(--acc-ink)}
+.lang{flex:none;display:flex;gap:0;margin-right:8px;border:2px solid var(--ink);border-radius:999px;overflow:hidden}
+.lang button{font:600 14px "Golos Text",sans-serif;border:0;background:none;color:inherit;padding:6px 12px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:900px){.nav{position:static}}
+.hint{color:var(--soft);font-size:15px;margin-top:10px}
+.alt{background:var(--panel)}
+.card{background:var(--panel);border-radius:18px;padding:20px}
+.alt .card{background:var(--bg)}
+.cap{display:inline-flex;align-items:center;justify-content:center;min-width:50px;height:30px;padding:0 9px;border:2.5px solid currentColor;border-radius:8px;font:800 13px "Exo 2",sans-serif;white-space:nowrap;vertical-align:middle}
+.warn{border-left:6px solid var(--hot);background:var(--panel);padding:12px 16px;border-radius:0 12px 12px 0;margin-top:14px}
+.alt .warn{background:var(--bg)}
+.rec{background:var(--acc);color:var(--acc-ink);border-radius:16px;padding:16px 18px;margin-top:14px}
+.tag{display:inline-block;vertical-align:middle;font:600 13px "Exo 2",sans-serif;padding:2px 9px;border-radius:999px;border:2px solid currentColor;line-height:1.3}
+.tag.ok{background:var(--green);border-color:var(--green);color:#fff}
+h2 .tag{font-size:14px;margin-left:6px}
+/* screens */
+.lcd{display:block;width:100%;max-width:360px;aspect-ratio:1;image-rendering:pixelated;border-radius:10px;border:10px solid #111;background:#000;box-shadow:0 14px 30px -18px rgba(0,0,0,.6)}
+.scr{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:760px){.scr{grid-template-columns:minmax(0,1fr)}.lcd{margin:0 auto}}
+.how{display:inline-block;background:var(--acc);color:var(--acc-ink);border-radius:10px;padding:6px 12px;font-weight:600;margin-bottom:12px}
+.zones{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:8px;counter-reset:z}
+.zones li{counter-increment:z;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start}
+.zones li::before{content:counter(z);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--hot);color:#fff;font:800 15px "Exo 2",sans-serif}
+.do{margin:0;padding-left:1.2em}.do li{margin-bottom:6px}
+.out{margin-top:10px;color:var(--soft)}
+.out b{color:var(--ink)}
+.small-lcd{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px}
+.small-lcd figure{margin:0;background:var(--panel);border-radius:16px;padding:12px}
+.alt .small-lcd figure{background:var(--bg)}
+.small-lcd .lcd{max-width:none;border-width:6px}
+.small-lcd figcaption{font-size:15px;margin-top:8px}
+.small-lcd figcaption b{display:block;font-size:16px}
+/* index of screens */
+.finder{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.finder a{display:block;text-decoration:none;background:var(--bg);border-radius:12px;padding:8px;font-size:14px;line-height:1.25;text-align:center}
+.finder a:hover,.finder a:focus-visible{outline:3px solid var(--acc)}
+.finder img{display:block;width:100%;aspect-ratio:1;image-rendering:pixelated;border-radius:6px;margin-bottom:6px;background:#000}
+.words{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.words div{background:var(--bg);border-radius:16px;padding:16px}
+.words b{display:block;font:800 22px "Exo 2",sans-serif;margin-bottom:4px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px;align-items:start}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:"Exo 2",sans-serif}
+td:first-child{font-weight:600}
+.list{margin:0;padding-left:1.2em}.list li{margin-bottom:8px}
+.foot{background:var(--scr);color:#cfd0d3;font-size:15px}
+.foot code{background:rgba(255,255,255,.12);color:#fff}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0}.stack td[data-l]:not(:first-child)::before{content:attr(data-l) ": ";color:var(--soft);font-weight:600}}
+@media print{.nav{display:none}.band{padding-block:14px}}
+</style>
+</head>
+<body>
+
+<header class="band top">
+  <div class="wrap">
+    <h1>FM-1 з прошивкою V14 — у картинках</h1>
+    <svg class="wave" viewBox="0 0 600 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 23 Q15 2 30 23 T60 23 T90 23 Q100 40 110 23 T130 23 Q150 0 170 23 T210 23 T250 23 Q265 44 280 23 T310 23 Q330 6 350 23 T390 23 T430 23 Q445 38 460 23 T490 23 Q510 4 530 23 T570 23 T600 23" fill="none" stroke="#ffc400" stroke-width="3"/></svg>
+    <p>Подивись на екран свого FM-1 і знайди тут таку саму картинку. Під кожною — що це за екран, що на ньому означає кожен напис, що тут можна зробити і як звідси вийти. Пояснюю з нуля, як для людини, що вперше тримає синтезатор.</p>
+    <p class="hint" style="color:#cfd0d3">Картинки знято з симулятора в Майстерні FM1 Open V14 — це той самий код, що й у приладі. В офіційній прошивці M-VAVE написи на екрані англійські: перемикач угорі показує екрани англійською (EN) або в українській збірці (UA). У тексті поруч з українським написом у дужках — англійський.</p>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Розділи">
+  <div class="lang" role="group" aria-label="Мова екрана на картинках"><button type="button" data-lang="uk" aria-pressed="true">Екран UA</button><button type="button" data-lang="en" aria-pressed="false">Екран EN</button></div>
+  <a href="#find">Знайти свій екран</a><a href="#words">Перш ніж почати</a><a href="#s-home">Головний</a><a href="#s-list">Проєкти</a><a href="#s-edit">Звук</a><a href="#s-seq">Секвенсор</a><a href="#s-length">Кількість кроків</a><a href="#s-mixer">Мікшер</a><a href="#s-save">Зберегти</a><a href="#s-arp">Арпеджіатор</a><a href="#s-fx">Ефекти</a><a href="#s-fxrec">Запис з ефектом</a><a href="#more">Майстерня й MIDI</a><a href="#help">Якщо щось не так</a>
+</nav>
+
+<section class="band alt" id="find">
+  <div class="wrap">
+    <h2>Який екран у тебе зараз?</h2>
+    <p>Натисни на картинку, схожу на твій екран, — перейдеш до пояснення.</p>
+    <div class="finder">
+      <a href="#s-home"><img data-s="home" alt="">Головний: 8 доріжок</a>
+      <a href="#s-list"><img data-s="list" alt="">Список проєктів</a>
+      <a href="#s-engine"><img data-s="engine" alt="">«Оберіть джерело»</a>
+      <a href="#s-edit"><img data-s="edit" alt="">Швидке редагування звуку</a>
+      <a href="#s-editfull"><img data-s="edit-full" alt="">Повне редагування DX7</a>
+      <a href="#s-seq"><img data-s="seq808" alt="">Секвенсор: кроки</a>
+      <a href="#s-length"><img data-s="seq3" alt="">Скільки кроків (ДОВЖ.)</a>
+      <a href="#s-seqpages"><img data-s="seq5" alt="">Інші сторінки секвенсора</a>
+      <a href="#s-seqmenu"><img data-s="seq-menu" alt="">Меню дій (список)</a>
+      <a href="#s-rec"><img data-s="rec-step" alt="">Запис (КРОК угорі)</a>
+      <a href="#s-mixer"><img data-s="mixer" alt="">Мікшер: ВИМК / СОЛО</a>
+      <a href="#s-save"><img data-s="save" alt="">Зберегти проєкт</a>
+      <a href="#s-arp"><img data-s="arp" alt="">Арпеджіатор</a>
+      <a href="#s-fx"><img data-s="fx1" alt="">Ефекти</a>
+      <a href="#s-env"><img data-s="env" alt="">Обвідна (ENV)</a>
+      <a href="#s-lfo"><img data-s="lfo" alt="">LFO</a>
+    </div>
+    <div class="rec"><b>Загубився на будь-якому екрані?</b> Натисни <b>HOME</b> — повернешся на головний. Передумав щось робити — теж HOME. Щось гуде і не замовкає — <b>HOME + PLAY</b> разом.</div>
+  </div>
+</section>
+
+<section class="band" id="words">
+  <div class="wrap">
+    <h2>Перш ніж почати: три слова</h2>
+    <p>FM-1 з V14 — це не «одна клавіатура з одним звуком», а маленька студія. Уяви гурт із восьми музикантів, де кожен грає своє, а ти — диригент.</p>
+    <div class="words">
+      <div><b>Доріжка</b>Один музикант. Їх 8. Хтось грає ударні, хтось бас, хтось мелодію. Вибрати музиканта — ручка <b>SELECT</b>.</div>
+      <div><b>Рушій</b>На чому музикант грає: DX7 (як класичний синтезатор 80-х), 303 (кислотний бас), 808 (ударні), PSG (звук старих ігрових приставок), PLUCK (щипок струни), SAMPLER (записані звуки).</div>
+      <div><b>Проєкт</b>Уся пісня разом: 8 доріжок, їхні звуки й ноти. Готових проєктів 16, і ще 16 місць для твоїх.</div>
+    </div>
+    <h3>Як читати кнопки на цій сторінці</h3>
+    <ul class="list">
+      <li><b>Натисни</b> — коротко, як дзвоник. <b>Утримай</b> — тримай приблизно пів секунди, поки вгорі екрана не пробіжить смужка.</li>
+      <li><b>K1, K2, K3, K4</b> — чотири ручки праворуч (KNOB 1–4). Що кожна робить зараз, написано в <b>нижньому рядку екрана</b>, в чотирьох кольорових квадратиках: перший квадратик — K1, другий — K2 і так далі. Це найважливіше правило всього приладу.</li>
+      <li>Наймолодший рядок унизу (сірий дрібний текст) — підказка, які ще кнопки тут працюють.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- HOME -->
+<section class="band alt" id="s-home">
+  <div class="wrap">
+    <h2>Головний екран: усі 8 доріжок</h2>
+    <div class="scr">
+      <img class="lcd" data-s="home" alt="Головний екран FM-1: список восьми доріжок">
+      <div>
+        <span class="how">Як сюди потрапити: HOME</span>
+        <p>Це «пульт диригента»: видно всіх восьми музикантів одразу. Такий екран з'являється після увімкнення.</p>
+        <ol class="zones">
+          <li><span><b>120 BPM</b> угорі ліворуч — темп, скільки ударів за хвилину. Більше — швидше.</span></li>
+          <li><span><b>СТОП 01/64</b> (STOP) — музика стоїть, позиція — крок 1 з 64. Коли грає, тут PLAY і числа біжать.</span></li>
+          <li><span><b>ЖИВ.</b> (LIVE) у рамці праворуч — клавіші зараз просто грають. Під час запису тут буде КРОК або REC.</span></li>
+          <li><span><b>UNTITLED</b> — назва проєкту («без назви»). Поруч — версія і яку сторінку кроків показано (СТР. / PAGE 01–16).</span></li>
+          <li><span><b>Рядки 1–8</b> — доріжки. Назва звуку (PIANO 1, 303 SAW, 808 НАБ…), смужка — її ноти, число 100 праворуч — гучність. Підсвічений номер — вибрана доріжка. Напис <b>ВИМК</b> (MUTE) під назвою — ця доріжка зараз мовчить.</span></li>
+          <li><span><b>Нижній рядок</b> — ручки: K1 <b>РІВН.</b> / LEVEL (гучність доріжки), K2 <b>ДЖЕР.</b> / SOURCE (рушій), K3 <b>КРОК</b> / STEP, K4 <b>BPM</b> (темп).</span></li>
+        </ol>
+        <h3>Що тут робити</h3>
+        <ul class="do">
+          <li><b>PLAY</b> — слухати пісню. Ще раз — пауза.</li>
+          <li><b>PRESETS</b> (крутити) — інший проєкт цілком. Обережно: незбережені зміни зникнуть.</li>
+          <li><b>SELECT</b> — вибрати доріжку, <b>K1</b> — зробити її тихіше чи гучніше.</li>
+          <li><b>K4</b> — швидше чи повільніше.</li>
+          <li>Просто грай на клавішах — звучить вибрана доріжка.</li>
+        </ul>
+      </div>
+    </div>
+    <h3>Так виглядає, коли музика грає</h3>
+    <div class="small-lcd">
+      <figure><img class="lcd" data-s="playing" alt="Головний екран під час відтворення"><figcaption><b>Угорі PLAY 18/64</b>Зелені риски біля доріжок — де зараз грає. Сторінка кроків сама перегортається (СТР. 17–32).</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- LIST -->
+<section class="band" id="s-list">
+  <div class="wrap">
+    <h2>Список проєктів (PRESETS)</h2>
+    <div class="scr">
+      <img class="lcd" data-s="list" alt="Екран вибору проєкту">
+      <div>
+        <span class="how">Як сюди потрапити: на головному екрані натисни HOME</span>
+        <p>Це «полиця з піснями». Великими літерами — назва проєкту (тут NEON KEYS), над нею — номер 01 з 16.</p>
+        <ol class="zones">
+          <li><span><b>ЗАВОД. ПРЕСЕТИ</b> (FACTORY PRESETS) — готові проєкти від M-VAVE. Їх не зіпсуєш: змінити можна, а зберегти — лише як свій.</span></li>
+          <li><span><b>SELECT/PRESETS ВІДКР.</b> — крутити SELECT або PRESETS: проєкт одразу відкривається.</span></li>
+          <li><span><b>PLAY ВІДКР.+ГРА</b> — PLAY відкриває й одразу грає. <b>SAVE ПРОЄКТ</b> — перейти до збереження.</span></li>
+          <li><span><b>БІЛІ КЛАВІШІ 1–16</b> — натисни клавішу з номером, і відкриється проєкт з тим номером.</span></li>
+          <li><span><b>K1 БАНК: СВОЇ / ЗАВОД.</b> (K1 BANK: USER / FACTORY) — K1 перемикає полицю: твої або заводські.</span></li>
+        </ol>
+        <p class="out"><b>Вийти:</b> HOME (скасувати).</p>
+      </div>
+    </div>
+    <div class="small-lcd" style="margin-top:18px">
+      <figure><img class="lcd" data-s="list-user" alt="Список своїх проєктів"><figcaption><b>K1 ліворуч — СВОЇ ПРОЄКТИ (USER PROJECTS)</b>EMPTY і жовте «ПОРОЖНЬО — ОБЕРІТЬ ІНШУ» (EMPTY SLOT) означає: у цій комірці ще нічого не збережено.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ENGINE -->
+<section class="band alt" id="s-engine">
+  <div class="wrap">
+    <h2>«Оберіть джерело» (SELECT SOUND SOURCE): інший рушій</h2>
+    <div class="scr">
+      <img class="lcd" data-s="engine" alt="Екран вибору рушія доріжки">
+      <div>
+        <span class="how">Як сюди потрапити: на головному крути ALGORITHM (або K2)</span>
+        <p>Тут вирішуєш, на якому «інструменті» грає вибрана доріжка. Великими блакитними літерами — що вибрано зараз (тут БАС 303).</p>
+        <ol class="zones">
+          <li><span><b>SAVE ЗАСТОС. / HOME НІ</b> (SAVE APPLY / HOME CANCEL) — SAVE погоджується, HOME — передумати. Поки не натиснув SAVE, нічого не змінилося.</span></li>
+          <li><span><b>НОВЕ ДЖЕРЕЛО СКИДАЄ ЗВУК</b> — новий рушій починає з чистого звуку.</span></li>
+          <li><span>Жовте <b>ЗМІНА DRUM/ВИСОТИ ОЧИЩУЄ КРОКИ</b> — якщо міняєш ударні на мелодію чи навпаки, ноти цієї доріжки зітруться.</span></li>
+          <li><span><b>СКАСУВ.: ТРИМАЙ SEQ</b> — якщо таки зітерлося, утримай SEQ і вибери СКАС./ПОВТ. (повернути).</span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDIT -->
+<section class="band" id="s-edit">
+  <div class="wrap">
+    <h2>Звук доріжки: швидке редагування</h2>
+    <div class="scr">
+      <img class="lcd" data-s="edit" alt="Екран швидкого редагування звуку DX7">
+      <div>
+        <span class="how">Як сюди потрапити: вибери доріжку SELECT, натисни EDIT</span>
+        <p>Тут міняєш звук одного музиканта. Угорі — рушій і режим (DX7 ШВИД. РЕД. — швидке редагування DX7).</p>
+        <ol class="zones">
+          <li><span><b>001/128 PIANO 1</b> — номер і назва звуку. <b>PRESETS ОБРАТИ ЗВУК</b>: крути PRESETS — і доріжка звучить інакше. Готових звуків DX7 — 128.</span></li>
+          <li><span><b>ТРИМ. EDIT</b> — утримай EDIT, щоб дістатися глибших налаштувань (див. нижче).</span></li>
+          <li><span>Підказки: ENV — обвідна, LFO — модуляція (хитання), SEL — масштабування; клавіатура грає.</span></li>
+          <li><span>Ручки: K1 <b>ALGO</b> (схема з'єднання шести «генераторів» DX7), K2 <b>ЗВ.ЗВ.</b> (зворотний зв'язок — звук стає різкішим), K3 <b>ТРАНСП.</b> (вище/нижче), K4 <b>РІВН.</b> (гучність).</span></li>
+        </ol>
+        <p>Для новачка досить PRESETS: крути й слухай, поки не сподобається.</p>
+        <p class="out"><b>Вийти:</b> EDIT ще раз (EDIT НАЗАД) або HOME.</p>
+      </div>
+    </div>
+    <h3>Що крутити в інших рушіях</h3>
+    <div class="scroll"><table class="stack"><thead><tr><th>Рушій</th><th>Що робити</th></tr></thead><tbody>
+      <tr><td>303 · бас</td><td>PRESETS — пилка чи квадрат (два характери). Утримай EDIT, SELECT гортає три сторінки: Cutoff (яскравість), Reso (дзижчання), Decay (як швидко згасає)…</td></tr>
+      <tr><td>808 · ударні</td><td>PRESETS або клавіша вибирає, який барабан налаштовувати (11 штук) чи весь набір KIT.</td></tr>
+      <tr><td>PSG · приставка</td><td>K1–K4: MODE, NOISE (шум), TUNE (висота), RELEASE (згасання після клавіші).</td></tr>
+      <tr><td>PLUCK · струна</td><td>K1–K4: DECAY (згасання), BRIGHT (яскравість), TUNE, RELEASE.</td></tr>
+      <tr><td>SAMPLER</td><td>Перші 8 білих клавіш — 8 записаних звуків. Свої записи — через <a href="#more">Майстерню</a>.</td></tr>
+    </tbody></table></div>
+  </div>
+</section>
+
+<section class="band alt" id="s-editfull">
+  <div class="wrap">
+    <h2>Повне редагування DX7 <span class="tag">можна не чіпати</span></h2>
+    <div class="scr">
+      <img class="lcd" data-s="edit-full" alt="Повне редагування DX7: оператори">
+      <div>
+        <span class="how">Як сюди потрапити: утримай EDIT</span>
+        <p>Це «під капотом» звуку DX7. Звук DX7 складається з шести маленьких генераторів — <b>операторів</b> (ОП1–ОП6). Схема посередині показує, як вони з'єднані: нижні (1, 3, 5) звучать, верхні їх «розфарбовують».</p>
+        <ol class="zones">
+          <li><span><b>НАСТ/РІВ 1/6</b> — сторінка налаштувань (висота й рівень), 1 з 6. SELECT гортає сторінки.</span></li>
+          <li><span>Вибраний оператор підсвічено. Інший — <b>чорні клавіші</b> (на них підписано OP1–OP6).</span></li>
+          <li><span>Ручки: <b>РОЗСТР</b> (трохи розстроїти), <b>ГРУБО</b> і <b>ТОЧН</b> (висота грубо й точно), <b>РІВ.ВИХ</b> (наскільки цей оператор чутно).</span></li>
+        </ol>
+        <p class="out"><b>Вийти:</b> EDIT (EDIT НАЗ.) або HOME. Зіпсував звук — просто вибери інший PRESETS у швидкому редагуванні.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEQ -->
+<section class="band" id="s-seq">
+  <div class="wrap">
+    <h2>Секвенсор: ноти по клітинках</h2>
+    <div class="scr">
+      <img class="lcd" data-s="seq808" alt="Екран секвенсора з кроками ударних">
+      <div>
+        <span class="how">Як сюди потрапити: SEQ</span>
+        <p>Секвенсор — це «музична скринька». Пісню поділено на клітинки-<b>кроки</b>, і прилад грає їх по черзі, по колу. Ти лише вирішуєш, у яких клітинках звучить нота.</p>
+        <ol class="zones">
+          <li><span><b>T8 KICK</b> — доріжка 8 (T8), барабан KICK (бочка — найнижчий удар). Для мелодійної доріжки тут буде рушій, наприклад T1 DX7 КРОКИ. Іншу доріжку — SELECT.</span></li>
+          <li><span><b>ДОВ 64</b> (LEN) — довжина кола: 64 кроки. Вкладки <b>01–16, 17–32…</b> — сторінки по 16 кроків. Перегортати — OCT− / OCT+.</span></li>
+          <li><span><b>16 клітинок</b> — 16 кроків сторінки, як 16 білих клавіш під ними. Помаранчева клітинка з написом <b>HIT</b> — тут б'є барабан (у мелодії тут видно ноту). Клітинка з рискою — тиша. Біла рамка — крок, який ти зараз редагуєш (на картинці 15).</span></li>
+          <li><span><b>1/8 БАЗА</b> (BASIC) — перша з восьми сторінок налаштувань. <b>ALGO ДАЛІ</b> — ALGORITHM гортає ці сторінки.</span></li>
+          <li><span>Ручки: K1 <b>РІВН.</b> (гучність доріжки), K2 <b>КРОК</b> (який крок), K3 <b>DRUM</b> — який барабан (у мелодії тут <b>НОТА</b>), K4 <b>BPM</b>. Угорі <b>EDIT</b> — ти редагуєш; <b>СТЕЖ</b> — екран іде за музикою.</span></li>
+          <li><span>Підказка внизу: PRESETS — крок, OCT — сторінка, HOLD SEQ — меню дій.</span></li>
+        </ol>
+        <h3>Зробити свій ритм — 3 кроки</h3>
+        <ol class="do">
+          <li>SELECT — вибери доріжку (наприклад, 808 — ударні).</li>
+          <li>K3 — вибери ноту або барабан.</li>
+          <li>Натискай білі клавіші — вмикаєш і вимикаєш кроки. Натисни PLAY і слухай.</li>
+        </ol>
+        <p class="out"><b>Вийти:</b> HOME.</p>
+      </div>
+    </div>
+    <div class="small-lcd" style="margin-top:18px">
+      <figure><img class="lcd" data-s="seq808-play" alt="Секвенсор під час відтворення"><figcaption><b>Коли грає</b>Угорі PLAY 14/64, а зелена риска під клітинкою 14 біжить далі — це «голівка» музичної скриньки.</figcaption></figure>
+      <figure><img class="lcd" data-s="seq1" alt="Порожній секвенсор доріжки DX7"><figcaption><b>Порожня доріжка T1 DX7</b>Нот ще немає — у всіх клітинках риски. Знизу K3 — НОТА (C4 — нота «до»).</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="s-length">
+  <div class="wrap">
+    <h2>Скільки кроків у доріжці: 16, 32, 48 чи 64</h2>
+    <div class="scr">
+      <img class="lcd" data-s="seq3" alt="Сторінка 3/8 РИТМ/ЗАПИС, ручка K4 — довжина">
+      <div>
+        <span class="how">SEQ → ALGORITHM до 3/8 РИТМ/ЗАПИС → K4</span>
+        <p>Довжина — це скільки клітинок проходить «музична скринька», перш ніж почати знову. 16 кроків — коротке коло (один такт), 64 — довге (чотири такти). У кожної доріжки своя довжина: ударні можуть крутити 16, а мелодія — 64.</p>
+        <ol class="do">
+          <li>Натисни <b>SEQ</b>.</li>
+          <li><b>SELECT</b> — вибери доріжку.</li>
+          <li>Крути <b>ALGORITHM</b>, поки внизу не з'явиться <b>3/8 РИТМ/ЗАПИС</b> (RHYTHM/REC).</li>
+          <li>Крути <b>K4</b> — над ним <b>ДОВЖ.</b> (LENGTH): 16, 32, 48 або 64.</li>
+          <li>Щоб не зникло після вимкнення — <a href="#s-save">збережи проєкт</a>: SAVE → комірка → SAVE.</li>
+        </ol>
+        <ul class="do" style="margin-top:10px">
+          <li><b>Під час гри</b> нова довжина почне діяти з наступного кола — доти на екрані видно NEXT.</li>
+          <li><b>Скоротив — ноти не зникли.</b> Ноти за межею просто мовчать; подовжиш назад — вони знову грають.</li>
+          <li>Загальну довжину видно вгорі біля <b>ДОВ</b> (LEN). Сторінки по 16 кроків — <b>OCT− / OCT+</b>.</li>
+          <li>Те саме число є й на сторінці <b>5/8 СИНХ / ЦИКЛ</b> (SYNC / LOOP) — там це K3.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="s-seqpages">
+  <div class="wrap">
+    <h2>Інші сторінки секвенсора</h2>
+    <p>У секвенсорі крути <b>ALGORITHM</b> — змінюється лише нижня частина екрана. Номер сторінки — ліворуч (2/8, 3/8…). Клітинки вгорі лишаються ті самі.</p>
+    <div class="small-lcd">
+      <figure><img class="lcd" data-s="seq2" alt=""><figcaption><b>2/8 ДЕТАЛІ КРОКУ</b>Для вибраного кроку: СИЛА (наскільки сильно вдарено), GATE (довжина ноти), ЙМОВ (шанс, що нота прозвучить), АКОРД.</figcaption></figure>
+      <figure><img class="lcd" data-s="seq3" alt=""><figcaption><b>3/8 РИТМ/ЗАПИС</b>СВІНГ (кульгавий, «живий» ритм), КЛІК (метроном), ВІДЛІК (рахунок перед записом), ДОВЖ. — довжина кола: 16, 32, 48 чи 64.</figcaption></figure>
+      <figure><img class="lcd" data-s="seq4" alt=""><figcaption><b>4/8 ФІКСИ</b>Для досвідчених: зв'язати ноти (TIE) і змінити параметр лише на одному кроці.</figcaption></figure>
+      <figure><img class="lcd" data-s="seq5" alt=""><figcaption><b>5/8 СИНХ / ЦИКЛ</b>ТАКТ: INT — свій темп, MIDI — іде за іншим приладом. Якщо PLAY не рушає — тут має бути INT.</figcaption></figure>
+      <figure><img class="lcd" data-s="seq6" alt=""><figcaption><b>6/8 MIDI ДОР.</b>Куди йдуть ноти: ЛОКАЛ — лише в сам прилад. Решта — для роботи з комп'ютером.</figcaption></figure>
+      <figure><img class="lcd" data-s="seq7" alt=""><figcaption><b>7/8 MIDI МАРШРУТ</b>Для роботи з іншими приладами. Новачку можна не чіпати.</figcaption></figure>
+      <figure><img class="lcd" data-s="seq8" alt=""><figcaption><b>8/8 РОЛЬ ДОР.</b>K1: NORMAL — звичайна доріжка; PLAY — для живої гри, не записує; OFF — мовчить. ВХ.КН — MIDI-канал.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="s-seqmenu">
+  <div class="wrap">
+    <h2>Меню дій: копіювати, стерти, скасувати</h2>
+    <div class="scr">
+      <img class="lcd" data-s="seq-menu" alt="Меню дій секвенсора">
+      <div>
+        <span class="how">Як сюди потрапити: утримай SEQ</span>
+        <p>Список дій. Угорі — де ти зараз: доріжка T1, КРОК 01, СТР. 1; <b>БУФ ПОРОЖН</b> — ти ще нічого не скопіював.</p>
+        <ol class="zones">
+          <li><span><b>SELECT ДІЯ</b> (ACTION) — крути SELECT, щоб вибрати рядок. <b>SAVE ВИКОНАТИ</b> — зробити.</span></li>
+          <li><span><b>КОП. КРОК / КОП.СТОР. / КОП. ДОР.</b> (COPY STEP / PAGE / TRACK) — скопіювати крок, сторінку чи всю доріжку. Потім вибери, куди, і <b>ВСТ.</b> (вставити) — SAVE.</span></li>
+          <li><span>Нижче в списку є ще: очистити доріжку, скасувати й повернути (СКАС./ПОВТ.), назва звуку, Bluetooth.</span></li>
+        </ol>
+        <p class="out"><b>Вийти:</b> HOME.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="s-rec">
+  <div class="wrap">
+    <h2>Запис: КРОК або REC угорі</h2>
+    <div class="scr">
+      <img class="lcd" data-s="rec-step" alt="Покроковий запис: напис КРОК угорі">
+      <div>
+        <span class="how">Як сюди потрапити: REC, коли музика стоїть</span>
+        <p>Угорі праворуч замість ЖИВ. (LIVE) загорілося <b>КРОК</b> (STEP). Унизу: <b>ПО КРОКАХ: ГРАЙТЕ — REC КІНЕЦЬ</b> (STEP REC — PLAY KEYS, REC TO FINISH).</p>
+        <ul class="do">
+          <li>Грай ноти по одній. Щойно відпустиш клавіші — прилад сам переходить на наступну клітинку. Не поспішай: час тут не важливий.</li>
+          <li>Натиснув кілька клавіш разом — вони ляжуть в одну клітинку (акорд).</li>
+          <li>Закінчити — ще раз <b>REC</b>.</li>
+        </ul>
+        <p><b>Запис наживо:</b> натисни PLAY, потім REC — угорі буде REC. Грай під музику, прилад сам вирівняє ноти. REC — кінець.</p>
+        <p class="hint">Записує лише доріжка з роллю NORMAL (сторінка 8/8 секвенсора).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MIXER -->
+<section class="band alt" id="s-mixer">
+  <div class="wrap">
+    <h2>Мікшер: хто голосніше, хто мовчить</h2>
+    <div class="scr">
+      <img class="lcd" data-s="mixer" alt="Мікшер: клітинки ВИМК і СОЛО">
+      <div>
+        <span class="how">Як сюди потрапити: GLO</span>
+        <p>Мікшер — це «пульт гучності» для восьми музикантів. Угорі: <b>МІКС 8 ДОР.</b> (MIX 8 TRACKS) і підказка <b>КЛ. 1–8 ВИМК. 9–16 СОЛО</b> (KEYS 1-8 MUTE 9-16 SOLO).</p>
+        <ol class="zones">
+          <li><span><b>Верхні два ряди ВИМК (MUTE) 1–8</b> — білі клавіші 1–8. Натиснув — музикант замовк; ще раз — знову грає. Кольорова клітинка — доріжку зараз вимкнено (на картинці — 6 і 7).</span></li>
+          <li><span><b>Нижні два ряди СОЛО (SOLO) 1–8</b> — білі клавіші 9–16. Соло — чути лише цю доріжку (або кілька вибраних).</span></li>
+          <li><span>Ручки: <b>ДОР. 1 … ДОР. 4</b> (TRACK 1–4) — гучність чотирьох доріжок. SELECT перемикає на доріжки 5–8.</span></li>
+        </ol>
+        <p class="out"><b>Вийти:</b> GLO або HOME.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SAVE -->
+<section class="band" id="s-save">
+  <div class="wrap">
+    <h2>Зберегти проєкт <span class="tag ok">перевірено на приладі</span></h2>
+    <div class="warn" style="margin-top:0">Поки не зберіг — усе твоє живе лише до вимкнення. Вимкнув прилад або перемкнув проєкт — зміни зникли.</div>
+    <div class="scr" style="margin-top:18px">
+      <img class="lcd" data-s="save" alt="Екран збереження проєкту">
+      <div>
+        <span class="how">Як сюди потрапити: SAVE</span>
+        <ol class="zones">
+          <li><span><b>СВОЇ 01/16 EMPTY</b> (USER) — у яку з 16 твоїх комірок зберігаєш, і що там зараз (EMPTY — порожньо). Інша комірка — SELECT або PRESETS.</span></li>
+          <li><span><b>РОБОЧА НАЗВА: UNTITLED</b> (WORKING NAME) — назва. Змінити: <b>K1 КУРСОР</b> / CURSOR (яка літера), <b>K2 ЛІТЕРА</b> / LETTER (на яку). Можна не міняти.</span></li>
+          <li><span><b>SAVE ЗАПИС ПРОЄКТУ</b> — натисни SAVE ще раз, і проєкт записано. Якщо комірка зайнята — ще раз SAVE, щоб замінити.</span></li>
+          <li><span><b>READY</b> — прилад готовий записувати.</span></li>
+        </ol>
+        <p class="out"><b>Передумав:</b> HOME СКАСУВ.</p>
+        <p class="hint">Потім відкрити: HOME → K1 ліворуч (СВОЇ) → вибери номер. Перевірено на справжньому приладі: після вимкнення збережене лишається.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ARP -->
+<section class="band alt" id="s-arp">
+  <div class="wrap">
+    <h2>Арпеджіатор: затиснув акорд — грає сам</h2>
+    <div class="scr">
+      <img class="lcd" data-s="arp" alt="Налаштування арпеджіатора, сторінка 1">
+      <div>
+        <span class="how">Увімкнути: натисни ARP. Налаштувати: утримай ARP</span>
+        <p>Арпеджіатор бере ноти, які ти тримаєш, і грає їх по черзі, одну за одною. Затисни три клавіші — і почуєш «перебір».</p>
+        <ol class="zones">
+          <li><span><b>АРПЕДЖІАТОР T1</b> — для якої доріжки. Інша — SELECT. <b>OFF — НАТИСНІТЬ ARP</b>: зараз вимкнено.</span></li>
+          <li><span><b>1/2 НОТИ</b> — перша з двох сторінок. ALGO ДАЛІ — друга.</span></li>
+          <li><span>Ручки: <b>ШВИД</b> (як часто: 1/16 — швидко), <b>НАПРЯМ</b> (UP — знизу вгору), <b>ДІАП.</b> (на скільки октав), <b>GATE</b> (довжина кожної ноти).</span></li>
+        </ol>
+        <p class="out"><b>Вийти:</b> HOME НАЗАД. Вимкнути — ARP.</p>
+      </div>
+    </div>
+    <div class="small-lcd" style="margin-top:18px">
+      <figure><img class="lcd" data-s="arp2" alt="Налаштування арпеджіатора, сторінка 2"><figcaption><b>2/2 SWING / HOLD</b>СВІНГ — «кульгавий» ритм. HOLD — акорд грає далі, навіть коли відпустив клавіші; новий акорд — відпусти все й зіграй інший.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- FX -->
+<section class="band" id="s-fx">
+  <div class="wrap">
+    <h2>Ефекти: луна й відлуння</h2>
+    <p>Два ефекти: <b>реверберація</b> (звук, ніби в залі) і <b>затримка</b> (відлуння, повтори). Кожна доріжка сама вирішує, скільки ефекту їй дати.</p>
+    <div class="small-lcd">
+      <figure><img class="lcd" data-s="fx1" alt=""><figcaption><b>FX — сторінка доріжки</b>РЕВ.ПОС — скільки звуку в «зал», ЗАТ.ПОС — у відлуння (0 — без ефекту). ГУЧ.ДОР — гучність доріжки, ALL RET — загальна гучність ефектів. SELECT — інша доріжка.</figcaption></figure>
+      <figure><img class="lcd" data-s="fx2" alt=""><figcaption><b>PRESETS → СПІЛЬНІ FX</b>Однакові для всіх: РЕВ.ЧАС (який великий «зал»), ДІЛЕННЯ (як часто повтори), ЗВ.ЗВ. (скільки повторів), ПОВЕРН (гучність).</figcaption></figure>
+      <figure><img class="lcd" data-s="fx3" alt=""><figcaption><b>PRESETS → ЗАТРИМ./ТАП SEQ</b>СИНХ ON — відлуння в такт музиці. Стукай SEQ у ритм — прилад підхопить темп.</figcaption></figure>
+    </div>
+    <p class="hint">Настукати темп з будь-якого місця: утримуй HOME і стукай SEQ.</p>
+  </div>
+</section>
+
+<section class="band alt" id="s-fxrec">
+  <div class="wrap">
+    <h2>Записати звук разом зі зміною ефекту</h2>
+    <p>Хочеш, щоб у записі реверберація чи відлуння наростали й стихали? Спершу важливе: <b>сама пісня в FM-1 рух ефекту не запам'ятовує.</b> Секвенсор пам'ятає ноти, а крутіння ручки FX — ні, навіть під час REC. Тому записуємо не пісню, а <b>сам звук</b> — на комп'ютер, поки ти крутиш ручки.</p>
+    <div class="scr">
+      <img class="lcd" data-s="fx1" alt="Екран FX: посили на реверберацію й затримку">
+      <div>
+        <span class="how">Найкращий спосіб: запис на комп'ютер через USB</span>
+        <ol class="do">
+          <li>Підключи FM-1 до комп'ютера кабелем <b>USB-C, який передає дані</b> (не лише заряджає).</li>
+          <li>На комп'ютері відкрий програму запису звуку (на Mac — наприклад, GarageBand чи QuickTime) і вибери <b>FM-1 як вхід звуку</b>.</li>
+          <li>Натисни запис у програмі, потім <b>PLAY</b> на FM-1.</li>
+          <li>Поки грає, натисни <b>FX</b> і <b>SELECT</b> вибери доріжку. Крути <b>K1</b> — більше чи менше «залу» (РЕВ.ПОС), <b>K2</b> — більше чи менше відлуння (ЗАТ.ПОС).</li>
+          <li>Зупини PLAY і запис. У файлі буде саме те, що ти чув, разом з усіма змінами ефекту.</li>
+        </ol>
+        <p>Чому так найкраще: немає жодних лімітів, міняти ефект можна плавно й скільки завгодно, як на живому виступі.</p>
+        <p class="hint">Гучність запису теж залежить від ручки MASTER. Як саме FM-1 називається в списку звукових пристроїв комп'ютера, на приладі ще не перевірено.</p>
+      </div>
+    </div>
+    <h3>А що можна запам'ятати в самій пісні</h3>
+    <ul class="list">
+      <li><b>Інше значення звуку на одному кроці</b> — сторінка секвенсора <a href="#s-seqpages">4/8 ФІКСИ</a> (LOCKS). Наприклад, на одному ударі бас яскравіший. Це налаштування самого звуку, а не ефекту; таких фіксів на весь проєкт лише 16, і кожен діє один крок.</li>
+      <li><b>Один рівень ефекту для доріжки</b> — те, що виставив у FX, зберігається з проєктом (SAVE), але як одне число, без руху.</li>
+      <li><b>Ефект, що змінюється сам на кожному колі</b>, — лише з програмою на комп'ютері, яка надсилає FM-1 повідомлення MIDI CC91 (посил на реверберацію). Це для досвідчених.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="s-env">
+  <div class="wrap">
+    <h2>Обвідна (ENV) і LFO <span class="tag">можна не чіпати</span></h2>
+    <div class="small-lcd">
+      <figure id="s-env-fig"><img class="lcd" data-s="env" alt=""><figcaption><b>ENV — як звук починається й згасає</b>Лінія — «форма» звуку в часі. Ручки: АТАКА (як швидко з'являється), СПАД, УТРИМ. (наскільки тримається), ЗАТУХ. (як згасає після клавіші). ADSR OFF — поки не крутиш, звук такий, як задумано; покрутиш — увімкнеться. Зіграй ноту знову, щоб почути.</figcaption></figure>
+      <figure id="s-lfo"><img class="lcd" data-s="lfo" alt=""><figcaption><b>LFO — «хитання» звуку</b>Звук ритмічно гойдається, як голос з вібрато. Для DX7: WAVE — форма хитання (SINE — плавно), ШВИД. — як швидко, PMD — наскільки хитається висота, AMD — гучність. 0 — не хитається. В інших рушіях тут ГЛИБ. (0 — вимкнено) і ЦІЛЬ: гучність або ліво-право.</figcaption></figure>
+    </div>
+    <p class="out"><b>Вийти:</b> ENV чи LFO ще раз, або HOME.</p>
+  </div>
+</section>
+
+<!-- MORE -->
+<section class="band alt" id="more">
+  <div class="wrap">
+    <h2>Майстерня, MIDI, резервні копії</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>Майстерня — FM-1 на комп'ютері</h3>
+        <p>Сторінка M-VAVE у браузері, яка грає як FM-1 і вміє передавати в прилад звуки й записи: <a href="https://open.m-vave.com/fm1-workbench">open.m-vave.com/fm1-workbench</a>.</p>
+        <ul class="list">
+          <li>Відкривай у <b>Chrome або Edge</b>, кабель USB-C — той, що передає дані.</li>
+          <li>Свої записані звуки — «Проєкти й звуки» (Projects &amp; sounds) → «Банк семплів на 8 комірок» (8-slot sample bank). Звуки DX7 з інтернету (.syx) — «Окрема бібліотека звуків» (Independent voice library).</li>
+          <li>Вкладку «Оновлення пристрою» (Device update) без потреби не чіпай: вона записує прошивку.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Грати з іншої клавіатури</h3>
+        <p>Підключи MIDI-клавіатуру. Канал на ній = доріжка: <b>1–7 → доріжки 1–7, канал 10 → доріжка 8</b>.</p>
+        <h3>Резервні копії й повернення на V15</h3>
+        <p>Перед записом V14 зроби повну копію флешу в програмі спільноти M&#8209;Flasher (BACKUP FULL FLASH) і збережи її не лише на одному комп'ютері. Повернути прилад як було — відновити цю копію через M&#8209;Flasher або в Майстерні «Відновити заводську V15». Свої пісні зберігай у Майстерні як файли .fm1, семпли — .fm1s.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="help">
+  <div class="wrap">
+    <h2>Якщо щось не так</h2>
+    <div class="scroll"><table class="stack"><thead><tr><th>Що бачиш</th><th>Що зробити</th></tr></thead><tbody>
+      <tr><td>Не розумію, де я</td><td>HOME — завжди на головний.</td></tr>
+      <tr><td>Тиша</td><td>MASTER зліва вгорі — не до упору ліворуч (на екрані MASTER ВИМК.). Потім GLO: чи не підсвічено ВИМК для доріжки.</td></tr>
+      <tr><td>PLAY, але нічого не рухається</td><td>SEQ → ALGORITHM до 5/8 СИНХ / ЦИКЛ → K1 на INT.</td></tr>
+      <tr><td>Доріжка не грає</td><td>У неї немає нот (порожні клітинки), вона ВИМК у мікшері, гучність 0 або роль OFF (8/8).</td></tr>
+      <tr><td>Ноти зависли, гуде</td><td>HOME + PLAY разом.</td></tr>
+      <tr><td>Зміни зникли після вимкнення</td><td>Не було SAVE. Наступного разу: SAVE → комірка → SAVE.</td></tr>
+      <tr><td>Не записує</td><td>Роль доріжки PLAY — постав NORMAL на сторінці 8/8.</td></tr>
+      <tr><td>Ноти зітерлися після зміни рушія</td><td>Утримай SEQ → СКАС./ПОВТ. → SAVE.</td></tr>
+    </tbody></table></div>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">
+    <p>Картинки — екран симулятора з Майстерні FM1 Open V14 (англійська й українська збірки), заводський проєкт 1. Пояснення — за вбудованим посібником Майстерні V14, <a href="https://github.com/m-vave/fm1_open">описом V14 від M-VAVE</a> і словником написів прошивки. На справжньому приладі перевірено запис прошивки, звук і збереження (грудень 2026); решту кроків узято з посібника. Неофіційна інструкція; основна сторінка — <a href="../">FM-1 у картинках</a>.</p>
+  </div>
+</footer>
+
+<script>
+(()=>{
+ const imgs=[...document.querySelectorAll('img[data-s]')];
+ function set(lang){
+  for(const i of imgs){const s=i.dataset.s;i.onerror=lang==='en'?()=>{i.onerror=null;i.src='img/uk-'+s+'.png';i.title='Англійської картинки немає — показано українську'}:null;i.src='img/'+lang+'-'+s+'.png'}
+  for(const b of document.querySelectorAll('.lang button'))b.setAttribute('aria-pressed',b.dataset.lang===lang);
+  try{localStorage.setItem('fm1-guide-lang',lang)}catch(e){}
+ }
+ document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(b.dataset.lang)});
+ let l='uk';try{l=localStorage.getItem('fm1-guide-lang')||'uk'}catch(e){}
+ set(l);
+ for(const t of document.querySelectorAll('table.stack')){const h=[...t.tHead.rows[0].cells].map(c=>c.textContent.trim());for(const r of t.tBodies[0].rows)[...r.cells].forEach((c,i)=>{if(h[i])c.dataset.l=h[i]})}
+})();
+</script>
+</body>
+</html>
