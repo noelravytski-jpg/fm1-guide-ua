@@ -137,6 +137,7 @@ h2 .tag{font-size:15px;margin-left:6px}
 .banks div{border-radius:12px;padding:14px 6px;text-align:center;color:#fff;font-size:15px}
 .banks b{display:block;font:800 30px "Exo 2",sans-serif}
 .b1{background:#2b2d31}.b2{background:#2f6fe4}.b3{background:#7a4cc2}.b4{background:#e8372c}
+.scrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:16px;margin-top:14px}.scrs figure{background:var(--panel);border-radius:14px;padding:12px}.alt .scrs figure{background:var(--bg)}.scrs svg.d{max-width:240px;margin:0 auto}.scrs figcaption{font-size:14.5px}
 .list{margin:0;padding-left:1.2em}.list li{margin-bottom:8px}
 .recipes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
 .recipes div{background:var(--panel);border-radius:16px;padding:16px}
@@ -308,6 +309,8 @@ h2 .tag{font-size:15px;margin-left:6px}
       <p>When you change something, a hint pops up in the middle for a second (for example <code>Octave +1</code> or <code>Preset Saved</code>) and disappears by itself.</p>
     </div>
   </div>
+<div class="wrap"><p class="hint" style="margin-top:22px"><b>What the screens look like.</b> Here and in the sections below these are drawings, not photos. Marked <span class="tag t15">V15</span>: drawn from captures of the real V15 firmware in the <a href="https://fuleo.github.io/fm1-guide/">fuleo guide</a>. Marked <span class="tag">manual</span>: texts from the boxed manual, laid out like the V15 captures, so the device may look slightly different. V16 screens may differ.</p><h3>Windows that pop up for a second</h3><div class="scrs"><figure><div data-lcd="list"></div><figcaption><span class="tag">manual</span> Turn PRESETS and a list appears with the current sound highlighted. After 128 comes 001 again. Names are from the V15 factory set.</figcaption></figure><figure><div data-lcd="alg"></div><figcaption><span class="tag">manual</span> Turn ALGORITHM to see how the 6 operators are connected. This is algorithm 5: three pairs, the upper (dark) one shakes the lower one, and you hear 1, 3 and 5. The yellow loop: 6 shakes itself.</figcaption></figure><figure><div data-lcd="oct"></div><figcaption><span class="tag">manual</span> Press OCT+ to see how many octaves you are shifted. 0 means unchanged.</figcaption></figure><figure><div data-lcd="tr"></div><figcaption><span class="tag">manual</span> Hold OCT+ and turn ALGORITHM. Reset everything: OCT− and OCT+ together.</figcaption></figure><figure><div data-lcd="saved"></div><figcaption><span class="tag">manual</span> Hold SAVE: the sound is saved.</figcaption></figure></div>
+  </div>
 </section>
 
 <section class="band" id="octave">
@@ -370,6 +373,7 @@ h2 .tag{font-size:15px;margin-left:6px}
         <p class="hint">The order changes the sound. Distortion after the echo "dirties" the repeats too; distortion before the echo dirties only the note, and the repeats stay clean.</p>
       </div>
     </div>
+  <h3>What the effects screen looks like</h3><div class="scrs"><figure><div data-lcd="fx"></div><figcaption><span class="tag t15">V15</span> SELECT moves the red dot between effects. KNOB 4 to the right switches the effect on and its box turns light (here Reverb). The bottom line shows what the knob you turn changes: <code>Type: Hall</code> is the kind of reverb.</figcaption></figure></div>
   </div>
 </section>
 
@@ -385,6 +389,7 @@ h2 .tag{font-size:15px;margin-left:6px}
       <div class="card"><b>Tempo</b>: speed, 30–300 beats per minute (BPM): 60 is one beat every second, 120 is a lively pop song.<br><b>Octave</b>: how many octaves the pattern spreads over (1–4): for example, with 2 the notes play, then the same again one octave higher.</div>
       <div class="card">Page 2 (turn SELECT): <b>Gate</b>: shorter notes ("tick-tick") or longer ones (lasting until the next one). <b>Swing</b>: every second note comes a little late, so the rhythm "sways". <b>Latch</b>: the pattern keeps playing even after you let go of the keys, so your hands are free to turn knobs.</div>
     </div>
+  <h3>What the arpeggiator screen looks like</h3><div class="scrs"><figure><div data-lcd="arp1"></div><figcaption><span class="tag">manual</span> Page 1. Four boxes for four knobs, in the same order: KNOB 1 Mode (note order), KNOB 2 Octave, KNOB 3 Rate (how often), KNOB 4 Tempo.</figcaption></figure><figure><div data-lcd="arp2"></div><figcaption><span class="tag">manual</span> Turn SELECT right for page 2: KNOB 1 Gate, KNOB 2 Swing, KNOB 3 Latch.</figcaption></figure></div>
   </div>
 </section>
 
@@ -454,6 +459,7 @@ h2 .tag{font-size:15px;margin-left:6px}
       <div><b>To fit a song</b><br>Transpose (OCT± and ALGORITHM) also works while a melody is playing.</div>
     </div>
     <p class="hint">This section comes from a user guide for V15 firmware (<a href="https://fuleo.github.io/fm1-guide/sequencer.html">fuleo.github.io/fm1-guide</a>), not from the official manual. It has three pages in SEQ, while the official manual has two, so compare with what you see on the screen.</p>
+  <h3>What the sequencer screen looks like</h3><div class="scrs"><figure><div data-lcd="seq1"></div><figcaption><span class="tag t15">V15</span> Page 1: Pattern is the melody number, Clear erases, Chain plays several melodies in a row, Step sets how many steps play.</figcaption></figure><figure><div data-lcd="seq2"></div><figcaption><span class="tag t15">V15</span> Page 2: Voice is this melody's sound, then Rate, Tempo, and Gate (note length).</figcaption></figure><figure><div data-lcd="seq3"></div><figcaption><span class="tag t15">V15</span> Page 3: Swing makes the rhythm sway. The sources do not explain Sync and Transpose.</figcaption></figure><figure><div data-lcd="clr"></div><figcaption><span class="tag t15">V15</span> Turn KNOB 2 (Clear) and the device asks: KNOB 3 erases a step, KNOB 4 the whole melody, KNOB 2 cancels.</figcaption></figure></div>
   </div>
 </section>
 
@@ -711,6 +717,7 @@ h2 .tag{font-size:15px;margin-left:6px}
         <p class="hint">That's how the manual from the box describes it. On <b>V16</b>, a bank reset brings the sounds back to the last loaded set, not to the factory ones, and the knobs there are different.</p>
       </div>
     </div>
+  <h3>What these screens look like</h3><div class="scrs"><figure><div data-lcd="env"></div><figcaption><span class="tag">manual</span> ENV: one column per knob — Attack, Decay, Sustain, Release. More blocks, higher value. The heights here are just an example.</figcaption></figure><figure><div data-lcd="lfo"></div><figcaption><span class="tag">manual</span> LFO page 1: Wave, Speed, PMD, AMD. Turn SELECT right for page 2: Delay, Pitch Sens, Lfo Sync, Osc Sync.</figcaption></figure><figure><div data-lcd="edit"></div><figcaption><span class="tag">manual</span> EDIT with the OP1 key pressed: page 1 of 6, Rate 1–4. SELECT pages on: Level, tuning, sensitivity, scaling. The manual does not say how the bottom line is labelled.</figcaption></figure><figure><div data-lcd="glo"></div><figcaption><span class="tag">manual</span> GLO page 2: KNOB 1 Reset Patches brings back the factory sounds (then KNOB 4 yes, KNOB 1 no), KNOB 2 Globe Save stores the settings.</figcaption></figure></div>
   </div>
 </section>
 
@@ -893,6 +900,43 @@ document.getElementById('fwt').innerHTML=FW.map(r=>`<tr><td><b>${r[0]}</b></td><
 const T=[['Lost in the menus','Press HOME'],['The sound is suddenly too low or too high','Press OCT− and OCT+ together'],['Disable SEQ to enter','Switch off the sequencer (SEQ), then switch on ARP'],['Disable ARP to enter','Switch off the arpeggiator (ARP), then switch on SEQ'],['Enable SEQ first','Press SEQ first'],['In the sequencer the sound is 001 and PRESETS doesn’t change it (V15)','That’s how it should be: change the melody’s sound in SEQ, page 2, KNOB 1 (Voice), then SAVE'],['The device won’t switch on after an update','See the “Rescue” section: hold OCT− and switch on, install the firmware again'],['Dexed sent the sounds, but nothing happened','Check that the FM-1 is chosen as the output in Dexed and that the cable carries data, not just charging'],['The modulation wheel or pedal on another keyboard doesn’t work','Set the keyboard to MIDI channel 1'],['The melody is gone after switching off','Next time, hold SAVE until Preset Saved appears'],['LOW BATTERY fills the whole screen','Charge through USB-C'],['No sound from the speaker','Check MASTER and whether headphones are plugged in: with them the speaker stays silent'],['Noise in the headphones, or the speaker doesn’t turn off','Use headphones with an ordinary TRS plug'],['I’ve messed everything up and want it like new','GLO → page 2 → Reset Patches (see above)']];
 document.getElementById('trb').innerHTML=T.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join('');
 }
+
+/* LCD schematics. Look: V15 captures in fuleo.github.io/fm1-guide (SEQ, FX); texts: boxed manual, V15 factory bank, fm1_open/app/screen.c (algorithm 5). */
+const LCD={
+ list:{top:'002 ORGAN 1',list:['128 WHAT IF','001 PIANO 1','002 ORGAN 1','003 SYN LEAD 1','004 SYN PAD 1'],hl:2,bot:''},
+ alg:{alg:[[1,0,0],[1,1,0],[2,0,0],[2,1,0],[3,0,0],[3,1,1]],bot:''},
+ oct:{pop:['Octave','+1'],bot:''},
+ tr:{pop:['Transpose +5'],bot:''},
+ saved:{pop:['Preset Saved'],bot:''},
+ fx:{fx:[['Filter',0],['Reverb',1],['Delay',0],['Distort|ion',0],['Chorus',0],['Phaser',0]],sel:1,bot:'Type: Hall'},
+ arp1:{cards:[['Mode'],['Octave'],['Rate'],['Tempo']],bot:'1/2 Arpeggio'},
+ arp2:{cards:[['Gate'],['Swing'],['Latch'],null],bot:'2/2 Arpeggio'},
+ seq1:{cards:[['Pattern','1'],['Clear'],['Chain','1'],['Step','16']],bot:'1/3 Sequencer'},
+ seq2:{cards:[['Voice','1'],['Rate','1/8T'],['Tempo','120'],['Gate','80%']],bot:'2/3 Sequencer'},
+ seq3:{cards:[['Swing','50%'],['Sync','OFF'],['Transpose','0'],null],bot:'3/3 Sequencer'},
+ clr:{lines:['Clear Step Turn the','K3','Clear Pattern Turn','the K4','Cancel Clear Turn the','K2'],bot:'1/3 Sequencer'},
+ env:{env:[['Attack',2],['Decay',4],['Sustain',6],['Release',3]],bot:''},
+ lfo:{cards:[['Wave'],['Speed'],['PMD'],['AMD']],bot:'1/2 LFO'},
+ edit:{cards:[['Rate 1'],['Rate 2'],['Rate 3'],['Rate 4']],bot:'1/6'},
+ glo:{cards:[['Reset|Patches'],['Globe|Save'],null,null],bot:'2/2'}
+};
+function lcd(o){
+ const F='font-family="Exo 2,sans-serif"',T=(x,y,s,sz,c,a)=>`<text x="${x}" y="${y}" font-size="${sz}" fill="${c}" ${F}${a?` text-anchor="${a}"`:''}>${s}</text>`;
+ const ml=(x,y,s,sz,c,lh)=>s.split('|').map((p,i,a)=>T(x,y+(i-(a.length-1)/2)*lh,p,sz,c,'middle')).join('');
+ let s=`<rect width="240" height="240" rx="12" fill="#6b6d71"/>`;
+ s+=T(8,25,o.top||'001 PIANO 1',17,'#fff')+`<rect x="204" y="11" width="28" height="17" rx="3" fill="#2a2" stroke="#bfb" stroke-width="1.5"/><path d="M212 14v11M219 14v11M226 14v11" stroke="#bfb" stroke-width="1.5"/><path d="M0 36H240M0 204H240" stroke="#3d3f43" stroke-width="2"/>`;
+ s+=`<rect x="26" y="210" width="188" height="24" rx="6" fill="#ececec"/>`+(o.bot?T(120,228,o.bot,15,'#1b1b1b','middle'):'');
+ if(o.cards)o.cards.forEach((c,i)=>{if(!c)return;const x=14+(i%2)*114,y=44+(i>>1)*80;s+=`<rect x="${x}" y="${y}" width="98" height="70" rx="8" fill="#e6e6e6" stroke="#3d3f43" stroke-width="1.5"/>`+(c[1]?ml(x+49,y+30,c[0],14,'#1b1b1b',15)+T(x+49,y+54,c[1],13,'#1b1b1b','middle'):ml(x+49,y+40,c[0],14,'#1b1b1b',16))});
+ if(o.fx)o.fx.forEach((f,i)=>{const x=10+(i%3)*76,y=46+(i>>2?0:0)+(i>2?80:0);s+=`<rect x="${x}" y="${y}" width="68" height="58" rx="8" fill="${f[1]?'#ececec':'#45474b'}" stroke="#2b2d31" stroke-width="1.5"/>`+ml(x+34,y+34,f[0],13,f[1]?'#1b1b1b':'#ddd',15);if(i===o.sel)s+=`<circle cx="${x+34}" cy="${y+67}" r="4" fill="#e8372c"/>`});
+ if(o.list)o.list.forEach((n,i)=>{const y=42+i*32;if(i===o.hl)s+=`<rect x="10" y="${y}" width="220" height="28" rx="5" fill="#ececec"/>`;s+=T(20,y+20,n,15,i===o.hl?'#1b1b1b':'#fff')});
+ if(o.pop)s+=`<rect x="30" y="${o.pop.length>1?78:98}" width="180" height="${o.pop.length>1?84:44}" rx="10" fill="#ececec" stroke="#2b2d31" stroke-width="2"/>`+o.pop.map((p,i,a)=>T(120,(a.length>1?112:126)+i*32,p,i?26:17,'#1b1b1b','middle')).join('');
+ if(o.lines)s+=o.lines.map((l,i)=>T(120,62+i*25,l,15,'#fff','middle')).join('');
+ if(o.env)o.env.forEach((e,i)=>{const x=14+i*56;s+=T(x+22,56,e[0],11,'#fff','middle');for(let b=0;b<8;b++)s+=`<rect x="${x+6}" y="${184-b*15}" width="32" height="11" rx="2" fill="${b<e[1]?'#ececec':'#55575b'}"/>`});
+ if(o.alg){const P=o.alg.map(a=>[28+a[0]*46,172-a[1]*52]);o.alg.forEach((a,i)=>{const[x,y]=P[i];if(a[1])s+=`<path d="M${x} ${y+16}V${y+36}" stroke="#ddd" stroke-width="2"/>`;else s+=`<path d="M${x} ${y+16}V${y+26}" stroke="#ddd" stroke-width="2"/>`;if(a[2])s+=`<path d="M${x} ${y-16}V${y-24}H${x+26}V${y+26}H${x}" fill="none" stroke="#ffc400" stroke-width="2"/>`});s+=`<path d="M${P[0][0]} 198H${P[4][0]}" stroke="#ddd" stroke-width="2"/>`;P.forEach(([x,y],i)=>s+=`<rect x="${x-17}" y="${y-16}" width="34" height="32" rx="5" fill="${o.alg[i][1]?'#45474b':'#ececec'}" stroke="#2b2d31" stroke-width="1.5"/>`+T(x,y+6,i+1,16,o.alg[i][1]?'#fff':'#1b1b1b','middle'))}
+ const words=[o.top||'001 PIANO 1',...(o.cards||[]).filter(Boolean).map(c=>c.join(' ').replace('|',' ')),...(o.fx||[]).map(f=>f[0].replace('|','')),...(o.list||[]),...(o.pop||[]),...(o.lines||[]),...(o.env||[]).map(e=>e[0]),o.bot].filter(Boolean).join(', ');
+ return `<svg class="d" viewBox="0 0 240 240" role="img" aria-label="Screen diagram: ${words}">${s}</svg>`;
+}
+document.querySelectorAll('[data-lcd]').forEach(e=>e.innerHTML=lcd(LCD[e.dataset.lcd]));
 </script>
 </body>
 </html>
