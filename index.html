@@ -387,7 +387,7 @@ h2 .tag{font-size:15px;margin-left:6px}
     <p class="hint">Для Order клавіші натиснуто в порядку мі → до → соль. Random кожного разу інший, тут лише приклад.</p>
     <div class="grid2" style="margin-top:14px">
       <div class="card"><b>Tempo</b> — швидкість, 30–300 ударів за хвилину (BPM): 60 — один удар щосекунди, 120 — бадьора поп-пісня.<br><b>Octave</b> — на скільки октав розтягнути перебір (1–4): наприклад, 2 — ноти зіграються, потім те саме на октаву вище.</div>
-      <div class="card">Сторінка 2 (крути SELECT): <b>Gate</b> — ноти коротші («тик-тик») чи довші (тягнуться до наступної), <b>Swing</b> — кожна друга нота трохи запізнюється, ритм «погойдується», <b>Latch</b> — перебір грає далі, навіть коли відпустив клавіші: руки вільні, щоб крутити ручки.</div>
+      <div class="card">Сторінка 2 (крути SELECT): <b>Gate</b> — ноти коротші («тик-тик») чи довші (тягнуться до наступної), <b>Swing</b> — кожна друга нота трохи запізнюється, ритм «погойдується», <b>Latch</b> — перебір грає далі, навіть коли відпустив клавіші: руки вільні, щоб крутити ручки. <b>Sync</b> (KNOB 4) — перебір іде за темпом комп'ютера чи іншого приладу (MIDI Clock).</div>
     </div>
   <h3>Так виглядає екран арпеджіатора</h3><div class="scrs"><figure><div data-lcd="arp1"></div><figcaption><span class="tag t15">V15</span> Сторінка 1. Чотири поля — чотири ручки в тому самому порядку: KNOB 1 — порядок нот (у полі одразу назва, тут Up), KNOB 2 Octave, KNOB 3 Rate — як часто, KNOB 4 Tempo.</figcaption></figure><figure><div data-lcd="arp2"></div><figcaption><span class="tag t15">V15</span> SELECT праворуч — сторінка 2: KNOB 1 Gate, KNOB 2 Swing, KNOB 3 Latch, KNOB 4 Sync.</figcaption></figure></div>
   </div>
@@ -713,12 +713,13 @@ h2 .tag{font-size:15px;margin-left:6px}
       <div class="card">
         <h3 style="margin-top:0">Як з магазину: GLO → сторінка 2</h3>
         <p>Patch (патч) — ще одна назва звуку, як пресет.</p>
-        <div class="combo"><span class="cap">GLO</span><span class="eq">→</span><span class="knob">↻</span><small>SELECT, стор. 2</small><span class="eq">→</span><span class="knob">1</span><small>Reset Patches</small><span class="eq">→</span><span class="knob">4</span><small>підтвердити</small></div>
-        <div class="warn">Усі 128 звуків повернуться до заводських — усе, що ти в них змінив і зберіг, пропаде. Передумав — поверни KNOB 1, щоб скасувати.</div>
-        <p class="hint">Так в інструкції з коробки. На <b>V16</b> скидання банку повертає звуки до останнього завантаженого набору, а не до заводських, і ручки там інші.</p>
+        <div class="combo"><span class="cap">GLO</span><span class="eq">→</span><span class="knob">↻</span><small>SELECT, стор. 2</small><span class="eq">→</span><span class="knob">1</span><small>Reset Patches</small><span class="eq">→</span><span class="knob">1–4</span><small>банк</small><span class="eq">→</span><span class="knob">↻</span><small>SELECT праворуч</small></div>
+        <p>На екрані з'явиться <code>K1-K4 Select Patch</code> і літера банку. Ручки KNOB 1–4 вибирають банк <a href="#newsounds">A–D</a> (по 32 звуки): KNOB 1 — A, KNOB 2 — B, KNOB 3 — C, KNOB 4 — D. Потім SELECT праворуч — скинути, ліворуч — передумав.</p>
+        <div class="warn">Звуки вибраного банку повернуться до заводських — усе, що ти в них змінив і зберіг, пропаде.</div>
+        <p class="hint">Так на V15 (перевірено в емуляторі fm1-emu). В інструкції з коробки інакше: KNOB 4 — підтвердити, і скидаються всі 128 звуків. На <b>V16</b> скидання банку повертає звуки до останнього завантаженого набору, а не до заводських, і ручки там інші.</p>
       </div>
     </div>
-  <h3>Так виглядають ці екрани</h3><div class="scrs"><figure><div data-lcd="env"></div><figcaption><span class="tag t15">V15</span> ENV: Attack, Decay, Sustain, Release — ручки KNOB 1–4, кожна від 0 до 100 %. Стовпчиків, як в інструкції з коробки, на V15 немає.</figcaption></figure><figure><div data-lcd="lfo"></div><figcaption><span class="tag t15">V15</span> LFO, сторінка 1: Wave, Speed, PMD, AMD. SELECT праворуч — сторінка 2: Delay, Pitch Sens, Lfo Sync, Osc Sync.</figcaption></figure><figure><div data-lcd="edit"></div><figcaption><span class="tag t15">V15</span> EDIT, оператор OP1, сторінка 1 з 6: настроювання (Detune, FreqCoarse, FreqFine) і гучність (Out Level). SELECT гортає далі: обвідна (Rate, Level), чутливість, масштабування. Унизу видно, який оператор і яка сторінка.</figcaption></figure><figure><div data-lcd="glo1"></div><figcaption><span class="tag t15">V15</span> GLO (на екрані GLOBE), сторінка 1: Midi Chn — канал клавіш, Effect Chn — канал ефектів, Pitch Up і Pitch Dn — на скільки півтонів гне висоту.</figcaption></figure><figure><div data-lcd="glo"></div><figcaption><span class="tag t15">V15</span> Сторінка 2: Reset Patches — повернути заводські звуки, Velocity, Glide і Glide Val — ковзання між нотами. Тьмяні поля зараз не діють: за посібником fuleo, Glide працює лише в MONO.</figcaption></figure></div>
+  <h3>Так виглядають ці екрани</h3><div class="scrs"><figure><div data-lcd="env"></div><figcaption><span class="tag t15">V15</span> ENV: Attack, Decay, Sustain, Release — ручки KNOB 1–4, кожна від 0 до 100 %. Стовпчиків, як в інструкції з коробки, на V15 немає.</figcaption></figure><figure><div data-lcd="lfo"></div><figcaption><span class="tag t15">V15</span> LFO, сторінка 1: Wave, Speed, PMD, AMD. SELECT праворуч — сторінка 2: Delay, Pitch Sens, Lfo Sync, Osc Sync.</figcaption></figure><figure><div data-lcd="edit"></div><figcaption><span class="tag t15">V15</span> EDIT, оператор OP1, сторінка 1 з 6: настроювання (Detune, FreqCoarse, FreqFine) і гучність (Out Level). SELECT гортає далі: обвідна (Rate, Level), чутливість, масштабування. Унизу видно, який оператор і яка сторінка.</figcaption></figure><figure><div data-lcd="glo1"></div><figcaption><span class="tag t15">V15</span> GLO (на екрані GLOBE), сторінка 1: Midi Chn — канал клавіш, Effect Chn — канал ефектів, Pitch Up і Pitch Dn — на скільки півтонів гне висоту.</figcaption></figure><figure><div data-lcd="glo"></div><figcaption><span class="tag t15">V15</span> Сторінка 2: Reset Patches — повернути заводські звуки, Velocity, Glide і Glide Val — ковзання між нотами. Тьмяні поля зараз не діють: за посібником fuleo, Glide працює лише в MONO.</figcaption></figure><figure><div data-lcd="rst"></div><figcaption><span class="tag t15">V15</span> Повернув KNOB 1 (Reset Patches) — прилад питає, який банк скинути: KNOB 1–4 — банк A–D, SELECT праворуч — скинути, ліворуч — передумав.</figcaption></figure></div>
   </div>
 </section>
 
@@ -852,7 +853,7 @@ const H=[
  {c:[1729,511,62],k:'ENV',t:'Початок і кінець звуку',d:'Як швидко звук з’являється і як довго затихає.',a:'sound'},
  {c:[1881,511,62],k:'LFO',t:'«Хитання» звуку',d:'Висота звуку злегка гойдається вгору-вниз (вібрато) або гучність пульсує (тремоло).',a:'sound'},
  {c:[2033,511,62],k:'EDIT',t:'Глибоке редагування',d:'Для просунутих. Зайшов випадково — натисни ще раз або HOME.',a:'sound'},
- {c:[2185,511,62],k:'GLO',t:'Загальні налаштування',d:'GLO — від слова «глобальні»: налаштування для всього приладу. Тут MIDI-канали (номери, за якими прилади розрізняють команди), збереження налаштувань і повернення звуків до заводських.',a:'sound'},
+ {c:[2185,511,62],k:'GLO',t:'Загальні налаштування',d:'GLO — від слова «глобальні»: налаштування для всього приладу. Тут MIDI-канали (номери, за якими прилади розрізняють команди), вигин висоти, ковзання між нотами (Glide) і повернення звуків до заводських.',a:'sound'},
  {c:[1424,663,62],k:'HOME',t:'Додому / Bluetooth',d:'Коротко — повернутися на головний екран. Довго тримати — увімкнути чи вимкнути Bluetooth.',a:'connect'},
  {c:[1577,663,62],k:'SAVE',t:'Зберегти',d:'Затисни — і зміни збережуться. На екрані з’явиться Preset Saved.',a:'sound'},
  {c:[1729,663,62],k:'ARP',t:'Арпеджіатор',d:'Затискаєш кілька клавіш разом (акорд) — прилад сам грає їх по черзі.',a:'arp'},
@@ -920,6 +921,7 @@ const LCD={
  lfo:{cards:[['Wave','Triangle'],['Speed','35'],['PMD','0'],['AMD','0']],bot:'1/2 LFO'},
  edit:{cards:[['Detune','0'],['FreqCoarse','1'],['FreqFine','0'],['Out Level','99']],bot:'1/6 OP1Tune&amp;Lvl'},
  glo1:{cards:[['Midi Chn','All'],['Effect Chn','2'],['Pitch Up','12'],['Pitch Dn','-12']],bot:'1/2 GLOBE'},
+ rst:{lines:['K1-K4 Select Patch','A','Turn the Select','Right to Reset','Left to Cancel'],bot:'2/2 GLOBE'},
  glo:{cards:[['Reset|Patches'],['Velocity','90'],['Glide','Full Time',1],['Glide Val','0',1]],bot:'2/2 GLOBE'}
 };
 function lcd(o){

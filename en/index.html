@@ -387,7 +387,7 @@ h2 .tag{font-size:15px;margin-left:6px}
     <p class="hint">For Order the keys were pressed in the order E → C → G. Random is different every time; this is just an example.</p>
     <div class="grid2" style="margin-top:14px">
       <div class="card"><b>Tempo</b>: speed, 30–300 beats per minute (BPM): 60 is one beat every second, 120 is a lively pop song.<br><b>Octave</b>: how many octaves the pattern spreads over (1–4): for example, with 2 the notes play, then the same again one octave higher.</div>
-      <div class="card">Page 2 (turn SELECT): <b>Gate</b>: shorter notes ("tick-tick") or longer ones (lasting until the next one). <b>Swing</b>: every second note comes a little late, so the rhythm "sways". <b>Latch</b>: the pattern keeps playing even after you let go of the keys, so your hands are free to turn knobs.</div>
+      <div class="card">Page 2 (turn SELECT): <b>Gate</b>: shorter notes ("tick-tick") or longer ones (lasting until the next one). <b>Swing</b>: every second note comes a little late, so the rhythm "sways". <b>Latch</b>: the pattern keeps playing even after you let go of the keys, so your hands are free to turn knobs. <b>Sync</b> (KNOB 4): the pattern follows the tempo of a computer or another device (MIDI Clock).</div>
     </div>
   <h3>What the arpeggiator screen looks like</h3><div class="scrs"><figure><div data-lcd="arp1"></div><figcaption><span class="tag t15">V15</span> Page 1. Four boxes for four knobs, in the same order: KNOB 1 note order (the box shows the mode name, here Up), KNOB 2 Octave, KNOB 3 Rate (how often), KNOB 4 Tempo.</figcaption></figure><figure><div data-lcd="arp2"></div><figcaption><span class="tag t15">V15</span> Turn SELECT right for page 2: KNOB 1 Gate, KNOB 2 Swing, KNOB 3 Latch, KNOB 4 Sync.</figcaption></figure></div>
   </div>
@@ -713,12 +713,13 @@ h2 .tag{font-size:15px;margin-left:6px}
       <div class="card">
         <h3 style="margin-top:0">Back to factory: GLO → page 2</h3>
         <p>Patch is another word for a sound, like preset.</p>
-        <div class="combo"><span class="cap">GLO</span><span class="eq">→</span><span class="knob">↻</span><small>SELECT, page 2</small><span class="eq">→</span><span class="knob">1</span><small>Reset Patches</small><span class="eq">→</span><span class="knob">4</span><small>confirm</small></div>
-        <div class="warn">All 128 sounds go back to factory settings: everything you changed in them and saved is lost. Changed your mind? Turn KNOB 1 to cancel.</div>
-        <p class="hint">That's how the manual from the box describes it. On <b>V16</b>, a bank reset brings the sounds back to the last loaded set, not to the factory ones, and the knobs there are different.</p>
+        <div class="combo"><span class="cap">GLO</span><span class="eq">→</span><span class="knob">↻</span><small>SELECT, page 2</small><span class="eq">→</span><span class="knob">1</span><small>Reset Patches</small><span class="eq">→</span><span class="knob">1–4</span><small>bank</small><span class="eq">→</span><span class="knob">↻</span><small>SELECT right</small></div>
+        <p>The screen shows <code>K1-K4 Select Patch</code> and a bank letter. KNOB 1–4 pick the bank <a href="#newsounds">A–D</a> (32 sounds each): KNOB 1 is A, KNOB 2 B, KNOB 3 C, KNOB 4 D. Then turn SELECT right to reset, left to cancel.</p>
+        <div class="warn">The sounds of the chosen bank go back to factory settings: everything you changed in them and saved is lost.</div>
+        <p class="hint">That's how V15 does it (checked in the fm1-emu emulator). The manual from the box says otherwise: KNOB 4 confirms and all 128 sounds are reset. On <b>V16</b>, a bank reset brings the sounds back to the last loaded set, not to the factory ones, and the knobs there are different.</p>
       </div>
     </div>
-  <h3>What these screens look like</h3><div class="scrs"><figure><div data-lcd="env"></div><figcaption><span class="tag t15">V15</span> ENV: Attack, Decay, Sustain, Release on KNOB 1–4, each from 0 to 100 %. V15 has no block columns like the boxed manual shows.</figcaption></figure><figure><div data-lcd="lfo"></div><figcaption><span class="tag t15">V15</span> LFO page 1: Wave, Speed, PMD, AMD. Turn SELECT right for page 2: Delay, Pitch Sens, Lfo Sync, Osc Sync.</figcaption></figure><figure><div data-lcd="edit"></div><figcaption><span class="tag t15">V15</span> EDIT, operator OP1, page 1 of 6: tuning (Detune, FreqCoarse, FreqFine) and level (Out Level). SELECT pages on: envelope (Rate, Level), sensitivity, scaling. The bottom line shows the operator and the page.</figcaption></figure><figure><div data-lcd="glo1"></div><figcaption><span class="tag t15">V15</span> GLO (GLOBE on screen), page 1: Midi Chn is the key channel, Effect Chn the effects channel, Pitch Up and Pitch Dn how many semitones the pitch bends.</figcaption></figure><figure><div data-lcd="glo"></div><figcaption><span class="tag t15">V15</span> Page 2: Reset Patches brings back the factory sounds, then Velocity, and Glide with Glide Val for sliding between notes. Dim boxes do nothing right now: per the fuleo guide, Glide works only in MONO.</figcaption></figure></div>
+  <h3>What these screens look like</h3><div class="scrs"><figure><div data-lcd="env"></div><figcaption><span class="tag t15">V15</span> ENV: Attack, Decay, Sustain, Release on KNOB 1–4, each from 0 to 100 %. V15 has no block columns like the boxed manual shows.</figcaption></figure><figure><div data-lcd="lfo"></div><figcaption><span class="tag t15">V15</span> LFO page 1: Wave, Speed, PMD, AMD. Turn SELECT right for page 2: Delay, Pitch Sens, Lfo Sync, Osc Sync.</figcaption></figure><figure><div data-lcd="edit"></div><figcaption><span class="tag t15">V15</span> EDIT, operator OP1, page 1 of 6: tuning (Detune, FreqCoarse, FreqFine) and level (Out Level). SELECT pages on: envelope (Rate, Level), sensitivity, scaling. The bottom line shows the operator and the page.</figcaption></figure><figure><div data-lcd="glo1"></div><figcaption><span class="tag t15">V15</span> GLO (GLOBE on screen), page 1: Midi Chn is the key channel, Effect Chn the effects channel, Pitch Up and Pitch Dn how many semitones the pitch bends.</figcaption></figure><figure><div data-lcd="glo"></div><figcaption><span class="tag t15">V15</span> Page 2: Reset Patches brings back the factory sounds, then Velocity, and Glide with Glide Val for sliding between notes. Dim boxes do nothing right now: per the fuleo guide, Glide works only in MONO.</figcaption></figure><figure><div data-lcd="rst"></div><figcaption><span class="tag t15">V15</span> Turn KNOB 1 (Reset Patches) and the device asks which bank to reset: KNOB 1–4 pick bank A–D, SELECT right resets, left cancels.</figcaption></figure></div>
   </div>
 </section>
 
@@ -852,7 +853,7 @@ const H=[
  {c:[1729,511,62],k:'ENV',t:'Start and end of a sound',d:'How fast the sound appears and how long it takes to fade.',a:'sound'},
  {c:[1881,511,62],k:'LFO',t:'Making the sound “wobble”',d:'The pitch rocks gently up and down (vibrato) or the volume pulses (tremolo).',a:'sound'},
  {c:[2033,511,62],k:'EDIT',t:'Deep editing',d:'For advanced users. Got in by accident? Press it again or HOME.',a:'sound'},
- {c:[2185,511,62],k:'GLO',t:'Global settings',d:'GLO is short for “global”: settings for the whole device. Here you find MIDI channels (numbers devices use to tell commands apart), saving settings and resetting sounds to factory.',a:'sound'},
+ {c:[2185,511,62],k:'GLO',t:'Global settings',d:'GLO is short for “global”: settings for the whole device. Here you find MIDI channels (numbers devices use to tell commands apart), pitch bend range, gliding between notes (Glide) and resetting sounds to factory.',a:'sound'},
  {c:[1424,663,62],k:'HOME',t:'Home / Bluetooth',d:'A short press takes you back to the main screen. Hold it for a long time to switch Bluetooth on or off.',a:'connect'},
  {c:[1577,663,62],k:'SAVE',t:'Save',d:'Hold it, and your changes are saved. Preset Saved appears on the screen.',a:'sound'},
  {c:[1729,663,62],k:'ARP',t:'Arpeggiator',d:'You hold several keys together (a chord), and the device plays them one after another by itself.',a:'arp'},
@@ -920,6 +921,7 @@ const LCD={
  lfo:{cards:[['Wave','Triangle'],['Speed','35'],['PMD','0'],['AMD','0']],bot:'1/2 LFO'},
  edit:{cards:[['Detune','0'],['FreqCoarse','1'],['FreqFine','0'],['Out Level','99']],bot:'1/6 OP1Tune&amp;Lvl'},
  glo1:{cards:[['Midi Chn','All'],['Effect Chn','2'],['Pitch Up','12'],['Pitch Dn','-12']],bot:'1/2 GLOBE'},
+ rst:{lines:['K1-K4 Select Patch','A','Turn the Select','Right to Reset','Left to Cancel'],bot:'2/2 GLOBE'},
  glo:{cards:[['Reset|Patches'],['Velocity','90'],['Glide','Full Time',1],['Glide Val','0',1]],bot:'2/2 GLOBE'}
 };
 function lcd(o){
