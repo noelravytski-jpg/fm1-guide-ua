@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FM-1 with V14 firmware (FM1 Open)</title>
+<meta name="claude:search" content="An illustrated beginner's guide to the M-VAVE FM-1 synth with the open firmware FM1 Open V14. Find the picture that looks like your screen and read what each label means and which buttons to press. Real screenshots in English and Ukrainian, with sections on the sequencer, mixer, saving, effects and recording.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;800&family=Golos+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1d1f23);--ink:light-dark(#141414,#f2f2f0);--soft:light-dark(#5b5d63,#b4b6bb);--line:light-dark(#d9d9d6,#3a3d43);--panel:light-dark(#f3f3f1,#26292e);--scr:#2b2d31;--acc:#ffc400;--acc-ink:#1a1400;--hot:#e8372c;--green:#1f9d6b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Exo 2","Golos Text",sans-serif;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,38px);font-weight:800}
+h3{font-size:20px;font-weight:600;margin-top:1.2em}
+p{margin:0 0 .8em;max-width:68ch}
+a{color:inherit}
+code{background:var(--panel);padding:1px 6px;border-radius:5px;font-size:.92em}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--scr);color:#f4f4f2}
+.top p{color:#cfd0d3;font-size:18px}
+.top code{background:rgba(255,255,255,.12);color:#fff}
+.wave{display:block;width:100%;height:46px;margin:6px 0 18px}
+.nav{display:flex;gap:8px;align-items:center;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+.nav a{flex:none;text-decoration:none;padding:7px 13px;border-radius:999px;background:var(--panel);font-size:15px}
+.nav a:hover,.nav a:focus-visible{background:var(--acc);color:var(--acc-ink)}
+.lang{flex:none;display:flex;gap:0;margin-right:8px;border:2px solid var(--ink);border-radius:999px;overflow:hidden}
+.lang button{font:600 14px "Golos Text",sans-serif;border:0;background:none;color:inherit;padding:6px 12px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.vswitch{flex:none;display:flex;margin-right:8px;border:2px solid var(--ink);border-radius:999px;overflow:hidden}
+.nav .vswitch a{background:none;border-radius:0;padding:6px 12px;font:600 14px "Golos Text",sans-serif}
+.nav .vswitch a[aria-current=page]{background:var(--ink);color:var(--bg)}
+@media(max-width:900px){.nav{position:static}}
+.hint{color:var(--soft);font-size:15px;margin-top:10px}
+.alt{background:var(--panel)}
+.card{background:var(--panel);border-radius:18px;padding:20px}
+.alt .card{background:var(--bg)}
+.cap{display:inline-flex;align-items:center;justify-content:center;min-width:50px;height:30px;padding:0 9px;border:2.5px solid currentColor;border-radius:8px;font:800 13px "Exo 2",sans-serif;white-space:nowrap;vertical-align:middle}
+.warn{border-left:6px solid var(--hot);background:var(--panel);padding:12px 16px;border-radius:0 12px 12px 0;margin-top:14px}
+.alt .warn{background:var(--bg)}
+.rec{background:var(--acc);color:var(--acc-ink);border-radius:16px;padding:16px 18px;margin-top:14px}
+.tag{display:inline-block;vertical-align:middle;font:600 13px "Exo 2",sans-serif;padding:2px 9px;border-radius:999px;border:2px solid currentColor;line-height:1.3}
+.tag.ok{background:var(--green);border-color:var(--green);color:#fff}
+h2 .tag{font-size:14px;margin-left:6px}
+/* screens */
+.lcd{display:block;width:100%;max-width:360px;aspect-ratio:1;image-rendering:pixelated;border-radius:10px;border:10px solid #111;background:#000;box-shadow:0 14px 30px -18px rgba(0,0,0,.6)}
+.scr{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:760px){.scr{grid-template-columns:minmax(0,1fr)}.lcd{margin:0 auto}}
+.how{display:inline-block;background:var(--acc);color:var(--acc-ink);border-radius:10px;padding:6px 12px;font-weight:600;margin-bottom:12px}
+.zones{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:8px;counter-reset:z}
+.zones li{counter-increment:z;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start}
+.zones li::before{content:counter(z);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--hot);color:#fff;font:800 15px "Exo 2",sans-serif}
+.do{margin:0;padding-left:1.2em}.do li{margin-bottom:6px}
+.out{margin-top:10px;color:var(--soft)}
+.out b{color:var(--ink)}
+.small-lcd{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px}
+.small-lcd figure{margin:0;background:var(--panel);border-radius:16px;padding:12px}
+.alt .small-lcd figure{background:var(--bg)}
+.small-lcd .lcd{max-width:none;border-width:6px}
+.small-lcd figcaption{font-size:15px;margin-top:8px}
+.small-lcd figcaption b{display:block;font-size:16px}
+/* index of screens */
+.finder{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.finder a{display:block;text-decoration:none;background:var(--bg);border-radius:12px;padding:8px;font-size:14px;line-height:1.25;text-align:center}
+.finder a:hover,.finder a:focus-visible{outline:3px solid var(--acc)}
+.finder img{display:block;width:100%;aspect-ratio:1;image-rendering:pixelated;border-radius:6px;margin-bottom:6px;background:#000}
+.words{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.words div{background:var(--bg);border-radius:16px;padding:16px}
+.words b{display:block;font:800 22px "Exo 2",sans-serif;margin-bottom:4px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px;align-items:start}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:"Exo 2",sans-serif}
+td:first-child{font-weight:600}
+.list{margin:0;padding-left:1.2em}.list li{margin-bottom:8px}
+.foot{background:var(--scr);color:#cfd0d3;font-size:15px}
+.foot code{background:rgba(255,255,255,.12);color:#fff}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0}.stack td[data-l]:not(:first-child)::before{content:attr(data-l) ": ";color:var(--soft);font-weight:600}}
+@media print{.nav{display:none}.band{padding-block:14px}}
+
+/* calm: fewer colours and boxes */
+.band{border-top:1px solid var(--line)}
+.top{border:0}
+.nav{gap:4px 18px;flex-wrap:wrap;overflow-x:visible}
+.nav a{background:none;padding:6px 0;border-radius:0;color:var(--soft)}
+.nav a:hover,.nav a:focus-visible{background:none;color:var(--ink);text-decoration:underline}
+.lang{border-width:1px}
+.how{background:none;color:var(--soft);padding:0;font-weight:400;display:block}
+.how::first-line{color:var(--soft)}
+.zones li{grid-template-columns:22px minmax(0,1fr)}
+.zones li::before{width:auto;height:auto;background:none;color:var(--soft);font:600 15px/1.55 "Golos Text",sans-serif;border-radius:0;place-items:start}
+.en{color:var(--soft);font-weight:400;font-size:.9em}
+b .en,.en b{font-weight:400}
+.rec{background:none;color:inherit;border:1px solid var(--line);border-radius:12px}
+.warn{background:none!important;border-left:3px solid var(--hot);padding:4px 14px}
+.card,.small-lcd figure,.words div,.finder a{background:none!important;padding-left:0;padding-right:0}
+.card{padding-top:0}
+.lcd{box-shadow:none;border-width:6px}
+.tag{border-width:1px;font-weight:400}
+.tag.ok{background:none;color:var(--green)}
+.finder{gap:16px}
+.finder a{text-align:left;color:var(--soft)}
+.finder a:hover,.finder a:focus-visible{outline:none;color:var(--ink)}
+h3{font-size:18px}
+
+details.more{margin:12px 0}
+details.more summary{cursor:pointer;color:var(--soft);padding:6px 0;list-style-position:outside}
+details.more summary:hover{color:var(--ink)}
+details.more[open] summary{margin-bottom:8px}
+.scr p{max-width:60ch}
+.small-lcd{grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))}
+.small-lcd figcaption{font-size:14px;color:var(--soft)}
+.small-lcd figcaption b{color:var(--ink);font-size:15px}
+</style>
+</head>
+<body>
+
+<header class="band top">
+  <div class="wrap">
+    <h1>FM-1 with V14 firmware, in pictures</h1>
+    <p>Find the picture that looks like your screen, and you will see what to do next.</p>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Sections">
+  <div class="vswitch" role="group" aria-label="Guide version"><a href="../../en/">Official V15/V16</a><a href="./" aria-current="page">FM1 Open V14</a></div>
+  <div class="vswitch" role="group" aria-label="Language"><a href="../">UA</a><a href="./" aria-current="page">EN</a></div>
+  <div class="lang" role="group" aria-label="Screen language in the pictures"><button type="button" data-lang="uk" aria-pressed="false">Screen UA</button><button type="button" data-lang="en" aria-pressed="true">Screen EN</button></div>
+  <a href="#find">Find your screen</a><a href="#s-seq">Sequencer</a><a href="#s-mixer">Mixer</a><a href="#s-save">Save</a><a href="#s-fx">Effects</a><a href="#help">If something goes wrong</a><a href="#gloss">Glossary</a>
+</nav>
+
+<section class="band" id="find">
+  <div class="wrap">
+    <h2>Which screen are you on right now?</h2>
+    <div class="finder">
+      <a href="#s-home"><img data-s="home" alt="">Main screen: 8 tracks</a>
+      <a href="#s-list"><img data-s="list" alt="">Project list</a>
+      <a href="#s-engine"><img data-s="engine" alt="">SELECT SOUND SOURCE</a>
+      <a href="#s-edit"><img data-s="edit" alt="">Quick sound edit</a>
+      <a href="#s-editfull"><img data-s="edit-full" alt="">Full DX7 edit</a>
+      <a href="#s-seq"><img data-s="seq808" alt="">Sequencer: steps</a>
+      <a href="#s-length"><img data-s="seq3" alt="">How many steps (LENGTH)</a>
+      <a href="#s-seqpages"><img data-s="seq5" alt="">Other sequencer pages</a>
+      <a href="#s-seqmenu"><img data-s="seq-menu" alt="">Action menu (list)</a>
+      <a href="#s-rec"><img data-s="rec-step" alt="">Recording (STEP at the top)</a>
+      <a href="#s-mixer"><img data-s="mixer" alt="">Mixer: MUTE / SOLO</a>
+      <a href="#s-save"><img data-s="save" alt="">Save the project</a>
+      <a href="#s-arp"><img data-s="arp" alt="">Arpeggiator</a>
+      <a href="#s-fx"><img data-s="fx1" alt="">Effects</a>
+      <a href="#s-env"><img data-s="env" alt="">Envelope (ENV)</a>
+      <a href="#s-lfo"><img data-s="lfo" alt="">LFO</a>
+    </div>
+    <div class="rec"><b>Lost on any screen?</b> Press <b>HOME</b> and you are back on the main screen. Changed your mind about something? HOME again. Something keeps droning and won't stop? Hold <b>HOME</b> and press <b>PLAY</b>: all notes go quiet and the song jumps back to the start.</div>
+  </div>
+</section>
+
+<section class="band" id="words">
+  <div class="wrap">
+    <h2>Before you start: three words</h2>
+    <p>The FM-1 with V14 is not "one keyboard with one sound". It is a tiny studio. Picture a band of eight musicians, each playing their own part, and you are the conductor.</p>
+    <div class="words">
+      <div><b>Track</b>One musician. There are 8. One plays drums, one plays bass, one plays the tune. To pick a musician, turn the <b>SELECT</b> knob.</div>
+      <div><b>Sound source</b>The instrument the musician plays: DX7 (an all-rounder: piano, bells, brass, bass; this is how the famous Yamaha DX7 from the 1980s sounded), 303 (a buzzy, "bubbly" bass from dance music), 808 (electronic drums: kick, snare, hi-hats), PSG (the sound of old game consoles), PLUCK (a plucked string, like a guitar or harp), SAMPLER (short recordings called samples, such as a hand clap or a voice).</div>
+      <div><b>Project</b>The whole song together: 8 tracks, their sounds and their notes. There are 16 ready-made projects and 16 more places for your own.</div>
+    </div>
+    <h3>How to read the buttons on this page</h3>
+    <ul class="list">
+      <li><b>Press</b>: a short tap, like a doorbell. <b>Hold</b>: keep it down for about half a second, until a bar runs across the top of the screen. <b>Turn</b>: rotate the knob; the screen shows what changes.</li>
+      <li><b>HOME + PLAY</b>: hold the first button down and, without letting go, press the second. An arrow <b>→</b> means "then".</li>
+      <li><b>K1, K2, K3, K4</b>: the four knobs on the right (KNOB 1–4). What each one does right now is written in the <b>bottom row of the screen</b>, in four coloured boxes: the first box is K1, the second is K2, and so on. This is the most important rule of the whole device.</li>
+      <li>The very last line at the bottom (small grey text) is a hint: which other buttons work here.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- HOME -->
+<section class="band" id="s-home">
+  <div class="wrap">
+    <h2>Main screen: all 8 tracks</h2>
+    <div class="scr">
+      <img class="lcd" data-s="home" alt="FM-1 main screen: a list of eight tracks">
+      <div>
+        <span class="how">How to get here: HOME</span>
+        <p>This is the "conductor's desk": you see all eight musicians at once. This screen appears when you switch the device on.</p>
+        <details class="more"><summary>What the labels on the screen mean</summary>
+<ol class="zones">
+          <li><span><b>120 BPM</b> at the top left is the tempo: how many beats per minute, or how many times you would tap your foot to the music. 120 is a brisk walk, 60 is the second hand of a clock.</span></li>
+          <li><span><b>STOP 01/64</b>: the music is stopped and you are at step 1 of 64 (a step is one little box of the song, see "Sequencer"). While music plays, this says PLAY and the numbers count up.</span></li>
+          <li><span><b>LIVE</b> in the frame on the right: the keys simply play right now. While recording, it says STEP or REC here.</span></li>
+          <li><span><b>FOLLOW</b> next to the position: the screen follows the music by itself. If you move through steps or pages by hand, it says <b>EDIT</b>.</span></li>
+          <li><span><b>UNTITLED</b> is the project name. Next to it: the build number, and which page of steps is shown (PAGE 01–16).</span></li>
+          <li><span><b>Rows 1–8</b> are the tracks. The sound name (PIANO 1, 303 SAW, 808 KIT…), a bar showing its notes, and the number 100 on the right is the volume. The highlighted number is the selected track. <b>MUTE</b> under a name means that track is silent right now.</span></li>
+          <li><span><b>Bottom row</b>: the knobs. K1 <b>LEVEL</b> is the track volume, K2 <b>SOURCE</b> is the sound source, K3 <b>STEP</b>, K4 <b>BPM</b> is the tempo.</span></li>
+        </ol>
+</details>
+        <h3>What to do here</h3>
+        <ul class="do">
+          <li><b>PLAY</b>: listen to the song. Press again to pause.</li>
+          <li><b>PRESETS</b> (turn it): switch to a whole different project. Careful: unsaved changes will be lost, so if you want to keep them, press SAVE first.</li>
+          <li><b>SELECT</b>: pick a track. <b>K1</b>: make it quieter or louder.</li>
+          <li><b>K4</b>: faster or slower.</li>
+          <li>Just play the keys: you hear the selected track.</li>
+        </ul>
+      </div>
+    </div>
+    <h3>This is how it looks while music plays</h3>
+    <div class="small-lcd">
+      <figure><img class="lcd" data-s="playing" alt="Main screen during playback"><figcaption><b>PLAY and the step number at the top</b>The green marks next to the tracks show where it is playing now. The page of steps turns by itself (PAGE 17–32).</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- LIST -->
+<section class="band" id="s-list">
+  <div class="wrap">
+    <h2>Project list: PRESETS</h2>
+    <div class="scr">
+      <img class="lcd" data-s="list" alt="Project selection screen">
+      <div>
+        <span class="how">How to get here: press HOME on the main screen</span>
+        <p class="hint">When you are already on the main screen, HOME opens this "shelf". Press HOME again to close it.</p>
+        <p>This is the "shelf of songs". The big letters are the project name (here NEON KEYS); above it is the number, 01 of 16.</p>
+        <details class="more"><summary>What the labels on the screen mean</summary>
+<ol class="zones">
+          <li><span><b>FACTORY PRESETS</b>: ready-made projects from M-VAVE. You can't ruin them: you can change them, but you can only save them as your own.</span></li>
+          <li><span><b>SELECT / PRESETS LOAD</b>: turn SELECT or PRESETS and the project opens straight away, without asking, replacing anything unsaved.</span></li>
+          <li><span><b>PLAY LOAD + RUN</b>: PLAY opens the project and starts it at once. <b>SAVE PROJECT</b>: go to saving.</span></li>
+          <li><span><b>WHITE KEYS 1-16 LOAD DIRECTLY</b>: press the key with a number and the project with that number opens. Count the white keys from the left: the leftmost one is 1.</span></li>
+          <li><span><b>K1 BANK: USER / FACTORY</b>: K1 switches the shelf, yours or the ready-made ones.</span></li>
+          <li><span><b>HOME+SAVE UNDO</b>: cancel the last change; do it again to bring the change back.</span></li>
+        </ol>
+</details>
+        <p class="out"><b>Leave:</b> HOME (cancel).</p>
+      </div>
+    </div>
+    <div class="small-lcd" style="margin-top:18px">
+      <figure><img class="lcd" data-s="list-user" alt="List of your own projects"><figcaption><b>K1 to the left: USER PROJECTS</b>EMPTY and the yellow EMPTY SLOT - CHOOSE ANOTHER mean that nothing has been saved in this slot yet.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ENGINE -->
+<section class="band" id="s-engine">
+  <div class="wrap">
+    <h2>SELECT SOUND SOURCE: a different sound source</h2>
+    <div class="scr">
+      <img class="lcd" data-s="engine" alt="Screen for choosing a track's sound source">
+      <div>
+        <span class="how">How to get here: on the main screen, turn ALGORITHM (or K2)</span>
+        <p class="hint">ALGORITHM is the name printed on that knob; it does something different on each screen.</p>
+        <p>Here you decide which "instrument" the selected track plays. The big blue letters show the current choice (here BASS 303).</p>
+        <details class="more"><summary>What the labels on the screen mean</summary>
+<ol class="zones">
+          <li><span><b>SAVE APPLY / HOME CANCEL</b>: SAVE says yes, HOME means you changed your mind. Nothing changes until you press SAVE.</span></li>
+          <li><span><b>NEW SOURCE RESETS ITS TIMBRE</b>: a new sound source starts from its own default settings, so your sound changes on this track will be lost.</span></li>
+          <li><span>The yellow <b>DRUM / PITCH CHANGE CLEARS STEPS</b>: if you swap drums for a melody or the other way round, this track's notes are erased. That is because a drum track stores which drum is in each box, while a melody track stores which note, and one can't turn into the other.</span></li>
+          <li><span><b>UNDO IN HOLD SEQ MENU</b>: if the notes did get erased, hold SEQ, choose UNDO / REDO and press SAVE.</span></li>
+        </ol>
+</details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDIT -->
+<section class="band" id="s-edit">
+  <div class="wrap">
+    <h2>A track's sound: quick edit</h2>
+    <div class="scr">
+      <img class="lcd" data-s="edit" alt="DX7 quick sound edit screen">
+      <div>
+        <span class="how">How to get here: pick a track with SELECT, press EDIT</span>
+        <p>Here you change the sound of one musician. At the top: the sound source and the mode (DX7 QUICK EDIT).</p>
+        <details class="more"><summary>What the labels on the screen mean</summary>
+<ol class="zones">
+          <li><span><b>001/128 PIANO 1</b>: the number and name of the sound. <b>PRESETS SELECT VOICE</b>: turn PRESETS and the track sounds different. There are 128 ready-made DX7 sounds.</span></li>
+          <li><span>Here <b>PRESETS</b> changes the sound of this track only, not the whole project.</span></li>
+          <li><span><b>HOLD EDIT OPERATOR PARAMETERS</b>: operators are six little "singers" that the DX7 builds its sound from. Some make sound, others colour it (more in <a href="#s-editfull">full edit</a>). Hold EDIT to reach the deeper settings (see below).</span></li>
+          <li><span>Hints: ENV is how the sound swells and fades, LFO makes the sound sway in a rhythm, the SEL button is scaling (how the sound changes from the low keys to the high ones; beginners don't need it). The hint says SEL SCALING: that means the SEL button. KEYS PLAY: the keyboard plays.</span></li>
+          <li><span>Knobs: K1 <b>ALGORITHM</b> (one of 32 layouts for how the six parts of the sound are connected; another layout gives another character), K2 <b>FEEDBACK</b> (one operator colours itself: more makes it rougher and noisier; don't confuse it with FEEDBACK in the effects), K3 <b>TRANSPOSE</b> (the whole sound higher or lower), K4 <b>LEVEL</b> (the volume of this track).</span></li>
+        </ol>
+</details>
+        <p>For a beginner, PRESETS is enough: turn it and listen until you like what you hear.</p>
+        <p class="out"><b>Leave:</b> EDIT again (EDIT BACK) or HOME.</p>
+      </div>
+    </div>
+    <details class="more"><summary>What to turn in the other sound sources</summary>
+    <div class="scroll"><table class="stack"><thead><tr><th>Sound source</th><th>What to do</th></tr></thead><tbody>
+      <tr><td>303 · bass</td><td>PRESETS: two shapes of sound, "saw" is sharper, "square" is hollow. Hold EDIT; SELECT flips through three pages: CUTOFF is brightness (lower sounds dull, as if through a wall); RESO is the "whistle" at the edge; DECAY is how fast it fades…</td></tr>
+      <tr><td>808 · drums</td><td>PRESETS or a key chooses which drum to adjust (there are 11) or the whole KIT.</td></tr>
+      <tr><td>PSG · game console</td><td>K1–K4: MODE, NOISE, TUNE (pitch), RELEASE (how it fades after you let go of the key).</td></tr>
+      <tr><td>PLUCK · string</td><td>K1–K4: DECAY (fading), BRIGHT (brightness), TUNE, RELEASE.</td></tr>
+      <tr><td>SAMPLER</td><td>The first 8 white keys are 8 recorded sounds. Your own recordings go in through the <a href="#more">Workbench</a>.</td></tr>
+    </tbody></table></div>
+    </details>
+  </div>
+</section>
+
+<section class="band" id="s-editfull">
+  <div class="wrap">
+    <h2>Full DX7 edit <span class="tag">you can leave this alone</span></h2>
+    <div class="scr">
+      <img class="lcd" data-s="edit-full" alt="Full DX7 edit: operators">
+      <div>
+        <span class="how">How to get here: hold EDIT</span>
+        <p>This is the DX7 sound "under the hood". Imagine the sound is put together by six little "singers", the <b>operators</b> OP1–OP6. On its own, each one makes the simplest pure tone, like a whistle.</p>
+        <ul class="do">
+          <li>Some operators are <b>"voices"</b>: these are the ones you hear. In the diagram they sit in the bottom row, above the word OUT (output; in this picture they are 1, 3 and 5).</li>
+          <li>Others are <b>"brushes"</b>. You don't hear them on their own: they colour the operator below them. The stronger the colour, the brighter, more ringing and more metallic the sound.</li>
+          <li><b>ALG</b> (algorithm) is one of 32 layouts of who colours whom. Six voices side by side give an even, "organ-like" sound; a long chain of brushes gives a harsh, metallic one.</li>
+          <li><b>FB</b> (feedback): one operator colours itself (the orange loop in the diagram). A little sounds warm, a lot sounds rough and noisy.</li>
+          <li>Each operator has its own envelope (how it swells and fades), so the brightness can fade faster than the note itself.</li>
+        </ul>
+        <details class="more"><summary>What the labels on the screen mean</summary>
+<ol class="zones">
+          <li><span><b>TUNE/LVL 1/6</b>: the settings page, 1 of 6. SELECT flips through the pages.</span></li>
+          <li><span>The selected operator is highlighted. To pick another one, use the <b>black keys</b> (they are labelled OP1–OP6). Hold an operator's black key for half a second to switch it off (X appears instead of OP); do it again to switch it back on.</span></li>
+          <li><span>Knobs: <b>DETUNE</b>: the operator goes slightly "out of tune", so the sound wobbles and gets wider. <b>COARSE</b> and <b>FINE</b>: how many times higher than the note you play the operator sings (COARSE in whole steps: 1 is the same pitch, 2 is twice as high; FINE adds small amounts; for a brush, whole numbers give a musical tone, fractions give bells and gongs). <b>OUT LVL</b>: for a voice this is its volume, for a brush the strength of its colour (0 means no colour, 99 the most).</span></li>
+          <li><span>SELECT flips through the operator's 6 settings pages; the first one is enough for a beginner.</span></li>
+        </ol>
+</details>
+        <p class="out"><b>Leave:</b> EDIT (EDIT BACK) or HOME. Messed up the sound? Just pick another sound with PRESETS in quick edit.</p>
+        <h3>Try it, it's safe</h3>
+        <ol class="do">
+          <li>In quick edit, choose PRESETS → PIANO 1, then hold EDIT.</li>
+          <li>Pick OP2 with a black key. In the ALG 05 diagram it is the "brush" above OP1.</li>
+          <li>Turn K4 OUT LVL down to 0 and press a key: the sound is softer and duller. Turn it up to 99 and press again: bright and ringing. Press the key again after each change.</li>
+          <li>Try K2 COARSE 1 → 2 → 3 and a little K3 FINE: you will hear the tone change.</li>
+          <li>To put it back: choose a different sound in PRESETS, then PIANO 1 again.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEQ -->
+<section class="band" id="s-seq">
+  <div class="wrap">
+    <h2>Sequencer: notes in little boxes</h2>
+    <div class="scr">
+      <img class="lcd" data-s="seq808" alt="Sequencer screen with drum steps">
+      <div>
+        <span class="how">How to get here: SEQ</span>
+        <p>The sequencer is a "music box". The song is split into little boxes called <b>steps</b>, and the device plays them one after another, round and round. All you decide is which boxes have a note.</p>
+        <details class="more"><summary>What the labels on the screen mean</summary>
+<ol class="zones">
+          <li><span><b>T8 KICK</b>: track 8, drum KICK (the kick drum, the lowest thump). On a melody track this shows the sound source instead, for example T1 DX7 STEPS. For another track, use SELECT.</span></li>
+          <li><span><b>LEN 64</b>: the length of the loop, 64 steps. The tabs <b>01–16, 17–32…</b> are pages of 16 steps each. To flip pages, use OCT− / OCT+ (the "octave" buttons: here they flip pages, and when you play they shift the keys higher or lower).</span></li>
+          <li><span><b>16 boxes</b>: the 16 steps of the page, like the 16 white keys below them. An orange box that says <b>HIT</b> means the drum hits here (on a melody track you see the note here). A box with a dash means silence. The white frame is the step you are editing now (15 in the picture).</span></li>
+          <li><span><b>1/8 BASIC</b>: the first of eight settings pages. <b>ALGO PAGE</b>: ALGORITHM flips through these pages.</span></li>
+          <li><span>Knobs: K1 <b>LEVEL</b> (track volume), K2 <b>STEP</b> (which step), K3 <b>DRUM</b>: which drum (on a melody track this is <b>NOTE</b>), K4 <b>BPM</b>. At the top, <b>FOLLOW</b> means the screen follows the music; <b>EDIT</b> means you picked a step or page yourself.</span></li>
+          <li><span>The hint at the bottom: PRESETS is the step, OCT is the page, HOLD SEQ opens the action menu.</span></li>
+        </ol>
+</details>
+        <h3>Make your own rhythm in 3 steps</h3>
+        <ol class="do">
+          <li>Press SEQ.</li>
+          <li>SELECT: pick a track (for example the 808, the drums).</li>
+          <li>K3: pick a note or a drum.</li>
+          <li>Press white keys to switch steps on and off. Press PLAY and listen.</li>
+        </ol>
+        <p class="out"><b>Leave:</b> HOME.</p>
+      </div>
+    </div>
+    <div class="small-lcd" style="margin-top:18px">
+      <figure><img class="lcd" data-s="seq808-play" alt="Sequencer during playback"><figcaption><b>While it plays</b>PLAY and the step number are at the top, and the green mark under the boxes moves along: that is the "pin" of the music box.</figcaption></figure>
+      <figure><img class="lcd" data-s="seq1" alt="Empty sequencer of a DX7 track"><figcaption><b>Empty track T1 DX7</b>No notes yet: every box has a dash. At the bottom, K3 is NOTE (C4 is the note "C").</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="s-length">
+  <div class="wrap">
+    <h2>How many steps a track has: 16, 32, 48 or 64</h2>
+    <div class="scr">
+      <img class="lcd" data-s="seq3" alt="Page 3/8 RHYTHM/REC, knob K4 sets the length">
+      <div>
+        <span class="how">SEQ → ALGORITHM to 3/8 RHYTHM/REC → K4</span>
+        <p>Length is how many boxes the "music box" goes through before it starts again. 16 steps is a short loop (one bar: a bit of music you count "one-two-three-four", with 4 steps per count), 64 is a long one (four bars). Each track has its own length: the drums can loop 16 while the melody loops 64.</p>
+        <ol class="do">
+          <li>Press <b>SEQ</b>.</li>
+          <li><b>SELECT</b>: pick a track.</li>
+          <li>Turn <b>ALGORITHM</b> until <b>3/8 RHYTHM/REC</b> appears at the bottom.</li>
+          <li>Turn <b>K4</b>; above it is <b>LENGTH</b>: 16, 32, 48 or 64.</li>
+          <li>So it doesn't disappear when you switch off, <a href="#s-save">save the project</a>: SAVE → slot → SAVE.</li>
+        </ol>
+        <details class="more"><summary>Good to know</summary>
+        <ul class="do">
+          <li><b>While playing</b>, the new length starts on the next loop; until then the screen shows <b>NEXT</b>.</li>
+          <li><b>Made it shorter? The notes are not gone.</b> Notes past the end are just silent; make it longer again and they play again.</li>
+          <li>The overall length is shown at the top next to <b>LEN</b>. Pages of 16 steps: <b>OCT− / OCT+</b>.</li>
+          <li>The same number is also on page <b>5/8 SYNC / LOOP</b>, where it is K3.</li>
+        </ul>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="s-seqpages">
+  <div class="wrap">
+    <h2>Other sequencer pages</h2>
+    <p>In the sequencer, turn <b>ALGORITHM</b>: only the bottom part of the screen changes. The page number is on the left (2/8, 3/8…). The boxes at the top stay the same.</p>
+    <div class="small-lcd">
+      <figure><img class="lcd" data-s="seq2" alt=""><figcaption><b>2/8 STEP DETAILS</b>For the selected step: VELOCITY (how hard the key was pressed: the note is quieter or louder), GATE (how long the note lasts: a short "tick" or a long "tooo"; not the same as LENGTH, the loop length on 3/8), PROB (how often the note plays: at maximum every time, lower and it is sometimes there, sometimes not, so the rhythm doesn't get boring), CHORD (several notes together in one step).</figcaption></figure>
+      <figure><img class="lcd" data-s="seq3" alt=""><figcaption><b>3/8 RHYTHM/REC</b>SWING (a limping, "lively" rhythm), CLICK (metronome), COUNT IN (a count before recording), LENGTH: the loop length, 16, 32, 48 or 64.</figcaption></figure>
+      <figure><img class="lcd" data-s="seq4" alt=""><figcaption><b>4/8 LOCKS</b>For experienced users: TIE makes the note carry on into the next step without a new hit; LOCK is which sound setting (for example brightness), VALUE is its value. It works on this step only, the next one is normal again; up to 16 such changes per project.</figcaption></figure>
+      <figure><img class="lcd" data-s="seq5" alt=""><figcaption><b>5/8 SYNC / LOOP</b>CLOCK: INT is its own tempo, MIDI follows another device. If PLAY doesn't move, this should be INT. No other device connected? Leave it on INT.</figcaption></figure>
+      <figure><img class="lcd" data-s="seq6" alt=""><figcaption><b>6/8 MIDI TRACK</b>Where the notes go: LOCAL means only into the device itself. The rest is for working with a computer.</figcaption></figure>
+      <figure><img class="lcd" data-s="seq7" alt=""><figcaption><b>7/8 MIDI ROUTING</b>For working with other devices. Beginners can leave it alone.</figcaption></figure>
+      <figure><img class="lcd" data-s="seq8" alt=""><figcaption><b>8/8 TRACK ROLE</b>K1 ROLE: NORMAL is an ordinary track; PLAY is for live playing and doesn't record; OFF is silent. IN CH is the MIDI channel.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="s-seqmenu">
+  <div class="wrap">
+    <h2>Action menu: copy, clear, undo</h2>
+    <div class="scr">
+      <img class="lcd" data-s="seq-menu" alt="Sequencer action menu">
+      <div>
+        <span class="how">How to get here: hold SEQ</span>
+        <p>A list of actions. At the top is where you are now: track T1, STEP 01, PAGE 1; <b>CLIP EMPTY</b> means you haven't copied anything yet.</p>
+        <details class="more"><summary>What the labels on the screen mean</summary>
+<ol class="zones">
+          <li><span><b>SELECT ACTION</b>: turn SELECT to choose a line. <b>SAVE EXECUTE</b>: do it.</span></li>
+          <li><span><b>COPY STEP / COPY PAGE / COPY TRACK</b>: copy a step, a page or the whole track. Then choose where to, and <b>PASTE STEP / PAGE / TRACK</b>, then SAVE.</span></li>
+          <li><span>Further down the list there is more: clear a step, page or track (CLEAR…), undo and redo (UNDO / REDO), the sound name, Bluetooth.</span></li>
+        </ol>
+</details>
+        <p class="out"><b>Leave:</b> HOME.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="s-rec">
+  <div class="wrap">
+    <h2>Recording: STEP or REC at the top</h2>
+    <div class="scr">
+      <img class="lcd" data-s="rec-step" alt="Step recording: STEP at the top">
+      <div>
+        <span class="how">How to get here: REC, while the music is stopped</span>
+        <p>At the top right, instead of LIVE, <b>STEP</b> lights up. At the bottom: <b>STEP REC - PLAY KEYS  REC TO FINISH</b>.</p>
+        <ul class="do">
+          <li>Play the notes one at a time. As soon as you let go of the keys, the device moves to the next box by itself. No rush: timing doesn't matter here.</li>
+          <li>Press several keys together and they go into one box (a chord).</li>
+          <li>To finish, press <b>REC</b> again.</li>
+        </ul>
+        <p><b>Live recording:</b> press PLAY, then REC; the top shows REC. Play along with the music: if you are a little off, the note snaps to the nearest box. At the bottom: LIVE REC - PLAY KEYS  REC TO FINISH.</p>
+        <p class="hint">Only a track with the role NORMAL records (page 8/8 of the sequencer).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MIXER -->
+<section class="band" id="s-mixer">
+  <div class="wrap">
+    <h2>Mixer: who is louder, who is silent</h2>
+    <div class="scr">
+      <img class="lcd" data-s="mixer" alt="Mixer: MUTE and SOLO boxes">
+      <div>
+        <span class="how">How to get here: GLO</span>
+        <p>The mixer is the "volume desk" for the eight musicians. At the top: <b>MIX 8 TRACKS</b> and the hint <b>KEYS 1-8 MUTE  9-16 SOLO</b>.</p>
+        <details class="more"><summary>What the labels on the screen mean</summary>
+<ol class="zones">
+          <li><span><b>The top two rows, MUTE 1–8</b>, are white keys 1–8. Press one and that musician goes quiet; press again and they play again. A coloured box means the track is muted right now (6 and 7 in the picture).</span></li>
+          <li><span><b>The bottom two rows, SOLO 1–8</b>, are white keys 9–16. Solo means you hear only this track (or a few chosen ones). Press the same key again to cancel the solo.</span></li>
+          <li><span>Knobs: <b>TRACK 1 … TRACK 4</b> are the volumes of four tracks. SELECT switches to tracks 5–8.</span></li>
+        </ol>
+</details>
+        <p class="out"><b>Leave:</b> GLO or HOME.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SAVE -->
+<section class="band" id="s-save">
+  <div class="wrap">
+    <h2>Save the project <span class="tag ok">tested on the device</span></h2>
+    <div class="warn" style="margin-top:0">Until you save, everything you made only lives until you switch off. Switch the device off or change project, and the changes are gone.</div>
+    <div class="scr" style="margin-top:18px">
+      <img class="lcd" data-s="save" alt="Project save screen">
+      <div>
+        <span class="how">How to get here: SAVE</span>
+        <p>At the top: <b>SAVE PROJECT</b>.</p>
+        <details class="more"><summary>What the labels on the screen mean</summary>
+<ol class="zones">
+          <li><span><b>USER 01/16 EMPTY</b>: which of your 16 slots you are saving into, and what is in it now (EMPTY means nothing). For another slot, use SELECT or PRESETS.</span></li>
+          <li><span><b>WORKING NAME</b>, with UNTITLED below it, is the name the project will be saved under. To change it: <b>K1 CURSOR</b> picks which letter you are changing, <b>K2 LETTER</b>: turn it to change that letter. You don't have to change it.</span></li>
+          <li><span><b>SAVE WRITE PROJECT</b>: press SAVE again and the project is stored. If the slot is taken, press SAVE once more to replace it; the old project in that slot will be gone.</span></li>
+          <li><span><b>SELECT / PRESETS CHOOSE SLOT</b>: another slot.</span></li>
+          <li><span>The green <b>READY</b>: the device is ready to save.</span></li>
+        </ol>
+</details>
+        <p class="out"><b>Changed your mind:</b> HOME CANCEL.</p>
+        <p class="hint">To open it later: HOME → K1 to the left (USER) → pick the number. Tested on a real device: what you saved is still there after switching off.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ARP -->
+<section class="band" id="s-arp">
+  <div class="wrap">
+    <h2>Arpeggiator: hold a chord and it plays by itself</h2>
+    <div class="scr">
+      <img class="lcd" data-s="arp" alt="Arpeggiator settings, page 1">
+      <div>
+        <span class="how">Switch on: press ARP. Settings: hold ARP</span>
+        <p>The arpeggiator takes the notes you are holding and plays them in turn, one after another. Hold three keys (for example three white keys with one gap between each: the 1st, 3rd and 5th) and you will hear a "picking" pattern.</p>
+        <details class="more"><summary>What the labels on the screen mean</summary>
+<ol class="zones">
+          <li><span><b>ARPEGGIATOR T1</b>: which track it is for. For another one, use SELECT. <b>OFF - TAP ARP TO ENABLE</b>.</span></li>
+          <li><span><b>1/2 NOTES</b>: the first of two pages. ALGO PAGE takes you to the second.</span></li>
+          <li><span>Hints: RATE FOLLOWS BPM / MIDI CLOCK (the speed follows the music's tempo), UP / DOWN / UP-DOWN / RANDOM (UP-DOWN goes up and back down), SETTINGS SAVED WITH PROJECT.</span></li>
+          <li><span>Knobs: <b>RATE</b> (how often: 1/4 is one note per count, 1/8 is two, 1/16 is four), <b>DIRECTION</b> (UP goes from bottom to top), <b>RANGE</b> (from 1 to 4: the pattern repeats higher by that many octaves), <b>GATE</b> (the length of each note: low is choppy, 100% makes the notes run together).</span></li>
+        </ol>
+</details>
+        <p class="out"><b>Leave:</b> HOME BACK. To switch off: ARP.</p>
+      </div>
+    </div>
+    <div class="small-lcd" style="margin-top:18px">
+      <figure><img class="lcd" data-s="arp2" alt="Arpeggiator settings, page 2"><figcaption><b>2/2 SWING / HOLD</b>SWING is a "limping" rhythm. HOLD keeps the chord playing even after you let go of the keys; for a new chord, let go of everything and play another one.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- FX -->
+<section class="band" id="s-fx">
+  <div class="wrap">
+    <h2>Effects: "hall" and echo</h2>
+    <p>Two effects: <b>reverb</b> (the sound as if in a hall) and <b>delay</b> (echo, repeats). Each track decides for itself how much effect it gets.</p>
+    <div class="small-lcd">
+      <figure><img class="lcd" data-s="fx1" alt=""><figcaption><b>FX: the track page (TRACK)</b>SEND: how much of the track's sound to "send" into the effect. REV SEND goes into the "hall", DLY SEND into the echo (0 means the track sounds dry). TRK VOL is the track volume, ALL RET is the overall volume of the effects. SELECT: another track.</figcaption></figure>
+      <figure><img class="lcd" data-s="fx2" alt=""><figcaption><b>PRESETS → SHARED FX / ALL TRACKS</b>The same for all tracks: REV TIME (how big the "hall" is), DIVISION (how often the repeats come), FEEDBACK (how many repeats; not the same as FEEDBACK in the DX7), RETURN (volume).</figcaption></figure>
+      <figure><img class="lcd" data-s="fx3" alt=""><figcaption><b>PRESETS → DELAY / SEQ TAP</b>SYNC ON: the echo stays in time with the music. Tap SEQ several times, evenly, at the tempo you want, and the device measures it and sets that BPM.</figcaption></figure>
+    </div>
+    <p class="hint">To tap the tempo from anywhere: hold HOME and tap SEQ.</p>
+  </div>
+</section>
+
+<section class="band" id="s-fxrec">
+  <div class="wrap">
+    <h2>Record the sound together with effect changes</h2>
+    <p>Want the reverb or echo to rise and fall in your recording? First, the important part: <b>the song in the FM-1 does not remember effect movements.</b> The sequencer remembers notes, but not you turning the FX knob, not even during REC. So instead of recording the song, we record <b>the sound itself</b>, on a computer, while you turn the knobs.</p>
+    <div class="scr">
+      <img class="lcd" data-s="fx1" alt="FX screen: sends to reverb and delay">
+      <div>
+        <span class="how">The best way: record on a computer over USB</span>
+        <ol class="do">
+          <li>Connect the FM-1 to the computer with a <b>USB-C cable that carries data</b> (not just charging).</li>
+          <li>On the computer, open a sound recording program (on a Mac, for example GarageBand or QuickTime) and choose <b>FM-1 as the audio input</b>.</li>
+          <li>Press record in the program, then <b>PLAY</b> on the FM-1.</li>
+          <li>While it plays, press <b>FX</b> and pick a track with <b>SELECT</b>. Turn <b>K1</b> for more or less "hall" (REV SEND), <b>K2</b> for more or less echo (DLY SEND).</li>
+          <li>Stop PLAY and the recording. The file will have exactly what you heard, with all the effect changes.</li>
+        </ol>
+        <p>Why this is best: there are no limits at all, and you can change the effect smoothly and as much as you like, as in a live show.</p>
+        <p class="hint">The recording volume also depends on the MASTER knob. Exactly what name the FM-1 shows in the computer's list of audio devices has not been checked on the device yet.</p>
+      </div>
+    </div>
+    <details class="more"><summary>What can be remembered in the song itself</summary>
+    <ul class="list">
+      <li><b>A different sound setting on one step</b>: sequencer page <a href="#s-seqpages">4/8 LOCKS</a>. For example, the bass is brighter on one hit. This is a setting of the sound itself, not of the effect; there are only 16 such changes for the whole project, and each one works for one step.</li>
+      <li><b>One effect level for a track</b>: what you set in FX is saved with the project (SAVE), but as one number, with no movement.</li>
+      <li><b>An effect that changes by itself on every loop</b>: only with a program on a computer that sends the FM-1 MIDI CC91 messages (reverb send). This is for experienced users.</li>
+    </ul>
+    </details>
+  </div>
+</section>
+
+<section class="band" id="s-env">
+  <div class="wrap">
+    <h2>Envelope (ENV) and LFO <span class="tag">you can leave this alone</span></h2>
+    <div class="small-lcd">
+      <figure id="s-env-fig"><img class="lcd" data-s="env" alt=""><figcaption><b>ENV: how the sound starts and fades</b>The line is the "shape" of the sound over time. A piano is a quick hit and fade, a violin swells smoothly and holds. Knobs: ATTACK (how fast it appears), DECAY (how fast it gets quieter after the first hit), SUSTAIN (what volume it stays at while you hold the key), RELEASE (how it fades after you let go). ADSR is simply the first letters of these knobs: Attack, Decay, Sustain, Release. ADSR OFF and PREVIEW / BYPASSED: as long as you don't turn anything, the sound is as designed; turn a knob and it switches on. PRESETS switches the envelope on and off. Play the note again to hear it. In other sound sources the ENV knobs are different: check the bottom row.</figcaption></figure>
+      <figure id="s-lfo"><img class="lcd" data-s="lfo" alt=""><figcaption><b>LFO: the sound "sways"</b>The sound sways in a rhythm, like a voice with vibrato. For DX7: WAVE is the shape of the sway (SINE is smooth), SPEED is how fast, PMD is how much the pitch sways, AMD the volume (MD stands for modulation depth). 0 means no sway. In other sound sources you get DEPTH here (0 is off) and TARGET: volume or left-right (the sound wanders between the left and right headphone).</figcaption></figure>
+    </div>
+    <p class="out"><b>Leave:</b> ENV or LFO again, or HOME.</p>
+  </div>
+</section>
+
+<!-- MORE -->
+<section class="band" id="more">
+  <div class="wrap">
+    <h2>Workbench, MIDI, backups</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>Workbench: the FM-1 on your computer</h3>
+        <p>An M-VAVE page in the browser that plays like an FM-1 and can send sounds and recordings to the device: <a href="https://open.m-vave.com/fm1-workbench">open.m-vave.com/fm1-workbench</a>.</p>
+        <ul class="list">
+          <li>Open it in <b>Chrome or Edge</b>, with a USB-C cable that carries data.</li>
+          <li>Your own recorded sounds: "Projects &amp; sounds" → "8-slot sample bank". DX7 sounds from the internet (.syx): "Independent voice library".</li>
+          <li>Leave the "Device update" tab alone unless you need it: it writes firmware.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Play from another keyboard</h3>
+        <p>Connect a MIDI keyboard. The channel on it = the track: <b>1–7 → tracks 1–7, channel 10 → track 8</b>.</p>
+        <h3>Backups and going back to V15</h3>
+        <p>Before you write V14, make a full copy of the flash in the community program M&#8209;Flasher (BACKUP FULL FLASH) and keep it on more than one computer. To return the device to how it was, restore that copy with M&#8209;Flasher, or use "Restore original V15" in the Workbench. Save your songs in the Workbench as .fm1 files, and samples as .fm1s.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="gloss">
+  <div class="wrap">
+    <h2>Glossary</h2>
+    <p>Words from the screen and from this page, in plain words.</p>
+    <div class="scroll"><table class="stack"><thead><tr><th>Word</th><th>What it is</th></tr></thead><tbody>
+      <tr><td><b>Algorithm (ALGORITHM, ALG)</b></td><td>one of 32 layouts for how the six DX7 operators are connected. Don't confuse it with the ALGORITHM knob on the panel: that knob does something different on each screen.</td></tr>
+      <tr><td><b>Arpeggiator (ARP)</b></td><td>plays the notes you hold down in turn by itself, as a "picking" pattern.</td></tr>
+      <tr><td><b>Bar</b></td><td>a bit of music you count "one-two-three-four". 16 steps make one bar.</td></tr>
+      <tr><td><b>Chance (PROB)</b></td><td>how often the note on a step plays.</td></tr>
+      <tr><td><b>Chord (CHORD)</b></td><td>several notes sounding together.</td></tr>
+      <tr><td><b>Cutoff (CUTOFF)</b></td><td>how bright the sound is: lower sounds dull, as if through a wall; higher sounds ringing.</td></tr>
+      <tr><td><b>Delay, echo (DLY)</b></td><td>the sound repeats, like an echo in the mountains.</td></tr>
+      <tr><td><b>Detune (DETUNE)</b></td><td>the operator goes slightly "out of tune", and the sound gets wider.</td></tr>
+      <tr><td><b>Envelope (ENV)</b></td><td>how the sound swells, holds and fades over time: ATTACK, DECAY, SUSTAIN, RELEASE.</td></tr>
+      <tr><td><b>Feedback (FEEDBACK, FB)</b></td><td>in the DX7, an operator colours itself and the sound gets rougher. In the effects: how many repeats the echo has.</td></tr>
+      <tr><td><b>Length (LENGTH, LEN, GATE)</b></td><td>LENGTH and LEN: how many steps are in a track's loop. GATE: how long one note sounds.</td></tr>
+      <tr><td><b>LFO</b></td><td>the sound sways in a rhythm by itself: in pitch, in volume, or between the left and right headphone.</td></tr>
+      <tr><td><b>MIDI</b></td><td>the way music devices and computers send each other notes and commands (not the sound itself).</td></tr>
+      <tr><td><b>MIDI channel (IN CH, OUT CH)</b></td><td>an "address" number from 1 to 16. On the FM-1, channels 1–7 are tracks 1–7, and channel 10 is track 8.</td></tr>
+      <tr><td><b>Mute, off (MUTE, OFF)</b></td><td>silent or not working. Depending on the screen: a track in the mixer, a track role, ARP or ADSR.</td></tr>
+      <tr><td><b>Octave (OCT)</b></td><td>the same note higher or lower. From one C to the next is 12 keys, counting the black ones.</td></tr>
+      <tr><td><b>Operator (OP1–OP6)</b></td><td>one of the six small parts of a DX7 sound: either a "voice" you hear or a "brush" that colours it.</td></tr>
+      <tr><td><b>Preset (PRESETS)</b></td><td>a ready-made option: on the main screen, a whole project; in editing, a track's sound.</td></tr>
+      <tr><td><b>Reverb (REV)</b></td><td>the sound as if in a hall or a church.</td></tr>
+      <tr><td><b>Sample</b></td><td>a short recorded sound, such as a hand clap or a voice.</td></tr>
+      <tr><td><b>Send (SEND)</b></td><td>how much of a track's sound to "send" into an effect. 0 means the track sounds dry.</td></tr>
+      <tr><td><b>Sequencer (SEQ)</b></td><td>a "music box": plays the step boxes round and round.</td></tr>
+      <tr><td><b>Slot (SLOT)</b></td><td>a place in memory for one project, like a little shelf. There are 16.</td></tr>
+      <tr><td><b>Solo (SOLO)</b></td><td>you hear only the chosen tracks; the rest are silent.</td></tr>
+      <tr><td><b>Sound source (SOURCE)</b></td><td>the type of instrument on a track: DX7, 303, 808, PSG, PLUCK, SAMPLER.</td></tr>
+      <tr><td><b>Step (STEP)</b></td><td>one little box of the song: it holds a note, a hit or silence.</td></tr>
+      <tr><td><b>Swing (SWING)</b></td><td>every second note comes a little late, so the rhythm "bounces". 0 is even.</td></tr>
+      <tr><td><b>Sync (CLOCK)</b></td><td>whose tempo is used: its own (INT) or another device's (MIDI).</td></tr>
+      <tr><td><b>Tempo (BPM)</b></td><td>the speed of the music: how many beats per minute. 60 is the second hand of a clock, 120 is a brisk walk.</td></tr>
+      <tr><td><b>Track (TRACK, T1–T8)</b></td><td>one "musician" out of eight. On the screen: TRACK.</td></tr>
+      <tr><td><b>Transpose (TRANSPOSE)</b></td><td>the whole sound higher or lower.</td></tr>
+      <tr><td><b>Velocity (VELOCITY)</b></td><td>how hard the key was pressed: the note is quieter or louder.</td></tr>
+    </tbody></table></div>
+  </div>
+</section>
+
+<section class="band" id="help">
+  <div class="wrap">
+    <h2>If something goes wrong</h2>
+    <div class="scroll"><table class="stack"><thead><tr><th>What you see</th><th>What to do</th></tr></thead><tbody>
+      <tr><td>I don't know where I am</td><td>HOME always takes you to the main screen.</td></tr>
+      <tr><td>Silence</td><td>MASTER at the top left must not be turned all the way left (the screen shows MASTER MUTED). Then GLO: check that MUTE is not lit for the track.</td></tr>
+      <tr><td>PLAY, but nothing moves</td><td>SEQ → ALGORITHM to 5/8 SYNC / LOOP → K1 CLOCK to INT.</td></tr>
+      <tr><td>A track doesn't play</td><td>It has no notes (empty boxes), it is MUTE in the mixer, its volume is 0, or its role is OFF (8/8).</td></tr>
+      <tr><td>Notes are stuck, droning</td><td>HOME + PLAY together.</td></tr>
+      <tr><td>Changes disappeared after switching off</td><td>There was no SAVE. Next time: SAVE → slot → SAVE.</td></tr>
+      <tr><td>It doesn't record</td><td>The track role is PLAY: set it to NORMAL on page 8/8.</td></tr>
+      <tr><td>Notes were erased after changing the sound source</td><td>Hold SEQ → UNDO / REDO → SAVE. Or HOME+SAVE.</td></tr>
+    </tbody></table></div>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">
+    <p class="hint" style="color:#cfd0d3;margin-top:0">The pictures were taken from the simulator in the FM1 Open V14 Workbench: it is the same code as on the device. In the official M-VAVE firmware the screen labels are in English, so this page uses the English labels and shows English screens (EN) by default. The switch at the top can also show the screens of the Ukrainian community build (UA).</p>
+    <p>Pictures: the simulator screen from the FM1 Open V14 Workbench (English and Ukrainian builds), factory project 1. The explanations follow the built-in guide of the V14 Workbench, <a href="https://github.com/m-vave/fm1_open">M-VAVE's description of V14</a> and the dictionary of firmware screen labels. On a real device we tested writing the firmware, the sound and saving (December 2026); the other steps come from the guide. This is an unofficial guide; the main page is <a href="../../en/">FM-1 in pictures</a>.</p>
+  </div>
+</footer>
+
+<script>
+(()=>{
+ const imgs=[...document.querySelectorAll('img[data-s]')];
+ function set(lang){
+  for(const i of imgs){const s=i.dataset.s;i.onerror=lang==='en'?()=>{i.onerror=null;i.src='../img/uk-'+s+'.png';i.title='No English picture yet, showing the Ukrainian one'}:null;i.src='../img/'+lang+'-'+s+'.png'}
+  for(const b of document.querySelectorAll('.lang button'))b.setAttribute('aria-pressed',b.dataset.lang===lang);
+  try{localStorage.setItem('fm1-guide-lang-en',lang)}catch(e){}
+ }
+ document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(b.dataset.lang)});
+ let l='en';try{l=localStorage.getItem('fm1-guide-lang-en')||'en'}catch(e){}
+ set(l);
+ for(const t of document.querySelectorAll('table.stack')){const h=[...t.tHead.rows[0].cells].map(c=>c.textContent.trim());for(const r of t.tBodies[0].rows)[...r.cells].forEach((c,i)=>{if(h[i])c.dataset.l=h[i]})}
+})();
+</script>
+</body>
+</html>

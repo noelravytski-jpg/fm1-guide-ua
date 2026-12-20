@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FM-1 in pictures</title>
+<meta name="claude:search" content="An illustrated beginner's guide in English to the small M-VAVE FM-1 FM synthesizer. Click any knob or button on the panel drawing to read what it does. Diagrams show the octave lights, effects, arpeggiator, sequencer, layering sounds and the grid of several melodies, loading new DX7 sounds, updating the firmware and connecting a keyboard. Like a user manual with pictures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;800&family=Golos+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1d1f23);--ink:light-dark(#141414,#f2f2f0);--soft:light-dark(#5b5d63,#b4b6bb);--line:light-dark(#d9d9d6,#3a3d43);--panel:light-dark(#f3f3f1,#26292e);--scr:#2b2d31;--acc:#ffc400;--acc-ink:#1a1400;--hot:#e8372c;--blue:#2f6fe4}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Exo 2","Golos Text",sans-serif;line-height:1.05;margin:0 0 .5em}
+h1{font-size:clamp(32px,5vw,52px);font-weight:800}
+h2{font-size:clamp(26px,3.4vw,38px);font-weight:800}
+h3{font-size:20px;font-weight:600;margin-top:1.2em}
+p{margin:0 0 .8em;max-width:68ch}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--scr);color:#f4f4f2}
+.top p{color:#cfd0d3;font-size:18px}
+.wave{display:block;width:100%;height:46px;margin:6px 0 18px}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+.nav a{flex:none;text-decoration:none;padding:8px 14px;border-radius:999px;background:var(--panel);font-size:15px}
+.nav a:hover,.nav a:focus-visible{background:var(--acc);color:var(--acc-ink)}
+@media(max-width:900px){.nav{position:static}}
+.vswitch{flex:none;display:flex;margin-right:8px;border:2px solid var(--ink);border-radius:999px;overflow:hidden}
+.nav .vswitch a{background:none;border-radius:0;padding:6px 12px;font:600 14px "Golos Text",sans-serif}
+.nav .vswitch a[aria-current=page]{background:var(--ink);color:var(--bg)}
+.nav{align-items:center}
+.hero{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.dev{background:#fff;border-radius:22px;padding:10px;box-shadow:0 18px 40px -22px rgba(0,0,0,.45);position:relative}
+.dev svg{display:block;width:100%;height:auto}
+.hs{cursor:pointer}
+.hs .ring{fill:rgba(255,196,0,.0);stroke:var(--hot);stroke-width:9;opacity:.55;transition:opacity .15s,fill .15s}
+.hs:hover .ring,.hs:focus .ring{opacity:1;fill:rgba(255,196,0,.25)}
+.hs.on .ring{opacity:1;fill:rgba(255,196,0,.45);stroke-width:14}
+.hs:focus{outline:none}
+.tip{background:var(--acc);color:var(--acc-ink);border-radius:18px;padding:22px 22px 18px;min-height:220px}
+.tip h3{margin:0 0 .4em;font-size:26px}
+.tip .k{display:inline-block;font:600 13px "Exo 2",sans-serif;background:var(--acc-ink);color:var(--acc);padding:3px 10px;border-radius:6px;margin-bottom:10px}
+.tip p{margin:0 0 .6em}
+.tip a{font-weight:600}
+.hint{color:var(--soft);font-size:15px;margin-top:12px}
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.steps li{background:var(--panel);border-radius:16px;padding:16px;counter-increment:s;position:relative}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--acc);color:var(--acc-ink);font:800 18px "Exo 2",sans-serif;margin-bottom:8px}
+.steps b{display:block;font-size:17px}
+.alt{background:var(--panel)}
+.alt .card{background:var(--bg)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px;align-items:start}
+.card{background:var(--panel);border-radius:18px;padding:20px}
+figure{margin:0}
+figcaption{color:var(--soft);font-size:15px;margin-top:10px}
+svg.d{display:block;width:100%;height:auto;color:var(--ink)}
+.cap{display:inline-flex;align-items:center;justify-content:center;min-width:64px;height:44px;padding:0 12px;border:2.5px solid currentColor;border-radius:10px;font:800 16px "Exo 2",sans-serif;background:var(--bg)}
+.knob{display:inline-grid;place-items:center;width:52px;height:52px;border:3px double currentColor;border-radius:50%;font-size:22px}
+.combo{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0}
+.combo small{display:block;color:var(--soft);font-size:13px;text-align:center}
+.combo .eq{font:800 22px "Exo 2",sans-serif}
+.res{background:var(--acc);color:var(--acc-ink);border-radius:10px;padding:8px 12px;font-weight:600}
+.leds{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}
+.leds div{background:var(--bg);border-radius:12px;padding:10px 4px}
+.leds b{display:block;font:800 18px "Exo 2",sans-serif;margin-bottom:6px}
+.pair{display:flex;justify-content:center;gap:8px}
+.led{width:16px;height:16px;border-radius:50%;background:var(--line);border:2px solid var(--soft)}
+.led.on,.led.slow,.led.fast{background:var(--hot);border-color:var(--hot);box-shadow:0 0 10px var(--hot)}
+.led.slow{animation:bl 1.6s steps(1) infinite}.led.fast{animation:bl .45s steps(1) infinite}
+@keyframes bl{50%{background:var(--line);border-color:var(--soft);box-shadow:none}}
+.leds small{display:block;font-size:13px;color:var(--soft);margin-top:6px;line-height:1.2}
+.fx{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fx span{padding:10px 12px;border-radius:10px;border:2px solid var(--ink);font-weight:600}
+.fx span.off{opacity:.35;border-style:dashed}
+.fx i{font-style:normal;color:var(--soft)}
+.fxl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin-top:16px}
+.fxl div{background:var(--bg);border-radius:14px;padding:14px}
+.fxl b{font-size:17px}
+.arp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.arp div{background:var(--bg);border-radius:14px;padding:12px 14px}
+.arp b{display:block}
+.arp small{color:var(--soft);display:block;font-size:14px}
+.seq{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:4px;margin:14px 0}
+.seq span{aspect-ratio:1/1.6;border-radius:8px;border:2px solid var(--soft);display:grid;place-items:end center;font-size:11px;color:var(--soft);padding-bottom:3px}
+.seq span.f{background:var(--hot);border-color:var(--hot);color:#fff}
+.seq span.c{animation:bl .6s steps(1) infinite;background:var(--hot);border-color:var(--hot);color:#fff}
+.key{display:flex;flex-wrap:wrap;gap:16px;font-size:15px}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.key i{display:inline-block;width:14px;height:20px;border-radius:4px;border:2px solid var(--soft)}
+.key i.f{background:var(--hot);border-color:var(--hot)}
+.key i.c{background:var(--hot);border-color:var(--hot);animation:bl .6s steps(1) infinite}
+.flow{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.flow li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;background:var(--bg);border-radius:14px;padding:10px 12px}
+.waves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.waves div{background:var(--bg);border-radius:12px;padding:10px;text-align:center;font-size:14px}
+.waves svg{width:100%;height:46px;display:block;color:var(--hot)}
+.bt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center}
+.bt div{background:var(--bg);border-radius:14px;padding:12px 6px}
+.bt .cap{margin:0 auto 8px;position:relative}
+.bt .led{margin:0 auto 6px}
+.bt small{font-size:14px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:"Exo 2",sans-serif}
+.ver{margin-top:22px;background:var(--acc);color:var(--acc-ink);border-radius:14px;padding:14px 18px}
+.ver code{background:rgba(0,0,0,.12);padding:1px 6px;border-radius:5px}
+.clr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px;text-align:center}
+.clr div{background:var(--bg);border-radius:12px;padding:10px 4px;display:grid;justify-items:center;gap:6px;font-size:15px}
+.alt .clr div{background:var(--bg)}
+.tag{display:inline-block;vertical-align:middle;font:600 13px "Exo 2",sans-serif;padding:2px 9px;border-radius:999px;border:2px solid currentColor;line-height:1.3}
+.tag.t15{background:#2f6fe4;border-color:#2f6fe4;color:#fff}.tag.t16{background:#e8372c;border-color:#e8372c;color:#fff}
+h2 .tag{font-size:15px;margin-left:6px}
+.tree{margin:0;padding-left:0;list-style:none;display:grid;gap:10px}
+.tree li{background:var(--bg);border-radius:12px;padding:10px 12px}
+.tree .cap{height:34px;min-width:52px;font-size:14px;margin-right:6px}
+.cmp td:first-child{font-weight:600}
+.rec{background:var(--acc);color:var(--acc-ink);border-radius:16px;padding:16px 18px}
+.card.rec{background:var(--acc)}
+.rec .hint{color:#4a3f00}
+.voices{display:grid;gap:6px}
+.voices div{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--bg);border-radius:10px;padding:8px 12px}
+.voices div.off{opacity:.45}
+.voices i{font-style:normal;font-size:13px;padding:2px 8px;border-radius:6px;background:var(--panel)}
+.voices i.c1{background:#ffc400;color:#1a1400}
+.arr{display:grid;grid-template-columns:6em repeat(4,minmax(64px,1fr));gap:6px;min-width:420px}
+.arr span{border-radius:8px;padding:8px 4px;text-align:center;font-size:14px;background:var(--bg)}
+.arr span.h{background:none;font-weight:600}
+.arr span.p{background:#2b2d31;color:#fff;font-weight:600}
+.arr span.now{outline:3px solid #ffc400;outline-offset:-3px}
+.arr span.e{border:2px dashed var(--line);background:none;color:var(--soft)}
+.banks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:6px 0 14px}
+.banks div{border-radius:12px;padding:14px 6px;text-align:center;color:#fff;font-size:15px}
+.banks b{display:block;font:800 30px "Exo 2",sans-serif}
+.b1{background:#2b2d31}.b2{background:#2f6fe4}.b3{background:#7a4cc2}.b4{background:#e8372c}
+.list{margin:0;padding-left:1.2em}.list li{margin-bottom:8px}
+.recipes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.recipes div{background:var(--panel);border-radius:16px;padding:16px}
+.recipes b{display:block;font-size:18px;margin:8px 0 4px}
+.alt .recipes div{background:var(--bg)}
+.band:not(.alt) .flow li,.band:not(.alt) .tree li,.band:not(.alt) .arp div,.band:not(.alt) .bt div,.band:not(.alt)>.wrap>.fxl div{background:var(--panel)}
+.band .card .flow li,.band .card .tree li{background:var(--bg)}
+.alt .card .flow li,.alt .card .fxl div,.alt .card .leds div,.alt .card .waves div,.alt .card .bt div,.alt .card .clr div,.alt .card .voices div,.alt .card .arr span.p,.alt .card .arr span.e{background:var(--panel)}
+.alt .card .arr span.p{background:#2b2d31}
+.alt .steps li{background:var(--bg)}
+.fwg{grid-template-columns:minmax(0,1fr)}@media(min-width:1000px){.fwg{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}}
+.steps.one{grid-template-columns:minmax(0,1fr)}
+.warn{border-left:6px solid var(--hot);background:var(--bg);padding:12px 16px;border-radius:0 12px 12px 0;margin-top:14px}
+.rear{background:#fff;border-radius:16px;padding:12px}
+.rear img{display:block;width:100%;height:auto}
+.foot{background:var(--scr);color:#cfd0d3;font-size:15px}
+.foot a{color:var(--acc)}
+@media(prefers-reduced-motion:reduce){.led.slow,.led.fast,.seq span.c,.key i.c{animation:none}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}.leds b{font-size:15px}.leds small{font-size:11px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band top">
+  <div class="wrap">
+    <h1>M-VAVE FM-1 in pictures</h1>
+    <svg class="wave" viewBox="0 0 600 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 23 Q15 2 30 23 T60 23 T90 23 Q100 40 110 23 T130 23 Q150 0 170 23 T210 23 T250 23 Q265 44 280 23 T310 23 Q330 6 350 23 T390 23 T430 23 Q445 38 460 23 T490 23 Q510 4 530 23 T570 23 T600 23" fill="none" stroke="#ffc400" stroke-width="3"/></svg>
+    <p>A guide for anyone holding a synthesizer for the first time. Click any knob or button in the picture, and a plain-words explanation appears on the right.</p>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Sections">
+  <div class="vswitch" role="group" aria-label="Guide version"><a href="./" aria-current="page">Official V15/V16</a><a href="../v14/en/">FM1 Open V14</a></div>
+  <div class="vswitch" role="group" aria-label="Language"><a href="../">UA</a><a href="./" aria-current="page">EN</a></div>
+  <a href="#panel">What's where</a><a href="#start">First steps</a><a href="#fw">Firmware</a><a href="#screen">Screen</a><a href="#octave">Octave</a><a href="#fx">Effects</a><a href="#arp">Arpeggiator</a><a href="#seq">Sequencer</a><a href="#layers">Several sounds</a><a href="#song">Several melodies</a><a href="#connect">Connecting</a><a href="#newsounds">New sounds</a><a href="#external">Keyboard and computer</a><a href="#sound">Deeper into sound</a><a href="#max">Get the most</a><a href="#rescue">Rescue</a><a href="#help">If something's wrong</a><a href="#words">Glossary</a>
+</nav>
+
+<section class="band" id="panel">
+  <div class="wrap hero">
+    <div>
+      <div class="dev">
+        <svg id="dev" viewBox="0 0 3244 1946" role="img" aria-label="Drawing of the FM-1 top panel with its knobs and buttons marked">
+          <g transform="scale(1.3107)" font-family="Exo 2,Golos Text,sans-serif"><rect x="10" y="10" width="2455" height="1465" rx="150" fill="#fff" stroke="#141414" stroke-width="8"/><rect x="28" y="28" width="2419" height="1429" rx="135" fill="none" stroke="#141414" stroke-width="3"/><text x="222" y="160" text-anchor="middle" font-size="40" letter-spacing="3" fill="#141414">MASTER</text><circle cx="222" cy="243" r="58" fill="#fff" stroke="#141414" stroke-width="6"/><circle cx="222" cy="243" r="47" fill="none" stroke="#141414" stroke-width="3" stroke-dasharray="7 6"/><circle cx="222" cy="243" r="36" fill="#f3f3f1" stroke="#141414" stroke-width="4"/><text x="480" y="160" text-anchor="middle" font-size="40" letter-spacing="3" fill="#141414">SELECT</text><circle cx="480" cy="243" r="58" fill="#fff" stroke="#141414" stroke-width="6"/><circle cx="480" cy="243" r="47" fill="none" stroke="#141414" stroke-width="3" stroke-dasharray="7 6"/><circle cx="480" cy="243" r="36" fill="#f3f3f1" stroke="#141414" stroke-width="4"/><text x="1394" y="160" text-anchor="middle" font-size="40" letter-spacing="3" fill="#141414">KNOB1</text><circle cx="1394" cy="243" r="58" fill="#fff" stroke="#141414" stroke-width="6"/><circle cx="1394" cy="243" r="47" fill="none" stroke="#141414" stroke-width="3" stroke-dasharray="7 6"/><circle cx="1394" cy="243" r="36" fill="#f3f3f1" stroke="#141414" stroke-width="4"/><text x="1668" y="160" text-anchor="middle" font-size="40" letter-spacing="3" fill="#141414">KNOB2</text><circle cx="1668" cy="243" r="58" fill="#fff" stroke="#141414" stroke-width="6"/><circle cx="1668" cy="243" r="47" fill="none" stroke="#141414" stroke-width="3" stroke-dasharray="7 6"/><circle cx="1668" cy="243" r="36" fill="#f3f3f1" stroke="#141414" stroke-width="4"/><text x="1942" y="160" text-anchor="middle" font-size="40" letter-spacing="3" fill="#141414">KNOB3</text><circle cx="1942" cy="243" r="58" fill="#fff" stroke="#141414" stroke-width="6"/><circle cx="1942" cy="243" r="47" fill="none" stroke="#141414" stroke-width="3" stroke-dasharray="7 6"/><circle cx="1942" cy="243" r="36" fill="#f3f3f1" stroke="#141414" stroke-width="4"/><text x="2215" y="160" text-anchor="middle" font-size="40" letter-spacing="3" fill="#141414">KNOB4</text><circle cx="2215" cy="243" r="58" fill="#fff" stroke="#141414" stroke-width="6"/><circle cx="2215" cy="243" r="47" fill="none" stroke="#141414" stroke-width="3" stroke-dasharray="7 6"/><circle cx="2215" cy="243" r="36" fill="#f3f3f1" stroke="#141414" stroke-width="4"/><text x="222" y="415" text-anchor="middle" font-size="40" letter-spacing="3" fill="#141414">PRESETS</text><circle cx="222" cy="500" r="58" fill="#fff" stroke="#141414" stroke-width="6"/><circle cx="222" cy="500" r="47" fill="none" stroke="#141414" stroke-width="3" stroke-dasharray="7 6"/><circle cx="222" cy="500" r="36" fill="#f3f3f1" stroke="#141414" stroke-width="4"/><text x="480" y="415" text-anchor="middle" font-size="40" letter-spacing="3" fill="#141414">ALGORITHM</text><circle cx="480" cy="500" r="58" fill="#fff" stroke="#141414" stroke-width="6"/><circle cx="480" cy="500" r="47" fill="none" stroke="#141414" stroke-width="3" stroke-dasharray="7 6"/><circle cx="480" cy="500" r="36" fill="#f3f3f1" stroke="#141414" stroke-width="4"/><line x1="222" y1="243" x2="196" y2="268" stroke="#141414" stroke-width="7" stroke-linecap="round"/><rect x="160" y="635" width="385" height="125" rx="28" fill="none" stroke="#141414" stroke-width="6"/><rect x="190.0" y="655.0" width="140" height="84" rx="20" fill="#fff" stroke="#141414" stroke-width="6"/><rect x="200.0" y="665.0" width="120" height="64" rx="14" fill="none" stroke="#141414" stroke-width="3"/><text x="260" y="710" text-anchor="middle" font-size="38" font-weight="800" fill="#141414">OCT−</text><rect x="375.0" y="655.0" width="140" height="84" rx="20" fill="#fff" stroke="#141414" stroke-width="6"/><rect x="385.0" y="665.0" width="120" height="64" rx="14" fill="none" stroke="#141414" stroke-width="3"/><text x="445" y="710" text-anchor="middle" font-size="38" font-weight="800" fill="#141414">OCT+</text><rect x="650" y="122" width="575" height="575" rx="50" fill="#2b2d31" stroke="#141414" stroke-width="6"/><rect x="680" y="152" width="515" height="70" rx="10" fill="#3b3e44"/><text x="705" y="200" font-size="38" fill="#fff">001 PIANO 3</text><rect x="1120" y="172" width="50" height="28" rx="5" fill="none" stroke="#fff" stroke-width="4"/><rect x="1126" y="178" width="30" height="16" fill="#9be15d"/><path d="M690 420 Q735 300 780 420 T870 420 T960 420 Q985 480 1010 420 T1060 420 Q1110 330 1160 420 T1190 420" fill="none" stroke="#ffc400" stroke-width="7"/><rect x="680" y="597" width="515" height="70" rx="10" fill="#3b3e44"/><text x="705" y="645" font-size="34" fill="#fff">1/2 LFO</text><rect x="1315" y="413" width="980" height="347" rx="48" fill="none" stroke="#141414" stroke-width="6"/><rect x="1361.5" y="448.5" width="125" height="125" rx="20" fill="#fff" stroke="#141414" stroke-width="6"/><rect x="1371.5" y="458.5" width="105" height="105" rx="14" fill="none" stroke="#141414" stroke-width="3"/><text x="1424" y="524" text-anchor="middle" font-size="38" font-weight="800" fill="#141414">FX</text><rect x="1514.5" y="448.5" width="125" height="125" rx="20" fill="#fff" stroke="#141414" stroke-width="6"/><rect x="1524.5" y="458.5" width="105" height="105" rx="14" fill="none" stroke="#141414" stroke-width="3"/><text x="1577" y="524" text-anchor="middle" font-size="38" font-weight="800" fill="#141414">SEL</text><rect x="1666.5" y="448.5" width="125" height="125" rx="20" fill="#fff" stroke="#141414" stroke-width="6"/><rect x="1676.5" y="458.5" width="105" height="105" rx="14" fill="none" stroke="#141414" stroke-width="3"/><text x="1729" y="524" text-anchor="middle" font-size="38" font-weight="800" fill="#141414">ENV</text><rect x="1818.5" y="448.5" width="125" height="125" rx="20" fill="#fff" stroke="#141414" stroke-width="6"/><rect x="1828.5" y="458.5" width="105" height="105" rx="14" fill="none" stroke="#141414" stroke-width="3"/><text x="1881" y="524" text-anchor="middle" font-size="38" font-weight="800" fill="#141414">LFO</text><rect x="1970.5" y="448.5" width="125" height="125" rx="20" fill="#fff" stroke="#141414" stroke-width="6"/><rect x="1980.5" y="458.5" width="105" height="105" rx="14" fill="none" stroke="#141414" stroke-width="3"/><text x="2033" y="524" text-anchor="middle" font-size="38" font-weight="800" fill="#141414">EDIT</text><rect x="2122.5" y="448.5" width="125" height="125" rx="20" fill="#fff" stroke="#141414" stroke-width="6"/><rect x="2132.5" y="458.5" width="105" height="105" rx="14" fill="none" stroke="#141414" stroke-width="3"/><text x="2185" y="524" text-anchor="middle" font-size="38" font-weight="800" fill="#141414">GLO</text><rect x="1361.5" y="600.5" width="125" height="125" rx="20" fill="#fff" stroke="#141414" stroke-width="6"/><rect x="1371.5" y="610.5" width="105" height="105" rx="14" fill="none" stroke="#141414" stroke-width="3"/><text x="1424" y="676" text-anchor="middle" font-size="34" font-weight="800" fill="#141414">HOME</text><rect x="1514.5" y="600.5" width="125" height="125" rx="20" fill="#fff" stroke="#141414" stroke-width="6"/><rect x="1524.5" y="610.5" width="105" height="105" rx="14" fill="none" stroke="#141414" stroke-width="3"/><text x="1577" y="676" text-anchor="middle" font-size="34" font-weight="800" fill="#141414">SAVE</text><rect x="1666.5" y="600.5" width="125" height="125" rx="20" fill="#fff" stroke="#141414" stroke-width="6"/><rect x="1676.5" y="610.5" width="105" height="105" rx="14" fill="none" stroke="#141414" stroke-width="3"/><text x="1729" y="676" text-anchor="middle" font-size="38" font-weight="800" fill="#141414">ARP</text><rect x="1818.5" y="600.5" width="125" height="125" rx="20" fill="#fff" stroke="#141414" stroke-width="6"/><rect x="1828.5" y="610.5" width="105" height="105" rx="14" fill="none" stroke="#141414" stroke-width="3"/><text x="1881" y="676" text-anchor="middle" font-size="38" font-weight="800" fill="#141414">SEQ</text><rect x="1970.5" y="600.5" width="125" height="125" rx="20" fill="#fff" stroke="#141414" stroke-width="6"/><rect x="1980.5" y="610.5" width="105" height="105" rx="14" fill="none" stroke="#141414" stroke-width="3"/><text x="2033" y="657" text-anchor="middle" font-size="34" font-weight="800" fill="#141414">PLAY</text><line x1="1991" y1="667" x2="2075" y2="667" stroke="#141414" stroke-width="4"/><text x="2033" y="703" text-anchor="middle" font-size="34" font-weight="800" fill="#141414">STOP</text><rect x="2122.5" y="600.5" width="125" height="125" rx="20" fill="#fff" stroke="#141414" stroke-width="6"/><rect x="2132.5" y="610.5" width="105" height="105" rx="14" fill="none" stroke="#141414" stroke-width="3"/><text x="2185" y="676" text-anchor="middle" font-size="38" font-weight="800" fill="#141414">REC</text><circle cx="1805" cy="588" r="9" fill="none" stroke="#141414" stroke-width="4"/><rect x="105" y="845" width="2265" height="535" rx="75" fill="none" stroke="#141414" stroke-width="6"/><rect x="221.0" y="880" width="118" height="225" rx="59.0" fill="#fff" stroke="#141414" stroke-width="6"/><rect x="230.0" y="889" width="100" height="207" rx="50.0" fill="none" stroke="#141414" stroke-width="3"/><rect x="274" y="935" width="12" height="65" rx="6" fill="#141414"/><text x="280" y="1045" text-anchor="middle" font-size="30" fill="#141414">OP1</text><rect x="357.0" y="880" width="118" height="225" rx="59.0" fill="#fff" stroke="#141414" stroke-width="6"/><rect x="366.0" y="889" width="100" height="207" rx="50.0" fill="none" stroke="#141414" stroke-width="3"/><rect x="410" y="935" width="12" height="65" rx="6" fill="#141414"/><text x="416" y="1045" text-anchor="middle" font-size="30" fill="#141414">OP2</text><rect x="494.0" y="880" width="118" height="225" rx="59.0" fill="#fff" stroke="#141414" stroke-width="6"/><rect x="503.0" y="889" width="100" height="207" rx="50.0" fill="none" stroke="#141414" stroke-width="3"/><rect x="547" y="935" width="12" height="65" rx="6" fill="#141414"/><text x="553" y="1045" text-anchor="middle" font-size="30" fill="#141414">OP3</text><rect x="768.0" y="880" width="118" height="225" rx="59.0" fill="#fff" stroke="#141414" stroke-width="6"/><rect x="777.0" y="889" width="100" height="207" rx="50.0" fill="none" stroke="#141414" stroke-width="3"/><rect x="821" y="935" width="12" height="65" rx="6" fill="#141414"/><text x="827" y="1045" text-anchor="middle" font-size="30" fill="#141414">OP4</text><rect x="905.0" y="880" width="118" height="225" rx="59.0" fill="#fff" stroke="#141414" stroke-width="6"/><rect x="914.0" y="889" width="100" height="207" rx="50.0" fill="none" stroke="#141414" stroke-width="3"/><rect x="958" y="935" width="12" height="65" rx="6" fill="#141414"/><text x="964" y="1045" text-anchor="middle" font-size="30" fill="#141414">OP5</text><rect x="1179.0" y="880" width="118" height="225" rx="59.0" fill="#fff" stroke="#141414" stroke-width="6"/><rect x="1188.0" y="889" width="100" height="207" rx="50.0" fill="none" stroke="#141414" stroke-width="3"/><rect x="1232" y="935" width="12" height="65" rx="6" fill="#141414"/><text x="1238" y="1045" text-anchor="middle" font-size="30" fill="#141414">OP6</text><rect x="1316.0" y="880" width="118" height="225" rx="59.0" fill="#fff" stroke="#141414" stroke-width="6"/><rect x="1325.0" y="889" width="100" height="207" rx="50.0" fill="none" stroke="#141414" stroke-width="3"/><rect x="1369" y="935" width="12" height="65" rx="6" fill="#141414"/><text x="1375" y="1045" text-anchor="middle" font-size="30" fill="#141414">PIT</text><rect x="1453.0" y="880" width="118" height="225" rx="59.0" fill="#fff" stroke="#141414" stroke-width="6"/><rect x="1462.0" y="889" width="100" height="207" rx="50.0" fill="none" stroke="#141414" stroke-width="3"/><rect x="1506" y="935" width="12" height="65" rx="6" fill="#141414"/><text x="1512" y="1045" text-anchor="middle" font-size="30" fill="#141414">GLO</text><rect x="1727.0" y="880" width="118" height="225" rx="59.0" fill="#fff" stroke="#141414" stroke-width="6"/><rect x="1736.0" y="889" width="100" height="207" rx="50.0" fill="none" stroke="#141414" stroke-width="3"/><rect x="1780" y="935" width="12" height="65" rx="6" fill="#141414"/><text x="1786" y="1045" text-anchor="middle" font-size="30" fill="#141414">MONO</text><rect x="1863.0" y="880" width="118" height="225" rx="59.0" fill="#fff" stroke="#141414" stroke-width="6"/><rect x="1872.0" y="889" width="100" height="207" rx="50.0" fill="none" stroke="#141414" stroke-width="3"/><rect x="1916" y="935" width="12" height="65" rx="6" fill="#141414"/><text x="1922" y="1045" text-anchor="middle" font-size="30" fill="#141414">POLY</text><rect x="2138.0" y="880" width="118" height="225" rx="59.0" fill="#fff" stroke="#141414" stroke-width="6"/><rect x="2147.0" y="889" width="100" height="207" rx="50.0" fill="none" stroke="#141414" stroke-width="3"/><rect x="2190" y="929.5" width="14" height="126.00000000000001" rx="7" fill="#141414"/><rect x="152.0" y="1115" width="118" height="225" rx="59.0" fill="#fff" stroke="#141414" stroke-width="6"/><rect x="161.0" y="1124" width="100" height="207" rx="50.0" fill="none" stroke="#141414" stroke-width="3"/><rect x="204" y="1164.5" width="14" height="126.00000000000001" rx="7" fill="#141414"/><rect x="289.0" y="1115" width="118" height="225" rx="59.0" fill="#fff" stroke="#141414" stroke-width="6"/><rect x="298.0" y="1124" width="100" height="207" rx="50.0" fill="none" stroke="#141414" stroke-width="3"/><rect x="341" y="1164.5" width="14" height="126.00000000000001" rx="7" fill="#141414"/><rect x="426.0" y="1115" width="118" height="225" rx="59.0" fill="#fff" stroke="#141414" stroke-width="6"/><rect x="435.0" y="1124" width="100" height="207" rx="50.0" fill="none" stroke="#141414" stroke-width="3"/><rect x="478" y="1164.5" width="14" height="126.00000000000001" rx="7" fill="#141414"/><rect x="563.0" y="1115" width="118" height="225" rx="59.0" fill="#fff" stroke="#141414" stroke-width="6"/><rect x="572.0" y="1124" width="100" height="207" rx="50.0" fill="none" stroke="#141414" stroke-width="3"/><rect x="615" y="1164.5" width="14" height="126.00000000000001" rx="7" fill="#141414"/><rect x="700.0" y="1115" width="118" height="225" rx="59.0" fill="#fff" stroke="#141414" stroke-width="6"/><rect x="709.0" y="1124" width="100" height="207" rx="50.0" fill="none" stroke="#141414" stroke-width="3"/><rect x="752" y="1164.5" width="14" height="126.00000000000001" rx="7" fill="#141414"/><rect x="837.0" y="1115" width="118" height="225" rx="59.0" fill="#fff" stroke="#141414" stroke-width="6"/><rect x="846.0" y="1124" width="100" height="207" rx="50.0" fill="none" stroke="#141414" stroke-width="3"/><rect x="889" y="1164.5" width="14" height="126.00000000000001" rx="7" fill="#141414"/><rect x="974.0" y="1115" width="118" height="225" rx="59.0" fill="#fff" stroke="#141414" stroke-width="6"/><rect x="983.0" y="1124" width="100" height="207" rx="50.0" fill="none" stroke="#141414" stroke-width="3"/><rect x="1026" y="1164.5" width="14" height="126.00000000000001" rx="7" fill="#141414"/><rect x="1111.0" y="1115" width="118" height="225" rx="59.0" fill="#fff" stroke="#141414" stroke-width="6"/><rect x="1120.0" y="1124" width="100" height="207" rx="50.0" fill="none" stroke="#141414" stroke-width="3"/><rect x="1163" y="1164.5" width="14" height="126.00000000000001" rx="7" fill="#141414"/><rect x="1248.0" y="1115" width="118" height="225" rx="59.0" fill="#fff" stroke="#141414" stroke-width="6"/><rect x="1257.0" y="1124" width="100" height="207" rx="50.0" fill="none" stroke="#141414" stroke-width="3"/><rect x="1300" y="1164.5" width="14" height="126.00000000000001" rx="7" fill="#141414"/><rect x="1385.0" y="1115" width="118" height="225" rx="59.0" fill="#fff" stroke="#141414" stroke-width="6"/><rect x="1394.0" y="1124" width="100" height="207" rx="50.0" fill="none" stroke="#141414" stroke-width="3"/><rect x="1437" y="1164.5" width="14" height="126.00000000000001" rx="7" fill="#141414"/><rect x="1522.0" y="1115" width="118" height="225" rx="59.0" fill="#fff" stroke="#141414" stroke-width="6"/><rect x="1531.0" y="1124" width="100" height="207" rx="50.0" fill="none" stroke="#141414" stroke-width="3"/><rect x="1574" y="1164.5" width="14" height="126.00000000000001" rx="7" fill="#141414"/><rect x="1659.0" y="1115" width="118" height="225" rx="59.0" fill="#fff" stroke="#141414" stroke-width="6"/><rect x="1668.0" y="1124" width="100" height="207" rx="50.0" fill="none" stroke="#141414" stroke-width="3"/><rect x="1711" y="1164.5" width="14" height="126.00000000000001" rx="7" fill="#141414"/><rect x="1796.0" y="1115" width="118" height="225" rx="59.0" fill="#fff" stroke="#141414" stroke-width="6"/><rect x="1805.0" y="1124" width="100" height="207" rx="50.0" fill="none" stroke="#141414" stroke-width="3"/><rect x="1848" y="1164.5" width="14" height="126.00000000000001" rx="7" fill="#141414"/><rect x="1933.0" y="1115" width="118" height="225" rx="59.0" fill="#fff" stroke="#141414" stroke-width="6"/><rect x="1942.0" y="1124" width="100" height="207" rx="50.0" fill="none" stroke="#141414" stroke-width="3"/><rect x="1985" y="1164.5" width="14" height="126.00000000000001" rx="7" fill="#141414"/><rect x="2070.0" y="1115" width="118" height="225" rx="59.0" fill="#fff" stroke="#141414" stroke-width="6"/><rect x="2079.0" y="1124" width="100" height="207" rx="50.0" fill="none" stroke="#141414" stroke-width="3"/><rect x="2122" y="1164.5" width="14" height="126.00000000000001" rx="7" fill="#141414"/><rect x="2207.0" y="1115" width="118" height="225" rx="59.0" fill="#fff" stroke="#141414" stroke-width="6"/><rect x="2216.0" y="1124" width="100" height="207" rx="50.0" fill="none" stroke="#141414" stroke-width="3"/><rect x="2259" y="1164.5" width="14" height="126.00000000000001" rx="7" fill="#141414"/><circle cx="690" cy="1110" r="9" fill="none" stroke="#141414" stroke-width="4"/><circle cx="1101" cy="1110" r="9" fill="none" stroke="#141414" stroke-width="4"/><circle cx="1649" cy="1110" r="9" fill="none" stroke="#141414" stroke-width="4"/><circle cx="2059" cy="1110" r="9" fill="none" stroke="#141414" stroke-width="4"/></g>
+          <g id="hots"></g>
+        </svg>
+      </div>
+      <p class="hint">You can click the red circles. The drawing was made for this page; the buttons are placed as on the device.</p>
+      <p class="hint"><b>How to read this page.</b> ↻ means turn the knob. <b>Press</b> means a short press. <b>Hold</b> means keep it pressed until something happens on the screen. A number in a circle (1–4) is the KNOB with that number. Don't know a word? Look in the <a href="#words">glossary</a> at the bottom.</p>
+    </div>
+    <aside class="tip" id="tip" aria-live="polite">
+      <span class="k">PRESETS</span>
+      <h3>Choose a sound</h3>
+      <p>Turn it, and the synth sounds different right away: piano, bass, trumpet… There are 128 ready-made sounds. You see the number and name at the top of the screen. On V15 this knob does nothing in the sequencer: the melody picks the sound. On V16 it gives a sound to the selected part.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="band alt" id="start">
+  <div class="wrap">
+    <h2>The first 5 minutes</h2>
+    <ol class="steps">
+      <li><b>Switch it on</b>The power button is on the back (No. 4 in the picture at the bottom of the page).</li>
+      <li><b>Volume</b>The MASTER knob, top left: turn right for louder.</li>
+      <li><b>Play</b>Just press the keys. The sound comes from the built-in speaker.</li>
+      <li><b>Another sound</b>Turn PRESETS: these are ready-made sounds (presets). After 128 it goes back to 001.</li>
+      <li><b>Lost?</b>Press HOME. It always takes you back to the main screen.</li>
+    </ol>
+    <p class="hint">Headphones go into the 3.5 mm socket on the back, and the speaker then turns off by itself. Ordinary headphones with a TRS plug work best: with others you may hear noise, and the speaker may not turn off.</p>
+  </div>
+</section>
+
+<section class="band" id="fw">
+  <div class="wrap">
+    <h2>First: which firmware do you have</h2>
+    <p>Firmware is the program inside the FM-1. The maker updates it, and with each version the buttons change a little and you get more features. That's why sections below carry tags: <span class="tag">all</span> means the same everywhere, <span class="tag t15">V15</span>, <span class="tag t16">V16</span> mean only for that version. Sections without a tag follow the official manual from the box.</p>
+    <div class="grid2 fwg">
+      <div class="card">
+        <h3 style="margin-top:0">How to check: two minutes</h3>
+        <ol class="tree">
+          <li><span class="cap">GLO</span> Press GLO and turn <b>SELECT</b> to the last page. Do you see a version number? Then it's <span class="tag t16">V16</span> (that's where V16 shows its version).</li>
+          <li><span class="cap">SEQ</span> No number? Press GLO again, then SEQ, and look at the bottom of the screen: <code>1/3</code> means <span class="tag t15">V15</span>.</li>
+          <li><code>1/2</code> means an older version, like in the manual from the box. Everything without a V15/V16 tag applies to you; you can update to V16, see below.</li>
+        </ol>
+        <p class="hint">The sources don't say how to see the exact version number on V15, so we check by the number of pages in SEQ.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">What each version gives you</h3>
+        <div class="scroll"><table class="cmp"><thead><tr><th></th><th>Old / V15</th><th>V16</th></tr></thead><tbody>
+          <tr><td>Notes at once <small>(how many keys sound together)</small></td><td>12</td><td><b>20</b></td></tr>
+          <tr><td>Sounds at once</td><td>1</td><td><b>up to 8</b> (layer them, play them on different channels)</td></tr>
+          <tr><td>Steps in a melody <small>(a step is a cell holding a note or silence)</small></td><td>16</td><td><b>up to 64</b></td></tr>
+          <tr><td>Several melodies together</td><td>no, only one at a time</td><td><b>yes</b>, an 8 × 8 grid</td></tr>
+          <tr><td>Effects</td><td>saved together with the sound</td><td>a separate library of 128 sets, stereo</td></tr>
+          <tr><td>Save your own sounds to a computer</td><td>no</td><td>yes (Bank Export)</td></tr>
+        </tbody></table></div>
+      </div>
+    </div>
+
+    <h3>Should you update to V16</h3>
+    <div class="grid2">
+      <div class="card rec">
+        <p><b>The best choice if you play the factory sounds (the 128 that came in the box): update to V16.</b> It's the official free firmware, and it's the only one that lets you layer sounds and play several melodies together without "home-made" programs. You lose almost nothing.</p>
+        <p><b>Don't rush if</b> you've already tweaked and saved your own sounds on V15: the update replaces banks A–D, and V15 has no built-in way to save them to a computer.</p>
+        <p class="hint">Earlier I wrote that someone complained about saving on V16. That was only a short snippet from the forum; I couldn't read the page itself, so it's not confirmed.</p>
+      </div>
+      <div class="card">
+        <div class="warn" style="margin-top:0"><b>What changes after the update:</b> banks A–D (all 128 sounds, 32 per bank) are replaced; sounds you changed on V15 are lost; effects are no longer "tied" to a sound; external effect controllers need setting up again (the CC numbers changed from 0–23 to 70–93). This only matters if you control the FM-1 from a separate box with knobs or from a program: CC is the number of a "turn this knob" command. Nothing like that? Skip it. You can go back to V15, but with some catches.</div>
+      </div>
+    </div>
+
+    <h3>How to update to V16, step by step</h3>
+    <figure class="card">
+      <svg class="d" viewBox="0 0 640 170" role="img" aria-label="The FM-1 connected by a USB-C cable directly to a computer running the M-UPGRADE program with the file FM-1.fwsc">
+        <rect x="20" y="50" width="150" height="80" rx="14" fill="#fff" stroke="#141414" stroke-width="3"/><rect x="70" y="60" width="50" height="40" rx="6" fill="#2b2d31"/>
+        <g fill="#141414"><rect x="34" y="110" width="10" height="12" rx="2"/><rect x="48" y="110" width="10" height="12" rx="2"/><rect x="62" y="110" width="10" height="12" rx="2"/><rect x="76" y="110" width="10" height="12" rx="2"/><rect x="90" y="110" width="10" height="12" rx="2"/><rect x="104" y="110" width="10" height="12" rx="2"/><rect x="118" y="110" width="10" height="12" rx="2"/><rect x="132" y="110" width="10" height="12" rx="2"/><rect x="146" y="110" width="10" height="12" rx="2"/></g>
+        <text x="95" y="152" text-anchor="middle" font-size="14" fill="currentColor">FM-1 (charged)</text>
+        <path d="M170 90 C240 90 260 90 330 90" stroke="currentColor" stroke-width="4" fill="none"/>
+        <text x="250" y="78" text-anchor="middle" font-size="13" fill="currentColor">USB-C for data</text>
+        <text x="250" y="112" text-anchor="middle" font-size="13" fill="#e8372c">directly, no hub</text>
+        <rect x="335" y="20" width="285" height="130" rx="10" fill="none" stroke="currentColor" stroke-width="3"/>
+        <rect x="355" y="40" width="245" height="90" rx="6" fill="#ffc400"/>
+        <text x="477" y="72" text-anchor="middle" font-size="16" font-weight="600" fill="#1a1400">M-UPGRADE</text>
+        <text x="477" y="98" text-anchor="middle" font-size="13" fill="#1a1400">file FM-1.fwsc</text>
+        <rect x="430" y="108" width="94" height="16" rx="8" fill="#1a1400"/><rect x="432" y="110" width="60" height="12" rx="6" fill="#ffc400"/>
+      </svg>
+      <figcaption>A computer with Windows or macOS. You can't update from a phone or tablet.</figcaption>
+    </figure>
+    <ol class="steps" style="margin-top:14px">
+      <li><b>Charge the FM-1</b>It must not switch off during the update.</li>
+      <li><b>Download two things</b>On the M-VAVE website, Download section (m-vave.com/download): the <b>M-UPGRADE</b> program and the <b>FM-1.fwsc</b> file.</li>
+      <li><b>Close music programs</b>Music recording programs (DAWs, for example GarageBand or Ableton), sound editors, browser tabs that use MIDI: they can "grab" the device.</li>
+      <li><b>Connect and switch on</b>A USB-C cable that carries data (not just charging), straight into the computer, without a splitter (hub). The computer doesn't see the FM-1? Try another cable.</li>
+      <li><b>Update</b>Open M-UPGRADE, choose the FM-1.fwsc file, start it. Don't touch anything for a few minutes, until the program says "done" and the FM-1 restarts.</li>
+    </ol>
+    <div class="grid2" style="margin-top:14px">
+      <p class="hint" style="margin:0"><b>Mac won't open the program?</b> Try opening it once, then go to "System Settings" → "Privacy &amp; Security" → "Open Anyway".</p>
+      <p class="hint" style="margin:0"><b>Error "Failed to enter upgrade mode!"</b>: don't close the program, unplug the cable, plug it in again and carry on.</p>
+    </div>
+    <div class="rec" style="margin-top:14px"><b>Installed the FM1 Open V14 firmware?</b> It has its own guide with pictures of the screen: <a href="../v14/en/">FM-1 with V14 firmware</a>. The switch at the top of the page leads there too.</div>
+  </div>
+</section>
+
+<section class="band alt" id="screen">
+  <div class="wrap grid2">
+    <figure>
+      <svg class="d" viewBox="0 0 420 330" role="img" aria-label="The screen is split into three zones: the sound at the top, settings in the middle, the mode and page at the bottom">
+        <rect x="70" y="10" width="280" height="280" rx="26" fill="#2b2d31"/>
+        <rect x="86" y="26" width="248" height="44" rx="6" fill="#3b3e44"/>
+        <text x="100" y="55" fill="#fff" font-size="18" font-family="Exo 2,sans-serif">032 BRASS 1</text>
+        <rect x="296" y="38" width="26" height="14" rx="3" fill="none" stroke="#fff" stroke-width="2"/><rect x="299" y="41" width="15" height="8" fill="#9be15d"/>
+        <path d="M96 170 Q120 110 144 170 T192 170 T240 170 Q252 200 264 170 T288 170 Q306 130 324 170" fill="none" stroke="#ffc400" stroke-width="3"/>
+        <rect x="86" y="234" width="248" height="40" rx="6" fill="#3b3e44"/>
+        <text x="100" y="260" fill="#fff" font-size="16" font-family="Exo 2,sans-serif">1/2 LFO</text>
+        <g font-size="13" fill="currentColor">
+          <path d="M70 48 H40 V36" fill="none" stroke="currentColor"/><text x="6" y="30">Sound</text>
+          <path d="M350 160 H380" stroke="currentColor"/><text x="356" y="150">Work</text><text x="356" y="186">area</text>
+          <path d="M70 254 H40 V300" fill="none" stroke="currentColor"/><text x="6" y="318">Mode and page</text>
+          <path d="M322 38 V20 H380" fill="none" stroke="currentColor"/><text x="356" y="14">Battery</text>
+        </g>
+      </svg>
+      <figcaption>A 1.54″ screen: at the top, which sound is playing; in the middle, what you're adjusting (here, the "picture" of the sound, that is, the shape of the sound wave); at the bottom, the mode and page.</figcaption>
+    </figure>
+    <div>
+      <h2>What the screen shows</h2>
+      <p><b>At the top</b>: the number and name of the sound, with a battery icon on the right.</p>
+      <p><b>In the middle</b>: whatever you're adjusting right now. On the main screen a yellow line runs there: it's the "picture" of the sound you're playing.</p>
+      <p><b>At the bottom</b>: the name of the mode (what you opened with a button: FX, ARP, SEQ…), the page (<code>1/2</code> means the first of two) and what each of the four right-hand knobs does right now. So you don't need to memorize anything: just look at the bottom line.</p>
+      <p>When you change something, a hint pops up in the middle for a second (for example <code>Octave +1</code> or <code>Preset Saved</code>) and disappears by itself.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="octave">
+  <div class="wrap">
+    <h2>Lower, higher, to fit a song</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3 style="margin-top:0">Octave: OCT− and OCT+</h3>
+        <p>There are only 27 keys, a little more than two octaves. An octave is 12 neighbouring keys, white and black together; the same note an octave higher sounds the same, just thinner. You shift to reach low notes for a bass line or high notes for a melody. Each press of OCT− or OCT+ shifts the whole keyboard one octave (12 keys) lower or higher, up to 3. The light next to the button tells you how far it's shifted:</p>
+        <div class="leds" id="leds"></div>
+        <p class="hint">The left dot is the light by OCT−, the right one is by OCT+.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Transpose: "I play as usual, it sounds higher"</h3>
+        <p>Shifts all notes by a few semitones (a semitone is the next key). Handy for fitting a song: say a song is too high for your voice, you lower it by 2 semitones and keep playing the same keys.</p>
+        <div class="combo"><div><span class="cap">OCT+</span><small>hold</small></div><span class="eq">+</span><div><span class="knob">↻</span><small>ALGORITHM</small></div><span class="eq">=</span><span class="res">higher, up to +12</span></div>
+        <div class="combo"><div><span class="cap">OCT−</span><small>hold</small></div><span class="eq">+</span><div><span class="knob">↻</span><small>ALGORITHM</small></div><span class="eq">=</span><span class="res">lower, down to −12</span></div>
+        <h3>Put everything back</h3>
+        <div class="combo"><span class="cap">OCT−</span><span class="eq">+</span><span class="cap">OCT+</span><span class="eq">=</span><span class="res">octave 0, transpose 0</span></div>
+        <p class="hint">Press both buttons at the same time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="fx">
+  <div class="wrap">
+    <h2>Effects: like photo filters, but for sound</h2>
+    <p>The sound passes through 6 effects one after another, like water through filters. The ones that are on change the sound; the ones that are off just let it pass.</p>
+    <figure class="card">
+      <div class="fx" aria-label="Chain of effects"><i>key →</i><span>Filter</span><i>→</i><span>Reverb</span><i>→</i><span class="off">Delay</span><i>→</i><span>Distortion</span><i>→</i><span class="off">Chorus</span><i>→</i><span class="off">Phaser</span><i>→ speaker</i></div>
+      <figcaption>Solid frame: the effect is on (a bright square on the screen). Dashed: it's off (a dim one). Which ones are on here is just an example.</figcaption>
+      <div class="fxl">
+        <div><b>Filter</b><br>Duller or brighter, as if you covered the speaker with a pillow.</div>
+        <div><b>Reverb</b><br>The echo of a space: a room, a big hall.</div>
+        <div><b>Delay</b><br>An echo that repeats the notes: "hop… hop… hop".</div>
+        <div><b>Distortion</b><br>Overdrive, a "dirty" sound like a rock guitar.</div>
+        <div><b>Chorus</b><br>Wider and "fatter", as if several instruments were playing.</div>
+        <div><b>Phaser</b><br>A "floating" spacey sound that seems to swirl.</div>
+      </div>
+    </figure>
+    <div class="grid2" style="margin-top:22px">
+      <div>
+        <h3>How to switch on and adjust</h3>
+        <ul class="flow">
+          <li><span class="cap">FX</span><span>Open the effects. You see 6 squares on the screen.</span></li>
+          <li><span class="knob">↻</span><span><b>SELECT</b>: choose an effect (a dot blinks under it).</span></li>
+          <li><span class="knob">4</span><span><b>KNOB 4</b>: right to switch on, left to switch off.</span></li>
+          <li><span class="knob">1–3</span><span><b>KNOB 1–3</b>: settings; each knob's name is at the bottom of the screen. <b>Mix</b> = "how much effect": 0 % is none, 100 % is the maximum.</span></li>
+          <li><span class="cap">FX</span><span>Press again to leave.</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Move an effect (optional)</h3>
+        <ul class="flow">
+          <li><span class="cap">SEL</span><span>"Grab" the selected effect: the dot stops blinking and the SEL light comes on.</span></li>
+          <li><span class="knob">↻</span><span><b>SELECT</b>: move it along the chain.</span></li>
+          <li><span class="cap">SEL</span><span>Press again to "drop" it in the new place.</span></li>
+        </ul>
+        <p class="hint">The order changes the sound. Distortion after the echo "dirties" the repeats too; distortion before the echo dirties only the note, and the repeats stay clean.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="arp">
+  <div class="wrap">
+    <h2>Arpeggiator: hold a chord and it plays by itself</h2>
+    <p>An arpeggio is when the notes of a chord sound one after another instead of together, like fingerpicking on a guitar. The arpeggiator does it for you, and your other hand stays free.</p>
+    <div class="combo"><span class="cap">ARP</span><span class="eq">→</span><span>hold a few keys</span><span class="eq">→</span><span class="res">the notes play one by one, round and round</span></div>
+    <p>To switch it off, press ARP again. Below you can see in what order the notes C, E and G play in each mode (<b>Mode</b>). C is the white key just left of a pair of black keys; E and G are the third and fifth white keys if you count from C. Each dot is one note, and time runs from left to right.</p>
+    <div class="arp" id="arps"></div>
+    <p class="hint">For Order the keys were pressed in the order E → C → G. Random is different every time; this is just an example.</p>
+    <div class="grid2" style="margin-top:14px">
+      <div class="card"><b>Tempo</b>: speed, 30–300 beats per minute (BPM): 60 is one beat every second, 120 is a lively pop song.<br><b>Octave</b>: how many octaves the pattern spreads over (1–4): for example, with 2 the notes play, then the same again one octave higher.</div>
+      <div class="card">Page 2 (turn SELECT): <b>Gate</b>: shorter notes ("tick-tick") or longer ones (lasting until the next one). <b>Swing</b>: every second note comes a little late, so the rhythm "sways". <b>Latch</b>: the pattern keeps playing even after you let go of the keys, so your hands are free to turn knobs.</div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="seq">
+  <div class="wrap">
+    <h2>Sequencer: 16 notes going round</h2>
+    <p>You record a short melody, and it plays by itself, round and round. The melody is split into 16 equal slices of time, called <b>steps</b>: each step holds a note or silence. At the end it starts again. The keys then become 16 "cells" for notes. Several melodies together work only on V16, see the section "Several melodies".</p>
+    <div class="seq" id="seqg" aria-label="16 sequencer steps"></div>
+    <div class="key"><span><i class="f"></i> has a note</span><span><i></i> empty</span><span><i class="c"></i> playing now</span></div>
+    <div class="grid2" style="margin-top:22px">
+      <ul class="flow">
+        <li><span class="cap">SEQ</span><span>Switch the sequencer on.</span></li>
+        <li><span class="cap">REC</span><span>Start recording.</span></li>
+        <li><span class="knob">♪</span><span>Press keys: each note goes into the next cell. You don't need to play in rhythm.</span></li>
+        <li><span class="cap">REC</span><span>Press again: recording stops and the melody plays.</span></li>
+        <li><span class="cap" style="font-size:12px;line-height:1">PLAY<br>STOP</span><span>Stop it or start it again.</span></li>
+      </ul>
+      <div class="card">
+        <p><b>16 melodies</b>: choose with KNOB 1 (Pattern is what the device calls one melody); each one is saved separately.</p>
+        <p><b>Save it!</b> Hold SAVE until <code>Preset Saved</code> appears, or the melody is gone when you switch off.</p>
+        <p>To switch the sequencer off, press SEQ again.</p>
+        <div class="warn">The arpeggiator and the sequencer don't work together: switch one off first, then switch the other on.</div>
+      </div>
+    </div>
+
+    <div class="ver">
+      <b>Below is for V15 firmware</b> (in SEQ mode you see <code>1/3</code> at the bottom). How to find your version: see the <a href="#fw">"Firmware"</a> section. For the V16 sequencer, see <a href="#song">"Several melodies"</a>.
+    </div>
+
+    <div class="grid2" style="margin-top:22px">
+      <div class="card">
+        <h3 style="margin-top:0">Why the sound is 001 and PRESETS doesn't work <span class="tag t15">V15</span></h3>
+        <p>It's not broken. Each melody has its own sound, so while the sequencer is on, the melody picks the sound and the PRESETS knob does nothing. A new melody probably starts with sound 001.</p>
+        <p><b>How to give a melody a different sound:</b></p>
+        <ul class="flow">
+          <li><span class="cap">SEQ</span><span>Switch the sequencer on and choose a melody (KNOB 1).</span></li>
+          <li><span class="knob">↻</span><span><b>SELECT</b>: go to page <code>2/3</code>.</span></li>
+          <li><span class="knob">1</span><span><b>KNOB 1 (Voice, the melody's sound)</b>: choose a sound. It gets "tied" to this melody.</span></li>
+          <li><span class="cap">SAVE</span><span>Hold it so the sound is remembered.</span></li>
+        </ul>
+        <p class="hint">Bonus: if several melodies play in a row (Chain, for example 1 → 2 → 3), the sound changes by itself together with the melody.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">How to erase: Clear</h3>
+        <ul class="flow">
+          <li><span class="cap">SEQ</span><span>Page <code>1/3</code>, KNOB 1: choose a melody.</span></li>
+          <li><span class="knob">2</span><span>Turn <b>KNOB 2 (Clear)</b>. The device asks what to erase.</span></li>
+        </ul>
+        <div class="clr">
+          <div><span class="knob">4</span><b>the whole melody</b> (turn KNOB 4)</div>
+          <div><span class="knob">3</span><b>one step</b> (KNOB 3)</div>
+          <div><span class="knob">2</span><b>never mind</b> (KNOB 2)</div>
+        </div>
+        <ul class="flow" style="margin-top:10px">
+          <li><span class="cap">SAVE</span><span>Hold it so it stays that way after you switch off.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>A few more tricks</h3>
+    <div class="fxl">
+      <div><b>Replace one note</b><br>Hold REC, turn SELECT to the step you want (without playing anything), play the new note.</div>
+      <div><b>A long note</b><br>Hold a key, turn SELECT to the step where the note should end, let go. Other notes on those steps stay.</div>
+      <div><b>A shorter melody</b><br>Page 1, <b>KNOB 4 (Step)</b>: how many of the 16 steps to play. For example, 12, and steps 13–16 are skipped.</div>
+      <div><b>Melodies in a row</b><br>Page 1, <b>KNOB 3 (Chain)</b>: plays several neighbouring melodies one after another, forward only.</div>
+      <div><b>Speed and rhythm</b><br>Page 2: <b>Rate</b> (KNOB 2), <b>Tempo</b> (KNOB 3), <b>Gate</b>, the length of the notes (KNOB 4). Page 3: <b>Swing</b> (KNOB 1).</div>
+      <div><b>To fit a song</b><br>Transpose (OCT± and ALGORITHM) also works while a melody is playing.</div>
+    </div>
+    <p class="hint">This section comes from a user guide for V15 firmware (<a href="https://fuleo.github.io/fm1-guide/sequencer.html">fuleo.github.io/fm1-guide</a>), not from the official manual. It has three pages in SEQ, while the official manual has two, so compare with what you see on the screen.</p>
+  </div>
+</section>
+
+<section class="band" id="layers">
+  <div class="wrap">
+    <h2>Several sounds at once <span class="tag t16">V16</span></h2>
+    <p>On V16 the FM-1 has <b>8 "parts"</b> (Voice 1–8), like 8 little synths in one box. Each has its own sound, volume, pan (left–right), MIDI channel, and can be on or off. A MIDI channel is like a radio station number: a part plays only the notes that arrive on its number. The FM-1's keys play on channel 1, so two parts on channel 1 sound together. All of them together can play up to 20 notes.</p>
+    <div class="grid2">
+      <figure class="card">
+        <h3 style="margin-top:0">Layer two sounds on one key</h3>
+        <svg class="d" viewBox="0 0 460 220" role="img" aria-label="One key sends a note on channel 1; two parts set to channel 1 sound together: piano and strings">
+          <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+          <rect x="20" y="70" width="50" height="90" rx="14" fill="none" stroke="currentColor" stroke-width="3"/><rect x="41" y="90" width="8" height="50" rx="4" fill="#e8372c"/>
+          <text x="45" y="185" text-anchor="middle" font-size="13" fill="currentColor">key</text>
+          <path d="M72 115 H150" stroke="currentColor" stroke-width="2.5" marker-end="url(#ar2)"/>
+          <rect x="155" y="92" width="90" height="46" rx="23" fill="#ffc400"/><text x="200" y="120" text-anchor="middle" font-size="14" font-weight="600" fill="#1a1400">channel 1</text>
+          <path d="M245 108 L300 62" stroke="currentColor" stroke-width="2.5" marker-end="url(#ar2)"/><path d="M245 122 L300 168" stroke="currentColor" stroke-width="2.5" marker-end="url(#ar2)"/>
+          <rect x="305" y="30" width="140" height="56" rx="10" fill="none" stroke="currentColor" stroke-width="3"/><text x="375" y="54" text-anchor="middle" font-size="13" fill="currentColor">Voice 1 · channel 1</text><text x="375" y="74" text-anchor="middle" font-size="14" font-weight="600" fill="currentColor">Piano</text>
+          <rect x="305" y="140" width="140" height="56" rx="10" fill="none" stroke="currentColor" stroke-width="3"/><text x="375" y="164" text-anchor="middle" font-size="13" fill="currentColor">Voice 2 · channel 1</text><text x="375" y="184" text-anchor="middle" font-size="14" font-weight="600" fill="currentColor">Strings</text>
+          <text x="375" y="118" text-anchor="middle" font-size="14" fill="#e8372c">sound together</text>
+        </svg>
+        <figcaption>The secret is simple: two parts on the same channel with different sounds. Piano and strings here are just an example.</figcaption>
+        <ul class="flow" style="margin-top:12px">
+          <li><span class="cap">GLO</span><span>Open the global settings.</span></li>
+          <li><span class="knob">↻</span><span><b>SELECT</b>: the <b>Voices 1–4</b> page (the main settings of the parts).</span></li>
+          <li><span class="knob">1–4</span><span>Give Voice 1 and Voice 2 <b>the same MIDI channel</b> and switch both on.</span></li>
+          <li><span class="knob">↻</span><span><b>PRESETS</b>: opens the list of sounds; at the top you see which part you're giving a sound to. Give each its own.</span></li>
+          <li><span class="cap">SAVE</span><span>Hold it and choose what to save (ALL means everything).</span></li>
+        </ul>
+      </figure>
+      <div class="card">
+        <h3 style="margin-top:0">8 parts, 8 instruments</h3>
+        <div class="voices" id="voices"></div>
+        <p class="hint">An example setup. Different channels are for when a computer or another keyboard plays each part separately (bass on channel 3, bells on channel 4…). Better not use channel 2: by default the FM-1 uses it for effects (see "Keyboard and computer").</p>
+        <p><b>What each part can do:</b> its own sound, on/off, MIDI channel, volume, pan, pitch bend range (smoothly pulling a note higher or lower, the way a guitarist bends a string), glide (smoothly sliding between notes) and fine tuning of ±100 cents (a cent is one hundredth of a semitone, so ±100 reaches the next key).</p>
+        <div class="warn">Splitting the keyboard in half (bass on the left, melody on the right): no source mentions it, so I don't know whether that's possible.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="song">
+  <div class="wrap">
+    <h2>Several melodies together: a real song <span class="tag t16">V16</span></h2>
+    <p>On V16 the sequencer has a <b>grid</b>: 8 rows, one for each part, and up to 8 columns, the parts of the song one after another. In each cell you put one of the 16 melodies or leave it empty. <b>All rows play together</b>, column by column.</p>
+    <figure class="card">
+      <div class="scroll"><div class="arr" id="arr"></div></div>
+      <figcaption>Here bass, chords and melody play at the same time; in column 3 the melody falls silent, in column 4 the drums come in. The melody numbers are an example. The column playing now is highlighted.</figcaption>
+    </figure>
+    <div class="grid2" style="margin-top:18px">
+      <div class="card">
+        <h3 style="margin-top:0">What we know for sure</h3>
+        <ul class="list">
+          <li>There are 16 melodies, each up to <b>64 steps</b>.</li>
+          <li>To record into a cell, press <b>REC</b> on it.</li>
+          <li>Change a melody, and it changes in <b>every</b> cell where it's used.</li>
+          <li>A new melody starts <b>at the end</b> of the current loop, so the music doesn't stumble.</li>
+          <li>To switch a row (part) off: the second page of the grid, <b>KNOB 4</b>.</li>
+          <li><b>ALGORITHM</b> works differently here than for a sound: it picks a step while the sequencer is stopped or recording.</li>
+          <li>A note can be "split": repeated several times within one step (ratchet: a quick "brrr" instead of one hit).</li>
+          <li>Something got "stuck" and keeps droning? <b>Hold PLAY/STOP</b> (emergency stop).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">What the sources don't describe</h3>
+        <p>The sources I read don't give the exact buttons for opening the grid, or which knobs are on which pages in the V16 sequencer. Go by the bottom line of the screen: it always labels the knobs.</p>
+        <h3>And on V15?</h3>
+        <p>On V15 <b>only one melody plays at a time</b>. You can build a longer song with <b>Chain</b>: several neighbouring melodies play one after another (see the "Sequencer" section).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="connect">
+  <div class="wrap">
+    <h2>Connecting</h2>
+    <div class="grid2">
+      <figure>
+        <svg class="d" viewBox="0 0 520 330" role="img" aria-label="The FM-1 in the middle, connected to a computer by USB, to a phone by Bluetooth, to another synthesizer through MIDI IN, and to headphones">
+          <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+          <rect x="185" y="125" width="150" height="80" rx="14" fill="#fff" stroke="#141414" stroke-width="3"/>
+          <rect x="235" y="135" width="50" height="40" rx="6" fill="#2b2d31"/>
+          <g fill="#141414"><rect x="198" y="185" width="10" height="12" rx="2"/><rect x="212" y="185" width="10" height="12" rx="2"/><rect x="226" y="185" width="10" height="12" rx="2"/><rect x="240" y="185" width="10" height="12" rx="2"/><rect x="254" y="185" width="10" height="12" rx="2"/><rect x="268" y="185" width="10" height="12" rx="2"/><rect x="282" y="185" width="10" height="12" rx="2"/><rect x="296" y="185" width="10" height="12" rx="2"/><rect x="310" y="185" width="10" height="12" rx="2"/></g>
+          <text x="260" y="226" text-anchor="middle" font-size="15" font-weight="600" fill="currentColor">FM-1</text>
+          <rect x="20" y="20" width="120" height="78" rx="8" fill="none" stroke="currentColor" stroke-width="3"/><path d="M5 108 H155" stroke="currentColor" stroke-width="4"/>
+          <text x="80" y="64" text-anchor="middle" font-size="14" fill="currentColor">Computer</text>
+          <path d="M150 90 L200 125" stroke="currentColor" stroke-width="2.5" marker-start="url(#ar)" marker-end="url(#ar)"/>
+          <text x="60" y="132" font-size="13" fill="currentColor">USB cable</text>
+          <rect x="420" y="15" width="56" height="96" rx="10" fill="none" stroke="currentColor" stroke-width="3"/>
+          <text x="448" y="130" text-anchor="middle" font-size="14" fill="currentColor">Phone</text>
+          <path d="M412 80 L335 128" stroke="#2f6fe4" stroke-width="2.5" stroke-dasharray="6 6" marker-start="url(#ar)" marker-end="url(#ar)"/>
+          <text x="330" y="88" font-size="13" fill="#2f6fe4">Bluetooth</text>
+          <rect x="20" y="245" width="140" height="56" rx="8" fill="none" stroke="currentColor" stroke-width="3"/>
+          <text x="90" y="278" text-anchor="middle" font-size="13" fill="currentColor">Another synthesizer</text>
+          <path d="M160 268 L198 210" stroke="currentColor" stroke-width="2.5" marker-end="url(#ar)"/>
+          <text x="150" y="232" font-size="13" fill="currentColor" text-anchor="end">MIDI IN</text>
+          <path d="M420 290 a30 30 0 0 1 60 0" fill="none" stroke="currentColor" stroke-width="5"/><rect x="412" y="282" width="16" height="26" rx="5" fill="currentColor"/><rect x="472" y="282" width="16" height="26" rx="5" fill="currentColor"/>
+          <text x="450" y="325" text-anchor="middle" font-size="13" fill="currentColor">Headphones</text>
+          <path d="M335 195 L405 280" stroke="currentColor" stroke-width="2.5" marker-end="url(#ar)"/>
+          <text x="378" y="225" font-size="13" fill="currentColor">3.5 mm</text>
+        </svg>
+        <figcaption>You can connect a computer, a phone and another synthesizer, even all at once.</figcaption>
+      </figure>
+      <div>
+        <p>Devices "talk" to each other in a language called <b>MIDI</b>. It doesn't carry sound, only commands: "this note was pressed, this hard". That's how you can record music on a computer or control the FM-1 from another keyboard.</p>
+        <h3>Bluetooth: hold HOME for a long time</h3>
+        <div class="bt">
+          <div><span class="cap">HOME</span><div class="led slow"></div><small>blinking: on, not connected yet</small></div>
+          <div><span class="cap">HOME</span><div class="led on"></div><small>steady: connected</small></div>
+          <div><span class="cap">HOME</span><div class="led"></div><small>dark: off</small></div>
+        </div>
+        <p class="hint">Works with iPhone/iPad, Android, Mac and Windows if they support BLE MIDI, which is the same MIDI, just over Bluetooth.</p>
+        <h3>New sounds</h3>
+        <p>The FM-1 accepts sound sets from the legendary Yamaha DX7 synthesizer (from 1983; the FM-1 makes sound the same way, so it understands its sounds) (32 sounds per set). When a set arrives, the screen asks you to choose slot A, B, C or D (knobs KNOB 1–4).</p>
+      </div>
+    </div>
+    <h3>The back panel</h3>
+    <div class="grid2">
+      <div class="rear"><svg class="d" viewBox="0 0 1134 450" role="img" aria-label="The back of the FM-1 with four sockets numbered 1â4: audio output, MIDI input, USB-C, power button" style="color:#141414"><rect x="20" y="20" width="1094" height="210" rx="60" fill="#fff" stroke="#141414" stroke-width="6"/><rect x="36" y="36" width="1062" height="178" rx="48" fill="none" stroke="#141414" stroke-width="3"/><rect x="78" y="58" width="170" height="134" rx="28" fill="none" stroke="#141414" stroke-width="6"/><circle cx="163" cy="125" r="40" fill="#fff" stroke="#141414" stroke-width="6"/><circle cx="163" cy="125" r="16" fill="#141414"/><circle cx="400" cy="125" r="38" fill="#fff" stroke="#141414" stroke-width="6"/><circle cx="400" cy="125" r="15" fill="#141414"/><rect x="560" y="92" width="180" height="66" rx="33" fill="#fff" stroke="#141414" stroke-width="8"/><rect x="595" y="117" width="110" height="16" rx="8" fill="#141414"/><rect x="830" y="78" width="150" height="94" rx="47" fill="none" stroke="#141414" stroke-width="4"/><circle cx="878" cy="125" r="40" fill="#fff" stroke="#141414" stroke-width="6"/><circle cx="878" cy="125" r="26" fill="none" stroke="#141414" stroke-width="4"/><circle cx="1045" cy="125" r="10" fill="none" stroke="#141414" stroke-width="4"/><line x1="163" y1="165" x2="163" y2="330" stroke="#141414" stroke-width="5"/><circle cx="163" cy="380" r="40" fill="#fff" stroke="#141414" stroke-width="5"/><text x="163" y="396" text-anchor="middle" font-size="44" font-weight="800" font-family="Exo 2,sans-serif" fill="#141414">1</text><line x1="400" y1="165" x2="400" y2="330" stroke="#141414" stroke-width="5"/><circle cx="400" cy="380" r="40" fill="#fff" stroke="#141414" stroke-width="5"/><text x="400" y="396" text-anchor="middle" font-size="44" font-weight="800" font-family="Exo 2,sans-serif" fill="#141414">2</text><line x1="650" y1="158" x2="650" y2="330" stroke="#141414" stroke-width="5"/><circle cx="650" cy="380" r="40" fill="#fff" stroke="#141414" stroke-width="5"/><text x="650" y="396" text-anchor="middle" font-size="44" font-weight="800" font-family="Exo 2,sans-serif" fill="#141414">3</text><line x1="878" y1="165" x2="878" y2="330" stroke="#141414" stroke-width="5"/><circle cx="878" cy="380" r="40" fill="#fff" stroke="#141414" stroke-width="5"/><text x="878" y="396" text-anchor="middle" font-size="44" font-weight="800" font-family="Exo 2,sans-serif" fill="#141414">4</text></svg></div>
+      <div class="scroll"><table class="stack"><thead><tr><th>No.</th><th>What it is</th><th>What for</th></tr></thead><tbody>
+        <tr><td>1</td><td>3.5 mm audio output</td><td>Headphones or speakers</td></tr>
+        <tr><td>2</td><td>MIDI input</td><td>Another device, through a 3.5 mm → MIDI adapter</td></tr>
+        <tr><td>3</td><td>USB-C</td><td>Computer and power</td></tr>
+        <tr><td>4</td><td>Power button</td><td>Switch on / off</td></tr>
+      </tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="newsounds">
+  <div class="wrap">
+    <h2>New sounds from the internet <span class="tag">all</span></h2>
+    <p>The FM-1 understands sounds from the legendary <b>Yamaha DX7</b> synthesizer, and there are thousands of them online. The sounds come in <code>.syx</code> files, 32 to a "cartridge" (bank).</p>
+    <h3>Where new sounds go</h3>
+    <div class="banks">
+      <div class="b1"><b>A</b>001–032</div><div class="b2"><b>B</b>033–064</div><div class="b3"><b>C</b>065–096</div><div class="b4"><b>D</b>097–128</div>
+    </div>
+    <div class="warn">The bank you load into is <b>completely replaced</b>: its 32 old sounds disappear. On V16, save them first (GLO → the data management page → <b>Bank Export</b>). V15 has no built-in way to save them, so for your first try pick a bank you don't mind losing, for example <b>D</b>.</div>
+    <div class="grid2" style="margin-top:18px">
+      <div>
+        <h3>How to load them: with Dexed</h3>
+        <ol class="steps one">
+          <li><b>Install Dexed</b>A free program for Windows, Mac and Linux: <a href="https://github.com/asb2m10/dexed">github.com/asb2m10/dexed</a>. Run it as a separate program (standalone), not as an add-on inside a music recording program.</li>
+          <li><b>Connect the FM-1</b>With a USB-C cable that carries data. Not through the 3.5 mm MIDI input: big files don't get through there.</li>
+          <li><b>Tell Dexed where to send</b>In the MIDI settings, choose the FM-1 as the output (DX7 Out).</li>
+          <li><b>Open a cartridge</b>A <code>.syx</code> file with 32 sounds, and send the whole bank.</li>
+          <li><b>Choose a bank on the FM-1</b>The device asks where to save: KNOB 1–4 = A, B, C, D. Nothing is written until you choose.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Where to get sounds</h3>
+        <p>Search for <b>"DX7 cartridge syx"</b> or <b>"Dexed cartridges"</b>: there are big free collections of original Yamaha cartridges and sounds made by users. You can ask for advice in the <b>r/MVaveFM1</b> community on Reddit.</p>
+        <p class="hint">Check the file with an antivirus before loading it: these are ordinary files from the internet.</p>
+        <h3>Your own sound on a computer</h3>
+        <p>In Dexed you can turn the knobs on the computer screen and hear the changes on the FM-1 right away. To keep the sound, save it on the FM-1 itself (V16: hold SAVE → Preset; V15: hold SAVE).</p>
+        <h3>An editor in the browser</h3>
+        <p>There's a free <b>FM1 Editor &amp; Librarian</b> that works in Chrome or Edge (not in Safari or on iPhone). Different reviews give different addresses, and it's not confirmed that it's the same project, so Dexed is the more reliable way.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="external">
+  <div class="wrap">
+    <h2>Playing from another keyboard or a computer</h2>
+    <div class="grid2">
+      <figure class="card">
+        <svg class="d" viewBox="0 0 480 250" role="img" aria-label="An ordinary MIDI keyboard connects to the FM-1 through a 3.5 mm TRS type A to 5-pin DIN adapter. A USB keyboard can't be connected directly, only through a computer">
+          <defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+          <rect x="15" y="30" width="170" height="60" rx="8" fill="none" stroke="currentColor" stroke-width="3"/>
+          <g fill="currentColor"><rect x="30" y="45" width="10" height="30"/><rect x="50" y="45" width="10" height="30"/><rect x="80" y="45" width="10" height="30"/><rect x="100" y="45" width="10" height="30"/><rect x="120" y="45" width="10" height="30"/><rect x="150" y="45" width="10" height="30"/></g>
+          <text x="100" y="112" text-anchor="middle" font-size="13" fill="currentColor">MIDI keyboard (DIN)</text>
+          <path d="M185 60 H250" stroke="currentColor" stroke-width="3"/>
+          <rect x="250" y="44" width="90" height="32" rx="16" fill="#ffc400"/><text x="295" y="65" text-anchor="middle" font-size="12" font-weight="600" fill="#1a1400">TRS type A</text>
+          <path d="M340 60 H385" stroke="currentColor" stroke-width="3" marker-end="url(#ar3)"/>
+          <rect x="390" y="30" width="80" height="60" rx="12" fill="#fff" stroke="#141414" stroke-width="3"/><text x="430" y="66" text-anchor="middle" font-size="13" font-weight="600" fill="#141414">FM-1</text>
+          <text x="430" y="112" text-anchor="middle" font-size="12" fill="currentColor">MIDI IN 3.5 mm</text>
+          <rect x="15" y="160" width="170" height="60" rx="8" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="6 5"/>
+          <text x="100" y="195" text-anchor="middle" font-size="13" fill="currentColor">USB keyboard</text>
+          <path d="M185 190 H385" stroke="#e8372c" stroke-width="3" stroke-dasharray="8 6"/>
+          <path d="M270 175 l30 30 M300 175 l-30 30" stroke="#e8372c" stroke-width="5"/>
+          <rect x="390" y="160" width="80" height="60" rx="12" fill="#fff" stroke="#141414" stroke-width="3"/><text x="430" y="196" text-anchor="middle" font-size="13" font-weight="600" fill="#141414">FM-1</text>
+          <text x="285" y="240" text-anchor="middle" font-size="12" fill="#e8372c">doesn't work directly, only through a computer</text>
+        </svg>
+        <figcaption>The adapter must be type A (TRS Type A → 5-pin DIN); type B won't work.</figcaption>
+      </figure>
+      <div>
+        <ul class="list">
+          <li><b>Set the keyboard to channel 1.</b> By default the FM-1 uses channel 2 for effects, and then the modulation wheel (the little wheel on the left of many keyboards) and the sustain pedal (like on a piano: notes keep sounding after you let go of the keys) won't work properly.</li>
+          <li><b>You can't connect a USB keyboard directly:</b> the FM-1's USB-C socket isn't a "host". You need a computer, a tablet or a separate USB host (a little box that manages the connection the way a computer does).</li>
+          <li><b>Record into a program on a computer:</b> the FM-1 sends the notes from its keys, arpeggiator and sequencer, and a DAW can record them.</li>
+          <li><b>Play in time with a computer:</b> in the arpeggiator or sequencer, switch on <b>Sync</b>, and the FM-1 follows the program's tempo (MIDI Clock, a "metronome" sent over MIDI). The Tempo knob then does nothing.</li>
+          <li><b>Pedals:</b> there's no separate socket; you plug the pedal into a MIDI keyboard and the keyboard into the FM-1.</li>
+          <li><b>Phone or tablet:</b> through Bluetooth MIDI (hold HOME for a long time) in any app that supports BLE MIDI.</li>
+        </ul>
+        <p class="hint">According to the MIDI guide for the old firmware, the FM-1 sends only notes, on channel 1. Newer versions may differ.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="sound">
+  <div class="wrap">
+    <h2>Deeper into sound: you can leave this alone</h2>
+    <p>As a beginner, the ready-made sounds and effects are enough. But if you're curious, here's what each mode does.</p>
+    <div class="grid2">
+      <figure class="card">
+        <h3 style="margin-top:0">ENV: how a sound starts and ends</h3>
+        <svg class="d" viewBox="0 0 460 230" role="img" aria-label="A graph of a sound's volume: it rises quickly (Attack), drops a little (Decay), holds (Sustain), and fades after you let go of the key (Release)">
+          <path d="M30 190 H440" stroke="currentColor" stroke-width="1.5" opacity=".5"/>
+          <path d="M30 190 L90 40 L150 95 L300 95 L400 190" fill="rgba(232,55,44,.12)" stroke="#e8372c" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M30 205 V180 M300 205 V60" stroke="currentColor" stroke-dasharray="4 4"/>
+          <g font-size="14" fill="currentColor" text-anchor="middle">
+            <text x="60" y="80">Attack</text><text x="135" y="60">Decay</text><text x="225" y="85">Sustain</text><text x="372" y="125">Release</text>
+            <text x="30" y="222">pressed</text><text x="300" y="222">let go</text>
+          </g>
+          <text x="14" y="30" font-size="13" fill="currentColor">volume</text>
+        </svg>
+        <p>ENV (envelope) is how a note's volume changes over time. Piano: the sound is loud right away and slowly fades. Violin: the sound "swells in".</p>
+        <p><b>Attack</b>: how fast the sound appears: 0 is instant, 8 "swells in".<br><b>Decay</b>: how fast it drops a little after the start, down to the Sustain level.<br><b>Sustain</b>: how loud it stays while you hold the key. It's a level, not a time; don't confuse it with the sustain pedal.<br><b>Release</b>: how long it lasts after you let go: 0 is a sudden cut, 8 is a long fade.</p>
+        <p class="hint">All four go from 0 to 8, on knobs KNOB 1–4 after the ENV button.</p>
+      </figure>
+      <div class="card">
+        <h3 style="margin-top:0">LFO: making the sound "wobble"</h3>
+        <p>An LFO is a very slow "wobbler": it makes no sound itself, but rocks the pitch or the volume a few times a second.</p>
+        <p><b>Speed</b>: how fast it wobbles. <b>PMD</b>: the pitch wobbles (vibrato, the sound "floats"). <b>AMD</b>: the volume wobbles (tremolo, the sound "trembles"). <b>Delay</b> (page 2): the wobble doesn't start right away.</p>
+        <p><b>Wave</b>: the shape of the wobble:</p>
+        <div class="waves" id="waves"></div>
+        <h3>EDIT and ALGORITHM: how the FM-1 makes sound</h3>
+        <p>Inside there are 6 <b>operators</b>. Each one on its own gives a very simple, pure tone, like a tuning fork or a whistle, and has its own volume and its own envelope (how the sound starts and fades).</p>
+        <p>The fun starts when operators are connected. One operator doesn't sound by itself; instead it very quickly "shakes" the pitch of another, and the simple tone becomes complex: ringing, metallic, "glassy", like a bell or an electric piano. That's where the name FM comes from: frequency modulation.</p>
+        <ul class="list">
+          <li><b>Carrier</b>: an operator you can hear.</li>
+          <li><b>Modulator</b>: one that only changes the sound of another. The louder it is, the brighter and harsher the sound.</li>
+          <li>The pitch of each operator compared with the note matters too: it decides whether the sound rings or hums.</li>
+          <li><b>ALGORITHM</b>: the scheme of who "shakes" whom and who can be heard. 32 ready-made schemes, as in the DX7.</li>
+        </ul>
+        <p><b>Try it</b> <span class="tag t15">V15</span>: in EDIT, hold the keys OP1…OP6 one at a time and listen. The sound gets quieter or part of it disappears: that's a carrier. The sound gets simpler and duller: a modulator. Nothing is saved until you press SAVE.</p>
+        <p>Got into EDIT by accident? Press EDIT again or HOME. Only SAVE stores changes.</p>
+        <p>One more useful thing: in EDIT mode the <b>MONO</b> key means one note at a time (for bass and solos: a new note cuts off the previous one), and <b>POLY</b> means up to 12 notes together (chords; on V16 up to 20).</p>
+      </div>
+    </div>
+    <div class="grid2" style="margin-top:22px">
+      <div class="card">
+        <h3 style="margin-top:0">Save: hold SAVE</h3>
+        <div class="combo"><span class="cap">SAVE</span><small>hold</small><span class="eq">→</span><span class="res">Preset Saved</span></div>
+        <p>This saves the sound, the effects, the sequencer melodies and the global settings.</p>
+        <p class="hint">The manual doesn't say whether unsaved changes are lost if you switch the sound with the PRESETS knob. Got something you like? Save it first.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Back to factory: GLO → page 2</h3>
+        <p>Patch is another word for a sound, like preset.</p>
+        <div class="combo"><span class="cap">GLO</span><span class="eq">→</span><span class="knob">↻</span><small>SELECT, page 2</small><span class="eq">→</span><span class="knob">1</span><small>Reset Patches</small><span class="eq">→</span><span class="knob">4</span><small>confirm</small></div>
+        <div class="warn">All 128 sounds go back to factory settings: everything you changed in them and saved is lost. Changed your mind? Turn KNOB 1 to cancel.</div>
+        <p class="hint">That's how the manual from the box describes it. On <b>V16</b>, a bank reset brings the sounds back to the last loaded set, not to the factory ones, and the knobs there are different.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="max">
+  <div class="wrap">
+    <h2>How to get the most out of the FM-1</h2>
+    <div class="recipes">
+      <div><span class="tag">all</span><b>Instant ambient</b>(calm, "airy" music without a clear beat) ARP with Latch + Delay + Reverb Hall ("big hall"), with plenty of Mix. Hold a chord, and it "floats" by itself.</div>
+      <div><span class="tag">all</span><b>To fit any song</b>Transpose (OCT± + ALGORITHM) works even while a sequencer melody is playing.</div>
+      <div><span class="tag">all</span><b>80s classics</b>Load original DX7 cartridges: the very pianos and basses heard in 80s pop hits.</div>
+      <div><span class="tag t15">V15</span><b>A long song</b>Record several short melodies side by side and link them with Chain.</div>
+      <div><span class="tag t16">V16</span><b>A fat sound</b>Layer two parts on one channel: a soft pad (a soft, long background sound) + a bright sound, or the same sound with a slight detune (±10 cents): two slightly out-of-tune copies "beat" against each other, and the sound gets wider, like a choir.</div>
+      <div><span class="tag t16">V16</span><b>A whole band</b>Bass, chords, melody and drums in different rows of the grid, all playing together.</div>
+      <div><span class="tag t16">V16</span><b>Your own effect set</b>On the FX screen, the ALGORITHM knob switches between 128 saved effect sets (FX001–FX128). The effects stay even when you change the sound.</div>
+      <div><span class="tag">all</span><b>A studio in your backpack</b>FM-1 + a phone over Bluetooth MIDI + headphones, and you can record anywhere; the battery lasts about 12 hours.</div>
+    </div>
+
+    <div class="grid2" style="margin-top:22px">
+      <div class="card">
+        <h3 style="margin-top:0">Saving on V16 <span class="tag t16">V16</span></h3>
+        <div class="combo"><span class="cap">SAVE</span><small>hold</small><span class="eq">→</span><span class="res">ALL · Globe · Preset · Pattern</span></div>
+        <p><b>ALL</b> is everything, <b>Globe</b> is the global settings (like the GLO button) and effects, <b>Preset</b> is the sound, <b>Pattern</b> is the melody. Whatever hasn't changed is shown faded.</p>
+        <p class="hint">Bank Export saves only sounds. Not melodies, the grid, effects or settings: you can record those as audio or take photos of the screens.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Handy little things</h3>
+        <ul class="list">
+          <li><b>Knob caps</b>: the knobs are bare, and they're easier to turn with caps.</li>
+          <li><b>Charger</b>: any decent 5 V phone charger will do.</li>
+          <li><b>MIDI adapter</b>: TRS type A → DIN, to play from another keyboard.</li>
+          <li><b>Mute an operator</b> <span class="tag t15">V15</span>: in EDIT, hold an OP button to switch it off for a moment and hear the difference.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Other firmware: for the brave</h3>
+    <p>Enthusiasts have written alternative firmware for the FM-1 that turns it into a different instrument. Interesting, but risky: before installing you need to save everything, and on newer boards some old firmware doesn't work.</p>
+    <div class="warn" id="flash-chip"><b>Check the flash chip first.</b> M-VAVE wrote on the <a href="https://forum.m-vave.com">forum</a> that the FM-1 comes with two types of flash memory (flash is the device's memory where the firmware and sounds live; the code is like the model number of the chip): the old <code>0x856014</code> and the new <code>0xB36014</code>. Firmware that doesn't know the new chip may play but not save, or may not let you install other firmware later. So before any third-party firmware, open the community program M&#8209;Flasher → Device Info → Flash Chip. If you see <code>0xB36014</code>, install only firmware whose authors say outright that they support this chip. And before writing, make a full flash copy in M&#8209;Flasher (BACKUP FULL FLASH) and keep it somewhere other than just this computer.</div>
+    <div class="scroll"><table class="stack"><thead><tr><th>Firmware</th><th>What it is</th><th>Good to know</th></tr></thead><tbody id="fwt"></tbody></table></div>
+    <p class="hint"><b>FM1 Open Workbench</b>: an M-VAVE page in the browser: <a href="https://open.m-vave.com/fm1-workbench">open.m-vave.com/fm1-workbench</a>. There you can play FM1 Open right on your computer, without the device, and also write it to the FM-1 and go back to the factory V15. Open it in Chrome or Edge on a computer, and make a flash copy before writing, as described above.</p>
+    <div class="rec" style="margin-top:14px"><b>My advice:</b> stay on the official V16. It plays DX7 sounds best, gets updates from the maker and has everything you asked about: layering sounds and several melodies together. Other firmware is for when you want a completely different instrument: samples (recorded snippets of real sound) or a groovebox (a device for beats and short loops).</div>
+  </div>
+</section>
+
+<section class="band alt" id="rescue">
+  <div class="wrap">
+    <h2>If the FM-1 won't switch on after an update</h2>
+    <p>Don't panic: from users' experience, a "frozen" FM-1 can almost always be brought back to life.</p>
+    <div class="grid2">
+      <ul class="flow">
+        <li><span class="knob">1</span><span><b>Charge it</b> and try switching on again.</span></li>
+        <li><span class="knob">2</span><span><b>Hold OCT− and switch on.</b> A black screen in this mode is normal: the device is waiting for an update. Start M-UPGRADE and install FM-1.fwsc again.</span></li>
+        <li><span class="knob">3</span><span>Didn't help? Write to M-VAVE support or to the r/MVaveFM1 community: there are free rescue programs.</span></li>
+      </ul>
+      <div class="warn" style="margin-top:0">If the computer sees a drive named <b>WL82 UBOOT1.00</b> and offers to format it (that is, erase it), <b>never agree</b>: click "Cancel". Different sources suggest slightly different button combinations for rescue, so start with step 2.</div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="help">
+  <div class="wrap">
+    <h2>If something's wrong</h2>
+    <div class="scroll"><table class="stack"><thead><tr><th>What you see</th><th>What to do</th></tr></thead><tbody id="trb"></tbody></table></div>
+  </div>
+</section>
+
+<section class="band alt" id="words">
+  <div class="wrap">
+    <h2>Glossary</h2>
+    <p>Music and tech words from this page, in plain words.</p>
+    <div class="scroll"><table class="stack"><thead><tr><th>Word</th><th>What it means</th></tr></thead><tbody>
+        <tr><td><b>Algorithm (ALGORITHM)</b></td><td>the scheme of how the 6 operators are connected: who changes whom and who can be heard. There are 32.</td></tr>
+        <tr><td><b>Arpeggiator (ARP)</b></td><td>plays the keys you hold one after another, round and round, like fingerpicking on a guitar.</td></tr>
+        <tr><td><b>Bank</b></td><td>a group of 32 sounds. The FM-1 has banks A, B, C, D, 128 sounds in total.</td></tr>
+        <tr><td><b>Cartridge (.syx)</b></td><td>a file with 32 sounds for the DX7. The name comes from the plug-in cartridges of the 1980s.</td></tr>
+        <tr><td><b>CC command (Control Change)</b></td><td>a MIDI command meaning "turn this knob to this value".</td></tr>
+        <tr><td><b>Chord</b></td><td>several keys pressed together: they sound at the same time.</td></tr>
+        <tr><td><b>Chorus</b></td><td>makes the sound wider, as if several instruments were playing.</td></tr>
+        <tr><td><b>DAW (music recording program)</b></td><td>a computer program for recording music: GarageBand, Ableton, FL Studio and so on.</td></tr>
+        <tr><td><b>Delay (echo)</b></td><td>an effect that repeats the sound several times, quieter each time.</td></tr>
+        <tr><td><b>Distortion</b></td><td>a "dirty", raspy sound, like a rock guitar.</td></tr>
+        <tr><td><b>Envelope (ENV)</b></td><td>how a note's volume changes over time: how the sound appears, holds and fades.</td></tr>
+        <tr><td><b>Filter</b></td><td>makes the sound duller or brighter.</td></tr>
+        <tr><td><b>Firmware</b></td><td>the program inside the device. Its version decides the buttons and features.</td></tr>
+        <tr><td><b>Gate</b></td><td>how long each note sounds: short "tick-tick" or drawn out.</td></tr>
+        <tr><td><b>Glide</b></td><td>the sound slides smoothly from one note to the next.</td></tr>
+        <tr><td><b>Latch</b></td><td>the arpeggiator keeps playing even after you let go of the keys.</td></tr>
+        <tr><td><b>LFO</b></td><td>a slow "wobbler": it makes no sound itself, but rocks the pitch (vibrato) or the volume (tremolo).</td></tr>
+        <tr><td><b>MIDI</b></td><td>the language devices use to send commands (which note, how hard it was pressed), not the sound itself.</td></tr>
+        <tr><td><b>MIDI channel</b></td><td>like a radio station number from 1 to 16: a device plays only what arrives on its number.</td></tr>
+        <tr><td><b>MONO / POLY</b></td><td>MONO: only one note sounds at a time (for bass and solos). POLY: several together.</td></tr>
+        <tr><td><b>Octave</b></td><td>12 neighbouring keys, white and black together. The same note an octave higher sounds the same, just thinner.</td></tr>
+        <tr><td><b>Operator (OP)</b></td><td>a simple tone generator inside the FM-1; there are 6. Some can be heard (carriers), others only change a neighbour's sound (modulators).</td></tr>
+        <tr><td><b>Pan</b></td><td>where you hear the sound: left, right or in the middle.</td></tr>
+        <tr><td><b>Pattern</b></td><td>what the device calls one recorded sequencer melody.</td></tr>
+        <tr><td><b>Preset, Patch</b></td><td>one ready-made saved sound.</td></tr>
+        <tr><td><b>Reverb</b></td><td>the echo of a space: as if you were playing in a room or a big hall.</td></tr>
+        <tr><td><b>Semitone and cent</b></td><td>a semitone is the next key; a cent is one hundredth of a semitone.</td></tr>
+        <tr><td><b>Sequencer (SEQ)</b></td><td>records a short melody step by step and plays it round and round.</td></tr>
+        <tr><td><b>Step</b></td><td>one cell of a melody in the sequencer: it holds a note or silence.</td></tr>
+        <tr><td><b>Sustain pedal</b></td><td>a pedal like on a piano: notes keep sounding after you let go of the keys. Don't confuse it with Sustain in ENV.</td></tr>
+        <tr><td><b>Swing</b></td><td>every second note comes a little late, and the rhythm "sways".</td></tr>
+        <tr><td><b>Tempo (BPM)</b></td><td>the speed of the music in beats per minute: 60 is one beat every second, 120 is a lively pop song.</td></tr>
+        <tr><td><b>Transpose</b></td><td>shift all notes by a few semitones, so you play the same keys but it sounds higher or lower.</td></tr>
+        <tr><td><b>Velocity</b></td><td>how hard you hit the key.</td></tr>
+        <tr><td><b>Voice (part)</b></td><td>one "little synth" inside the FM-1 with its own sound. On V16 there are 8.</td></tr>
+    </tbody></table></div>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">
+    <p>Battery: about 12 hours. Power: from the battery or through USB-C. When LOW BATTERY fills the whole screen, the battery is almost flat, and the message won't go away until you charge it.</p>
+    <p>Sources: the original M-VAVE FM-1 manual; a user guide for V15 (<a href="https://fuleo.github.io/fm1-guide/">fuleo.github.io/fm1-guide</a>); reviews and guides about V16, DX7 sounds and firmware (<a href="https://thesynthsource.com/update-the-m-vave-fm-1-v16/">The Synth Source</a>, <a href="https://synthanatomy.com/2026/10/m-vave-fm-1-a-budget-friendly-dx-7-style-desktop-fm-polysynth.html">Synth Anatomy</a>, <a href="https://www.synthtopia.com/content/2026/12/07/10-ways-to-get-more-from-m-vave-fm-1/">Synthtopia</a>, <a href="https://m-vave-fm1-midi-guide.up.railway.app/">FM-1 MIDI Guide</a>). These are unofficial sources; the steps have not been tested on the device. Plain-words explanations were added for beginners. This page is an unofficial English translation of the Ukrainian guide.</p>
+  </div>
+</footer>
+
+<script>
+{
+const S=3244/2475;
+const H=[
+ {c:[222,243,72],k:'MASTER',t:'Volume',d:'Right is louder, left is quieter.'},
+ {c:[480,243,72],k:'SELECT',t:'Turns the pages',d:'Settings can be on several pages (the number is shown at the bottom of the screen, for example 1/2). SELECT flips through them. In the effects (FX) it chooses an effect.'},
+ {c:[222,500,72],k:'PRESETS',t:'Choose a sound',d:'Turn it, and the synth sounds different right away: piano, bass, trumpet… There are 128 ready-made sounds. You see the number and name at the top of the screen. On V15 this knob does nothing in the sequencer: the melody picks the sound. On V16 it gives a sound to the selected part.',a:'seq'},
+ {c:[480,500,72],k:'ALGORITHM',t:'Character of the sound',d:'The FM-1 builds its sound from 6 little generators called “operators”. ALGORITHM chooses how they are connected to each other (32 options), and that changes the sound a lot. As a beginner you can leave it alone. Together with OCT− or OCT+ held down, it transposes (everything higher or lower).',a:'octave'},
+ {r:[165,640,380,120],k:'OCT− / OCT+',t:'Lower or higher',d:'Shifts the whole keyboard one octave lower or higher (up to 3). Both together put it back.',a:'octave'},
+ {r:[650,122,575,575],k:'Screen',t:'What’s going on',d:'At the top, the sound; in the middle, what you’re adjusting; at the bottom, what each right-hand knob does.',a:'screen'},
+ {r:[1310,160,990,170],k:'KNOB 1–4',t:'Four settings knobs',d:'They do different things in each mode. What exactly is always labelled at the bottom of the screen.'},
+ {c:[1424,511,62],k:'FX',t:'Effects',d:'Echo, hall, distortion and others. Six of them, and each can be switched on separately.',a:'fx'},
+ {c:[1577,511,62],k:'SEL',t:'Move an effect',d:'Works only inside FX: it “grabs” an effect so you can move it along the chain.',a:'fx'},
+ {c:[1729,511,62],k:'ENV',t:'Start and end of a sound',d:'How fast the sound appears and how long it takes to fade.',a:'sound'},
+ {c:[1881,511,62],k:'LFO',t:'Making the sound “wobble”',d:'The pitch rocks gently up and down (vibrato) or the volume pulses (tremolo).',a:'sound'},
+ {c:[2033,511,62],k:'EDIT',t:'Deep editing',d:'For advanced users. Got in by accident? Press it again or HOME.',a:'sound'},
+ {c:[2185,511,62],k:'GLO',t:'Global settings',d:'GLO is short for “global”: settings for the whole device. Here you find MIDI channels (numbers devices use to tell commands apart), saving settings and resetting sounds to factory.',a:'sound'},
+ {c:[1424,663,62],k:'HOME',t:'Home / Bluetooth',d:'A short press takes you back to the main screen. Hold it for a long time to switch Bluetooth on or off.',a:'connect'},
+ {c:[1577,663,62],k:'SAVE',t:'Save',d:'Hold it, and your changes are saved. Preset Saved appears on the screen.',a:'sound'},
+ {c:[1729,663,62],k:'ARP',t:'Arpeggiator',d:'You hold several keys together (a chord), and the device plays them one after another by itself.',a:'arp'},
+ {c:[1881,663,62],k:'SEQ',t:'Sequencer',d:'Records a short melody (16 steps, up to 64 on V16) and plays it round and round.',a:'seq'},
+ {c:[2033,663,62],k:'PLAY/STOP',t:'Start / stop',d:'Starts and stops the sequencer melody. Works only when SEQ is on.',a:'seq'},
+ {c:[2185,663,62],k:'REC',t:'Record',d:'Records notes into the sequencer. Works only when SEQ is on.',a:'seq'},
+ {r:[215,880,1775,228],k:'OP1 … POLY',t:'Labelled keys',d:'These are ordinary keys for playing. The labels OP1–OP6, PIT, GLO, MONO, POLY work only in EDIT mode. OP1–OP6 are the six operators the sound is built from (see “Deeper into sound”). MONO means one note at a time, POLY means several together.',a:'sound'},
+ {r:[150,1112,2180,235],k:'Keys',t:'Play',d:'27 keys, each with a light. In ARP mode the notes go to the arpeggiator, in SEQ mode into the sequencer cells.'}
+];
+const g=document.getElementById('hots'),tip=document.getElementById('tip');
+g.innerHTML=H.map((h,i)=>{
+ const sh=h.c?`<circle class="ring" cx="${h.c[0]*S}" cy="${h.c[1]*S}" r="${h.c[2]*S}"/>`:`<rect class="ring" x="${h.r[0]*S}" y="${h.r[1]*S}" width="${h.r[2]*S}" height="${h.r[3]*S}" rx="40"/>`;
+ return `<g class="hs" data-i="${i}" tabindex="0" role="button" aria-label="${h.k}: ${h.t}">${sh}</g>`}).join('');
+function show(i){
+ const h=H[i];
+ g.querySelectorAll('.hs').forEach(e=>e.classList.toggle('on',+e.dataset.i===i));
+ tip.innerHTML=`<span class="k">${h.k}</span><h3>${h.t}</h3><p>${h.d}</p>${h.a?`<a href="#${h.a}">More, with pictures →</a>`:''}`;
+}
+g.addEventListener('click',e=>{const t=e.target.closest('.hs');if(t)show(+t.dataset.i)});
+g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const t=e.target.closest('.hs');if(t){e.preventDefault();show(+t.dataset.i)}}});
+show(2);
+
+const L=[[-3,'on','',"steady"],[-2,'fast','','fast blink'],[-1,'slow','','slow blink'],[0,'','','dark'],[1,'','slow','slow blink'],[2,'','fast','fast blink'],[3,'','on','steady']];
+document.getElementById('leds').innerHTML=L.map(l=>`<div><b>${l[0]>0?'+':''}${l[0]===0?'0':l[0]<0?'−'+(-l[0]):l[0]}</b><div class="pair"><span class="led ${l[1]}"></span><span class="led ${l[2]}"></span></div><small>${l[3]}</small></div>`).join('');
+
+const A=[['Up','upwards',[0,1,2,0,1,2]],['Down','downwards',[2,1,0,2,1,0]],['Inclusive','up and back, end notes twice',[0,1,2,2,1,0]],['Exclusive','up and back, end notes once',[0,1,2,1,0,1]],['Random','random',[1,0,0,2,1,2]],['Order','as you pressed them',[1,0,2,1,0,2]],['Repeat','each one twice',[0,0,1,1,2,2]]];
+const nm=['C','E','G'];
+document.getElementById('arps').innerHTML=A.map(a=>{
+ const dots=a[2].map((n,j)=>`<circle cx="${70+j*38}" cy="${66-n*24}" r="9" fill="#e8372c"/>`).join('');
+ const lines=a[2].map((n,j)=>`${j?'L':'M'}${70+j*38} ${66-n*24}`).join(' ');
+ return `<div><b>${a[0]}</b><small>${a[1]}</small><svg class="d" viewBox="0 0 300 84" role="img" aria-label="${a[0]}: ${a[2].map(n=>nm[n]).join(', ')}">${nm.map((t,k)=>`<text x="0" y="${70-k*24}" font-size="13" fill="currentColor">${t}</text><path d="M50 ${66-k*24}H290" stroke="currentColor" opacity=".15"/>`).join('')}<path d="${lines}" fill="none" stroke="#e8372c" stroke-width="2" opacity=".4"/>${dots}</svg></div>`}).join('');
+
+const F=[1,1,0,1,1,1,0,1,1,0,1,1,0,1,1,0];
+document.getElementById('seqg').innerHTML=F.map((f,i)=>`<span class="${i===4?'c':f?'f':''}">${i+1}</span>`).join('');
+
+const W=[['Triangle','triangle','M0 35 L20 8 L40 35 L60 8 L80 35 L100 8 L120 35'],['Saw Down','falling saw','M0 8 L30 38 L30 8 L60 38 L60 8 L90 38 L90 8 L120 38'],['Saw Up','rising saw','M0 38 L30 8 L30 38 L60 8 L60 38 L90 8 L90 38 L120 8'],['Square','square','M0 38 V8 H20 V38 H40 V8 H60 V38 H80 V8 H100 V38 H120'],['Sine','sine','M0 23 Q10 -6 20 23 T40 23 T60 23 T80 23 T100 23 T120 23'],['Sample & Hold','random steps','M0 30 H15 V10 H30 V36 H45 V18 H60 V28 H75 V6 H90 V24 H105 V34 H120']];
+document.getElementById('waves').innerHTML=W.map(w=>`<div><svg viewBox="-4 0 128 46" aria-hidden="true"><path d="${w[2]}" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>${w[0]}<br><small>${w[1]}</small></div>`).join('');
+
+
+const V=[['Voice 1','Piano',1,1],['Voice 2','Strings',1,1],['Voice 3','Bass',3,1],['Voice 4','Bells',4,1],['Voice 5','—',5,0],['Voice 6','—',6,0],['Voice 7','—',7,0],['Voice 8','—',8,0]];
+document.getElementById('voices').innerHTML=V.map(v=>`<div class="${v[3]?'':'off'}"><b>${v[0]}</b><span>${v[1]}</span><i class="${v[2]===1?'c1':''}">channel ${v[2]}</i></div>`).join('');
+const R=[['Bass',[1,1,1,1]],['Chords',[2,2,3,3]],['Melody',[4,5,0,4]],['Drums',[0,0,0,6]]];
+document.getElementById('arr').innerHTML='<span class="h"></span>'+[1,2,3,4].map(c=>`<span class="h">column ${c}</span>`).join('')+R.map(r=>`<span class="h">${r[0]}</span>`+r[1].map((n,j)=>n?`<span class="p${j===1?' now':''}">melody ${n}</span>`:`<span class="e${j===1?' now':''}">silence</span>`).join('')).join('');
+const FW=[['Official V16 (M-VAVE)','DX7-style sounds, 8 parts, melodies up to 64 steps','The safest, updated by the maker'],['<a href="https://open.m-vave.com/fm1-workbench">FM1 Open (M-VAVE, open source)</a>','8 tracks: FM, sampler, drums, bass','A separate branch; projects and sounds are not compatible with the official one. Installed through the Workbench (link below). Guide: <a href="../v14/en/">FM-1 with V14 firmware</a>'],['Felucca','13 sound “engines”, 4 tracks, installs from the browser','Has a button to go back to the official firmware and makes a copy first'],['SLOOP','A groovebox for live playing: 3 synth tracks + drums','Based on Felucca, also has a way back'],['Baud Girl FM-1+VA','Sound in the style of analog synthesizers','Closed source; can save all 128 factory sounds'],['Groove OS','An 8-track groovebox','Paid; going back erases your projects']];
+document.getElementById('fwt').innerHTML=FW.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+const T=[['Lost in the menus','Press HOME'],['The sound is suddenly too low or too high','Press OCT− and OCT+ together'],['Disable SEQ to enter','Switch off the sequencer (SEQ), then switch on ARP'],['Disable ARP to enter','Switch off the arpeggiator (ARP), then switch on SEQ'],['Enable SEQ first','Press SEQ first'],['In the sequencer the sound is 001 and PRESETS doesn’t change it (V15)','That’s how it should be: change the melody’s sound in SEQ, page 2, KNOB 1 (Voice), then SAVE'],['The device won’t switch on after an update','See the “Rescue” section: hold OCT− and switch on, install the firmware again'],['Dexed sent the sounds, but nothing happened','Check that the FM-1 is chosen as the output in Dexed and that the cable carries data, not just charging'],['The modulation wheel or pedal on another keyboard doesn’t work','Set the keyboard to MIDI channel 1'],['The melody is gone after switching off','Next time, hold SAVE until Preset Saved appears'],['LOW BATTERY fills the whole screen','Charge through USB-C'],['No sound from the speaker','Check MASTER and whether headphones are plugged in: with them the speaker stays silent'],['Noise in the headphones, or the speaker doesn’t turn off','Use headphones with an ordinary TRS plug'],['I’ve messed everything up and want it like new','GLO → page 2 → Reset Patches (see above)']];
+document.getElementById('trb').innerHTML=T.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>
