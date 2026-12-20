@@ -287,7 +287,7 @@ h2 .tag{font-size:15px;margin-left:6px}
       <svg class="d" viewBox="0 0 420 330" role="img" aria-label="Екран поділено на три зони: вгорі звук, посередині налаштування, внизу режим і сторінка">
         <rect x="70" y="10" width="280" height="280" rx="26" fill="#2b2d31"/>
         <rect x="86" y="26" width="248" height="44" rx="6" fill="#3b3e44"/>
-        <text x="100" y="55" fill="#fff" font-size="18" font-family="Exo 2,sans-serif">032 BRASS 1</text>
+        <text x="100" y="55" fill="#fff" font-size="18" font-family="Exo 2,sans-serif">001 PIANO 1</text>
         <rect x="296" y="38" width="26" height="14" rx="3" fill="none" stroke="#fff" stroke-width="2"/><rect x="299" y="41" width="15" height="8" fill="#9be15d"/>
         <path d="M96 170 Q120 110 144 170 T192 170 T240 170 Q252 200 264 170 T288 170 Q306 130 324 170" fill="none" stroke="#ffc400" stroke-width="3"/>
         <rect x="86" y="234" width="248" height="40" rx="6" fill="#3b3e44"/>
@@ -309,7 +309,7 @@ h2 .tag{font-size:15px;margin-left:6px}
       <p>Коли щось змінюєш, посередині на секунду вискакує підказка (наприклад <code>Octave +1</code> чи <code>Preset Saved</code>) і сама зникає.</p>
     </div>
   </div>
-<div class="wrap"><p class="hint" style="margin-top:22px"><b>Як виглядають екрани.</b> Тут і в розділах нижче — намальовані схеми, а не фото. З міткою <span class="tag t15">V15</span> — за знімками справжньої прошивки V15 з <a href="https://fuleo.github.io/fm1-guide/">посібника fuleo</a>. З міткою <span class="tag">інструкція</span> — за інструкцією з коробки: написи звідти, а розташування намальовано так само, як на знімках V15, тож на приладі може трохи відрізнятися. На V16 екрани можуть бути інші. Прилад пише англійською.</p><h3>Вікна, що вискакують на секунду</h3><div class="scrs"><figure><div data-lcd="list"></div><figcaption><span class="tag">інструкція</span> Крутиш PRESETS — з'являється список, поточний звук підсвічено. Після 128 знову 001. Назви — із заводського набору V15.</figcaption></figure><figure><div data-lcd="alg"></div><figcaption><span class="tag">інструкція</span> Крутиш ALGORITHM — видно, як з'єднано 6 операторів. Тут алгоритм 5: три пари, верхній (темний) «трусить» нижнього, чути нижні 1, 3, 5. Жовта петля — 6 «трусить» сам себе.</figcaption></figure><figure><div data-lcd="oct"></div><figcaption><span class="tag">інструкція</span> Натиснув OCT+ — видно, на скільки октав зсунуто. 0 — як було.</figcaption></figure><figure><div data-lcd="tr"></div><figcaption><span class="tag">інструкція</span> Затисни OCT+ і крути ALGORITHM. Скинути все — OCT− і OCT+ разом.</figcaption></figure><figure><div data-lcd="saved"></div><figcaption><span class="tag">інструкція</span> Затиснув SAVE — звук збережено.</figcaption></figure></div>
+<div class="wrap"><p class="hint" style="margin-top:22px"><b>Як виглядають екрани.</b> Тут і в розділах нижче — намальовані схеми, а не фото. З міткою <span class="tag t15">V15</span> — перемальовано зі справжньої прошивки V15, запущеної в емуляторі <a href="https://joakimeriksson.github.io/fm1-emu/">fm1-emu</a> (ефекти й секвенсор — ще й за знімками з <a href="https://fuleo.github.io/fm1-guide/">посібника fuleo</a>). З міткою <span class="tag">інструкція</span> — лише за інструкцією з коробки. Числа на схемах — для прикладу, назви звуків — із заводського набору V15. На V16 екрани можуть бути інші. Прилад пише англійською.</p><h3>Вікна, що вискакують на секунду</h3><div class="scrs"><figure><div data-lcd="list"></div><figcaption><span class="tag t15">V15</span> Крутиш PRESETS — з'являється список, поточний звук підсвічено. Після 128 знову 001. Назви — із заводського набору V15.</figcaption></figure><figure><div data-lcd="alg"></div><figcaption><span class="tag t15">V15</span> Крутиш ALGORITHM — ліворуч угорі номер, посередині видно, як з'єднано 6 операторів. Тут алгоритм 5: три пари, верхній «трусить» нижнього, чути нижні 1, 3, 5 (до них іде лінія OUT). Жовта петля — 6 «трусить» сам себе.</figcaption></figure><figure><div data-lcd="oct"></div><figcaption><span class="tag t15">V15</span> Натиснув OCT+ чи OCT− — видно, на скільки октав зсунуто. 0 — як було.</figcaption></figure><figure><div data-lcd="tr"></div><figcaption><span class="tag t15">V15</span> Затисни OCT+ і крути ALGORITHM, тут — на 12 півтонів вище. Скинути все — OCT− і OCT+ разом.</figcaption></figure><figure><div data-lcd="saved"></div><figcaption><span class="tag">інструкція</span> Затиснув SAVE — звук збережено.</figcaption></figure></div>
   </div>
 </section>
 
@@ -389,7 +389,7 @@ h2 .tag{font-size:15px;margin-left:6px}
       <div class="card"><b>Tempo</b> — швидкість, 30–300 ударів за хвилину (BPM): 60 — один удар щосекунди, 120 — бадьора поп-пісня.<br><b>Octave</b> — на скільки октав розтягнути перебір (1–4): наприклад, 2 — ноти зіграються, потім те саме на октаву вище.</div>
       <div class="card">Сторінка 2 (крути SELECT): <b>Gate</b> — ноти коротші («тик-тик») чи довші (тягнуться до наступної), <b>Swing</b> — кожна друга нота трохи запізнюється, ритм «погойдується», <b>Latch</b> — перебір грає далі, навіть коли відпустив клавіші: руки вільні, щоб крутити ручки.</div>
     </div>
-  <h3>Так виглядає екран арпеджіатора</h3><div class="scrs"><figure><div data-lcd="arp1"></div><figcaption><span class="tag">інструкція</span> Сторінка 1. Чотири поля — чотири ручки в тому самому порядку: KNOB 1 Mode — порядок нот, KNOB 2 Octave, KNOB 3 Rate — як часто, KNOB 4 Tempo.</figcaption></figure><figure><div data-lcd="arp2"></div><figcaption><span class="tag">інструкція</span> SELECT праворуч — сторінка 2: KNOB 1 Gate, KNOB 2 Swing, KNOB 3 Latch.</figcaption></figure></div>
+  <h3>Так виглядає екран арпеджіатора</h3><div class="scrs"><figure><div data-lcd="arp1"></div><figcaption><span class="tag t15">V15</span> Сторінка 1. Чотири поля — чотири ручки в тому самому порядку: KNOB 1 — порядок нот (у полі одразу назва, тут Up), KNOB 2 Octave, KNOB 3 Rate — як часто, KNOB 4 Tempo.</figcaption></figure><figure><div data-lcd="arp2"></div><figcaption><span class="tag t15">V15</span> SELECT праворуч — сторінка 2: KNOB 1 Gate, KNOB 2 Swing, KNOB 3 Latch, KNOB 4 Sync.</figcaption></figure></div>
   </div>
 </section>
 
@@ -455,11 +455,12 @@ h2 .tag{font-size:15px;margin-left:6px}
       <div><b>Довга нота</b><br>Затисни клавішу, покрути SELECT до кроку, де нота має скінчитися, відпусти. Інші ноти на цих кроках лишаються.</div>
       <div><b>Коротша мелодія</b><br>Сторінка 1, <b>KNOB 4 (Step)</b> — скільки з 16 кроків грати. Наприклад, 12 — і кроки 13–16 пропускаються.</div>
       <div><b>Мелодії підряд</b><br>Сторінка 1, <b>KNOB 3 (Chain)</b> — грає кілька сусідніх мелодій одну за одною, лише вперед.</div>
-      <div><b>Швидкість і ритм</b><br>Сторінка 2: <b>Rate</b> (KNOB 2), <b>Tempo</b> (KNOB 3), <b>Gate</b> — довжина нот (KNOB 4). Сторінка 3: <b>Swing</b> (KNOB 1).</div>
+      <div><b>Швидкість і ритм</b><br>Сторінка 2: <b>Rate</b> (KNOB 2), <b>Tempo</b> (KNOB 3), <b>Gate</b> — довжина нот (KNOB 4). Сторінка 3: <b>Swing</b> (KNOB 1), <b>Transpose</b> (KNOB 3, від −24 до +24; що саме він зсуває, джерела не пояснюють).</div>
+      <div><b>Грати під комп'ютер</b><br>Сторінка 3, <b>KNOB 2 (Sync)</b> = ON — мелодія йде за MIDI Clock (сигналом темпу) від комп'ютера чи іншого приладу: Start запускає з кроку 1, Stop зупиняє, Continue теж починає спочатку.</div>
       <div><b>Під пісню</b><br>Транспонування (OCT± і ALGORITHM) працює й під час гри мелодії.</div>
     </div>
     <p class="hint">Цей розділ — з посібника користувачів для прошивки V15 (<a href="https://fuleo.github.io/fm1-guide/sequencer.html">fuleo.github.io/fm1-guide</a>), не з офіційної інструкції. Там сторінок у SEQ три, а в офіційній інструкції — дві, тому звір із тим, що бачиш на екрані.</p>
-  <h3>Так виглядає екран секвенсора</h3><div class="scrs"><figure><div data-lcd="seq1"></div><figcaption><span class="tag t15">V15</span> Сторінка 1: Pattern — номер мелодії, Clear — стерти, Chain — скільки мелодій підряд, Step — скільки кроків грати.</figcaption></figure><figure><div data-lcd="seq2"></div><figcaption><span class="tag t15">V15</span> Сторінка 2: Voice — звук цієї мелодії, Rate, Tempo, Gate — довжина нот.</figcaption></figure><figure><div data-lcd="seq3"></div><figcaption><span class="tag t15">V15</span> Сторінка 3: Swing — «погойдування» ритму. Що роблять Sync і Transpose, джерела не пояснюють.</figcaption></figure><figure><div data-lcd="clr"></div><figcaption><span class="tag t15">V15</span> Повернув KNOB 2 (Clear) — прилад питає: KNOB 3 — стерти крок, KNOB 4 — усю мелодію, KNOB 2 — передумав.</figcaption></figure></div>
+  <h3>Так виглядає екран секвенсора</h3><div class="scrs"><figure><div data-lcd="seq1"></div><figcaption><span class="tag t15">V15</span> Сторінка 1: Pattern — номер мелодії, Clear — стерти, Chain — скільки мелодій підряд, Step — скільки кроків грати.</figcaption></figure><figure><div data-lcd="seq2"></div><figcaption><span class="tag t15">V15</span> Сторінка 2: Voice — звук цієї мелодії, Rate, Tempo, Gate — довжина нот.</figcaption></figure><figure><div data-lcd="seq3"></div><figcaption><span class="tag t15">V15</span> Сторінка 3: Swing — «погойдування» ритму, Sync ON — мелодія йде за MIDI Clock від комп'ютера чи іншого приладу. Transpose — від −24 до +24; що саме він зсуває, джерела не пояснюють.</figcaption></figure><figure><div data-lcd="clr"></div><figcaption><span class="tag t15">V15</span> Повернув KNOB 2 (Clear) — прилад питає: KNOB 3 — стерти крок, KNOB 4 — усю мелодію, KNOB 2 — передумав.</figcaption></figure></div>
   </div>
 </section>
 
@@ -679,8 +680,8 @@ h2 .tag{font-size:15px;margin-left:6px}
           <text x="14" y="30" font-size="13" fill="currentColor">гучність</text>
         </svg>
         <p>ENV (обвідна, від англ. envelope) — як гучність ноти змінюється в часі. Піаніно: звук одразу гучний і поступово стихає. Скрипка: звук «випливає».</p>
-        <p><b>Attack</b> — як швидко звук з'являється: 0 — одразу, 8 — «випливає».<br><b>Decay</b> — як швидко трохи стихає після початку, до рівня Sustain.<br><b>Sustain</b> — наскільки гучно, поки тримаєш клавішу. Це рівень, а не час; не плутай із педаллю сустейну.<br><b>Release</b> — скільки тягнеться після того, як відпустив: 0 — обрив, 8 — довге затухання.</p>
-        <p class="hint">Усі чотири — від 0 до 8, ручки KNOB 1–4 після кнопки ENV.</p>
+        <p><b>Attack</b> — як швидко звук з'являється: 0 — одразу, більше — повільніше «випливає».<br><b>Decay</b> — як швидко трохи стихає після початку, до рівня Sustain.<br><b>Sustain</b> — наскільки гучно, поки тримаєш клавішу. Це рівень, а не час; не плутай із педаллю сустейну.<br><b>Release</b> — скільки тягнеться після того, як відпустив: 0 — обрив, більше — довше затухання.</p>
+        <p class="hint">Ручки KNOB 1–4 після кнопки ENV. На V15 кожна — від 0 до 100 % (в інструкції з коробки ще 0–8).</p>
       </figure>
       <div class="card">
         <h3 style="margin-top:0">LFO: «хитання» звуку</h3>
@@ -717,7 +718,7 @@ h2 .tag{font-size:15px;margin-left:6px}
         <p class="hint">Так в інструкції з коробки. На <b>V16</b> скидання банку повертає звуки до останнього завантаженого набору, а не до заводських, і ручки там інші.</p>
       </div>
     </div>
-  <h3>Так виглядають ці екрани</h3><div class="scrs"><figure><div data-lcd="env"></div><figcaption><span class="tag">інструкція</span> ENV: стовпчик на кожну ручку — Attack, Decay, Sustain, Release. Більше блоків — більше значення. Висоти тут для прикладу.</figcaption></figure><figure><div data-lcd="lfo"></div><figcaption><span class="tag">інструкція</span> LFO, сторінка 1: Wave, Speed, PMD, AMD. SELECT праворуч — сторінка 2: Delay, Pitch Sens, Lfo Sync, Osc Sync.</figcaption></figure><figure><div data-lcd="edit"></div><figcaption><span class="tag">інструкція</span> EDIT, натиснута клавіша OP1: сторінка 1 з 6, Rate 1–4. SELECT гортає далі: Level, настроювання, чутливість, масштабування. Як підписано нижній рядок, інструкція не каже.</figcaption></figure><figure><div data-lcd="glo"></div><figcaption><span class="tag">інструкція</span> GLO, сторінка 2: KNOB 1 Reset Patches — повернути заводські звуки (далі KNOB 4 — так, KNOB 1 — ні), KNOB 2 Globe Save — зберегти налаштування.</figcaption></figure></div>
+  <h3>Так виглядають ці екрани</h3><div class="scrs"><figure><div data-lcd="env"></div><figcaption><span class="tag t15">V15</span> ENV: Attack, Decay, Sustain, Release — ручки KNOB 1–4, кожна від 0 до 100 %. Стовпчиків, як в інструкції з коробки, на V15 немає.</figcaption></figure><figure><div data-lcd="lfo"></div><figcaption><span class="tag t15">V15</span> LFO, сторінка 1: Wave, Speed, PMD, AMD. SELECT праворуч — сторінка 2: Delay, Pitch Sens, Lfo Sync, Osc Sync.</figcaption></figure><figure><div data-lcd="edit"></div><figcaption><span class="tag t15">V15</span> EDIT, оператор OP1, сторінка 1 з 6: настроювання (Detune, FreqCoarse, FreqFine) і гучність (Out Level). SELECT гортає далі: обвідна (Rate, Level), чутливість, масштабування. Унизу видно, який оператор і яка сторінка.</figcaption></figure><figure><div data-lcd="glo1"></div><figcaption><span class="tag t15">V15</span> GLO (на екрані GLOBE), сторінка 1: Midi Chn — канал клавіш, Effect Chn — канал ефектів, Pitch Up і Pitch Dn — на скільки півтонів гне висоту.</figcaption></figure><figure><div data-lcd="glo"></div><figcaption><span class="tag t15">V15</span> Сторінка 2: Reset Patches — повернути заводські звуки, Velocity, Glide і Glide Val — ковзання між нотами. Тьмяні поля зараз не діють: за посібником fuleo, Glide працює лише в MONO.</figcaption></figure></div>
   </div>
 </section>
 
@@ -903,22 +904,23 @@ document.getElementById('trb').innerHTML=T.map(r=>`<tr><td><b>${r[0]}</b></td><t
 
 /* LCD schematics. Look: V15 captures in fuleo.github.io/fm1-guide (SEQ, FX); texts: boxed manual, V15 factory bank, fm1_open/app/screen.c (algorithm 5). */
 const LCD={
- list:{top:'002 ORGAN 1',list:['128 WHAT IF','001 PIANO 1','002 ORGAN 1','003 SYN LEAD 1','004 SYN PAD 1'],hl:2,bot:''},
- alg:{alg:[[1,0,0],[1,1,0],[2,0,0],[2,1,0],[3,0,0],[3,1,1]],bot:''},
- oct:{pop:['Octave','+1'],bot:''},
- tr:{pop:['Transpose +5'],bot:''},
- saved:{pop:['Preset Saved'],bot:''},
+ list:{top:'002 ORGAN 1',list:['001 PIANO 1','002 ORGAN 1','003 SYN LEAD 1','004 SYN PAD 1','005 PIANO 2'],hl:1,bot:'OSC'},
+ alg:{no:'05',alg:[[1,0,0],[1,1,0],[2,0,0],[2,1,0],[3,0,0],[3,1,1]],bot:'OSC'},
+ oct:{pop:['Octave','0'],bot:'OSC'},
+ tr:{pop:['Transpose','12'],bot:'OSC'},
+ saved:{pop:['Preset Saved'],bot:'OSC'},
  fx:{fx:[['Filter',0],['Reverb',1],['Delay',0],['Distort|ion',0],['Chorus',0],['Phaser',0]],sel:1,bot:'Type: Hall'},
- arp1:{cards:[['Mode'],['Octave'],['Rate'],['Tempo']],bot:'1/2 Arpeggio'},
- arp2:{cards:[['Gate'],['Swing'],['Latch'],null],bot:'2/2 Arpeggio'},
+ arp1:{cards:[['Up'],['Octave','1'],['Rate','1/4'],['Tempo','120']],bot:'1/2 Arpeggio'},
+ arp2:{cards:[['Gate','80%'],['Swing','50%'],['Latch','OFF'],['Sync','OFF']],bot:'2/2 Arpeggio'},
  seq1:{cards:[['Pattern','1'],['Clear'],['Chain','1'],['Step','16']],bot:'1/3 Sequencer'},
  seq2:{cards:[['Voice','1'],['Rate','1/8T'],['Tempo','120'],['Gate','80%']],bot:'2/3 Sequencer'},
  seq3:{cards:[['Swing','50%'],['Sync','OFF'],['Transpose','0'],null],bot:'3/3 Sequencer'},
  clr:{lines:['Clear Step Turn the','K3','Clear Pattern Turn','the K4','Cancel Clear Turn the','K2'],bot:'1/3 Sequencer'},
- env:{env:[['Attack',2],['Decay',4],['Sustain',6],['Release',3]],bot:''},
- lfo:{cards:[['Wave'],['Speed'],['PMD'],['AMD']],bot:'1/2 LFO'},
- edit:{cards:[['Rate 1'],['Rate 2'],['Rate 3'],['Rate 4']],bot:'1/6'},
- glo:{cards:[['Reset|Patches'],['Globe|Save'],null,null],bot:'2/2'}
+ env:{cards:[['Attack','0%'],['Decay','0%'],['Sustain','0%'],['Release','0%']],bot:'ENV'},
+ lfo:{cards:[['Wave','Triangle'],['Speed','35'],['PMD','0'],['AMD','0']],bot:'1/2 LFO'},
+ edit:{cards:[['Detune','0'],['FreqCoarse','1'],['FreqFine','0'],['Out Level','99']],bot:'1/6 OP1Tune&amp;Lvl'},
+ glo1:{cards:[['Midi Chn','All'],['Effect Chn','2'],['Pitch Up','12'],['Pitch Dn','-12']],bot:'1/2 GLOBE'},
+ glo:{cards:[['Reset|Patches'],['Velocity','90'],['Glide','Full Time',1],['Glide Val','0',1]],bot:'2/2 GLOBE'}
 };
 function lcd(o){
  const F='font-family="Exo 2,sans-serif"',T=(x,y,s,sz,c,a)=>`<text x="${x}" y="${y}" font-size="${sz}" fill="${c}" ${F}${a?` text-anchor="${a}"`:''}>${s}</text>`;
@@ -926,14 +928,14 @@ function lcd(o){
  let s=`<rect width="240" height="240" rx="12" fill="#6b6d71"/>`;
  s+=T(8,25,o.top||'001 PIANO 1',17,'#fff')+`<rect x="204" y="11" width="28" height="17" rx="3" fill="#2a2" stroke="#bfb" stroke-width="1.5"/><path d="M212 14v11M219 14v11M226 14v11" stroke="#bfb" stroke-width="1.5"/><path d="M0 36H240M0 204H240" stroke="#3d3f43" stroke-width="2"/>`;
  s+=`<rect x="26" y="210" width="188" height="24" rx="6" fill="#ececec"/>`+(o.bot?T(120,228,o.bot,15,'#1b1b1b','middle'):'');
- if(o.cards)o.cards.forEach((c,i)=>{if(!c)return;const x=14+(i%2)*114,y=44+(i>>1)*80;s+=`<rect x="${x}" y="${y}" width="98" height="70" rx="8" fill="#e6e6e6" stroke="#3d3f43" stroke-width="1.5"/>`+(c[1]?ml(x+49,y+30,c[0],14,'#1b1b1b',15)+T(x+49,y+54,c[1],13,'#1b1b1b','middle'):ml(x+49,y+40,c[0],14,'#1b1b1b',16))});
+ if(o.cards)o.cards.forEach((c,i)=>{if(!c)return;const x=14+(i%2)*114,y=44+(i>>1)*80;const ink=c[2]?'#c9c9c9':'#1b1b1b';s+=`<rect x="${x}" y="${y}" width="98" height="70" rx="8" fill="${c[2]?'#55575b':'#e6e6e6'}" stroke="#3d3f43" stroke-width="1.5"/>`+(c[1]?ml(x+49,y+30,c[0],c[0].length>9?12:14,ink,15)+T(x+49,y+54,c[1],13,ink,'middle'):ml(x+49,y+40,c[0],14,ink,16))});
  if(o.fx)o.fx.forEach((f,i)=>{const x=10+(i%3)*76,y=46+(i>>2?0:0)+(i>2?80:0);s+=`<rect x="${x}" y="${y}" width="68" height="58" rx="8" fill="${f[1]?'#ececec':'#45474b'}" stroke="#2b2d31" stroke-width="1.5"/>`+ml(x+34,y+34,f[0],13,f[1]?'#1b1b1b':'#ddd',15);if(i===o.sel)s+=`<circle cx="${x+34}" cy="${y+67}" r="4" fill="#e8372c"/>`});
- if(o.list)o.list.forEach((n,i)=>{const y=42+i*32;if(i===o.hl)s+=`<rect x="10" y="${y}" width="220" height="28" rx="5" fill="#ececec"/>`;s+=T(20,y+20,n,15,i===o.hl?'#1b1b1b':'#fff')});
- if(o.pop)s+=`<rect x="30" y="${o.pop.length>1?78:98}" width="180" height="${o.pop.length>1?84:44}" rx="10" fill="#ececec" stroke="#2b2d31" stroke-width="2"/>`+o.pop.map((p,i,a)=>T(120,(a.length>1?112:126)+i*32,p,i?26:17,'#1b1b1b','middle')).join('');
+ if(o.list)s+=`<rect x="0" y="37" width="240" height="166" fill="#3b3d41"/>`;if(o.list)o.list.forEach((n,i)=>{const y=42+i*32;if(i===o.hl)s+=`<rect x="12" y="${y}" width="216" height="28" rx="5" fill="none" stroke="#fff" stroke-width="2"/>`;s+=T(22,y+20,n,15,'#fff')});
+ if(o.pop)s+=`<rect x="30" y="${o.pop.length>1?78:98}" width="180" height="${o.pop.length>1?84:44}" rx="10" fill="#ececec" stroke="#2b2d31" stroke-width="2"/>`+o.pop.map((p,i,a)=>T(120,(a.length>1?114:126)+i*28,p,19,'#1b1b1b','middle')).join('');
  if(o.lines)s+=o.lines.map((l,i)=>T(120,62+i*25,l,15,'#fff','middle')).join('');
  if(o.env)o.env.forEach((e,i)=>{const x=14+i*56;s+=T(x+22,56,e[0],11,'#fff','middle');for(let b=0;b<8;b++)s+=`<rect x="${x+6}" y="${184-b*15}" width="32" height="11" rx="2" fill="${b<e[1]?'#ececec':'#55575b'}"/>`});
- if(o.alg){const P=o.alg.map(a=>[28+a[0]*46,172-a[1]*52]);o.alg.forEach((a,i)=>{const[x,y]=P[i];if(a[1])s+=`<path d="M${x} ${y+16}V${y+36}" stroke="#ddd" stroke-width="2"/>`;else s+=`<path d="M${x} ${y+16}V${y+26}" stroke="#ddd" stroke-width="2"/>`;if(a[2])s+=`<path d="M${x} ${y-16}V${y-24}H${x+26}V${y+26}H${x}" fill="none" stroke="#ffc400" stroke-width="2"/>`});s+=`<path d="M${P[0][0]} 198H${P[4][0]}" stroke="#ddd" stroke-width="2"/>`;P.forEach(([x,y],i)=>s+=`<rect x="${x-17}" y="${y-16}" width="34" height="32" rx="5" fill="${o.alg[i][1]?'#45474b':'#ececec'}" stroke="#2b2d31" stroke-width="1.5"/>`+T(x,y+6,i+1,16,o.alg[i][1]?'#fff':'#1b1b1b','middle'))}
- const words=[o.top||'001 PIANO 1',...(o.cards||[]).filter(Boolean).map(c=>c.join(' ').replace('|',' ')),...(o.fx||[]).map(f=>f[0].replace('|','')),...(o.list||[]),...(o.pop||[]),...(o.lines||[]),...(o.env||[]).map(e=>e[0]),o.bot].filter(Boolean).join(', ');
+ if(o.alg){const P=o.alg.map(a=>[28+a[0]*46,162-a[1]*50]);o.alg.forEach((a,i)=>{const[x,y]=P[i];if(a[1])s+=`<path d="M${x} ${y+16}V${y+34}" stroke="#ddd" stroke-width="2"/>`;else s+=`<path d="M${x} ${y+16}V${y+24}" stroke="#ddd" stroke-width="2"/>`;if(a[2])s+=`<path d="M${x} ${y-16}V${y-24}H${x+26}V${y+26}H${x}" fill="none" stroke="#ffc400" stroke-width="2"/>`});s+=`<path d="M${P[0][0]} 186H${P[4][0]}M120 186V190" stroke="#ddd" stroke-width="2"/>`;P.forEach(([x,y],i)=>s+=`<rect x="${x-17}" y="${y-16}" width="34" height="32" rx="5" fill="#ececec" stroke="#2b2d31" stroke-width="1.5"/>`+T(x,y+6,i+1,16,'#1b1b1b','middle'));s+=`<rect x="10" y="44" width="34" height="22" rx="5" fill="#ececec"/>`+T(27,60,o.no,15,'#1b1b1b','middle')+T(120,201,'OUT',12,'#fff','middle')}
+ const words=[o.top||'001 PIANO 1',o.no,...(o.cards||[]).filter(Boolean).map(c=>c.join(' ').replace('|',' ')),...(o.fx||[]).map(f=>f[0].replace('|','')),...(o.list||[]),...(o.pop||[]),...(o.lines||[]),o.bot].filter(Boolean).join(', ');
  return `<svg class="d" viewBox="0 0 240 240" role="img" aria-label="Схема екрана: ${words}">${s}</svg>`;
 }
 document.querySelectorAll('[data-lcd]').forEach(e=>e.innerHTML=lcd(LCD[e.dataset.lcd]));
